@@ -1,0 +1,26 @@
+[
+     {
+          "name": "Yogurt",
+          "store": "FairPrice",
+          "price": 5.5,
+          "days_remaining": 7
+     },
+     {
+          "name": "Milk",
+          "store": "Cold Storage",
+          "price": 3.2,
+          "days_remaining": 12
+     },
+     {
+          "name": "Cheese",
+          "store": "Sheng Siong",
+          "price": 4.8,
+          "days_remaining": 1
+     },
+     {
+          "name": "Eggs",
+          "store": "Sheng Siong",
+          "price": 4.8,
+          "days_remaining": 5
+     }
+]
