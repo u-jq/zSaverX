@@ -1,6 +1,11 @@
 from fastapi import FastAPI, Query, HTTPException
 from pydantic import BaseModel
-from database import get_connection, get_discounted_deals
+from database import (
+    get_connection,
+    get_discounted_deals,
+    get_listings_by_location,
+    get_discounted_listings_by_location
+)
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
@@ -12,43 +17,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-class Pokemon(BaseModel):
-    name: str
-    type: str
-
-pokemons = [
-    {"name": "Bulbasaur", "type": "Grass"},
-    {"name": "Charmander", "type": "Fire"},
-    {"name": "Squirtle", "type": "Water"}
-]
-
-@app.get("/")
-def home():
-    return {"message": "Welcome to Prof Oak Pokedex"}
-
-@app.get("/pokemon")
-def get_pokemon():
-    return pokemons
-
-@app.get("/pokemon/{pokemon_name}")
-def get_one_pokemon(pokemon_name: str):
-
-    for pokemon in pokemons:
-        if pokemon["name"].lower() == pokemon_name.lower():
-            return pokemon
-
-    return {"error": "Pokemon not found"}
-
-@app.post("/pokemon")
-def add_pokemon(new_pokemon: Pokemon):
-
-    pokemons.append(new_pokemon.model_dump())
-
-    return {
-        "message": "Pokemon added successfully!",
-        "pokemon": new_pokemon
-    }
 
 class Product(BaseModel):
     name: str
@@ -237,3 +205,58 @@ def get_deals(location: str):
 
     return results
 
+
+@app.get("/listings/{location}")
+def get_listings(location: str):
+
+    valid_locations = ["Hougang", "Sengkang", "Serangoon"]
+
+    if location not in valid_locations:
+        raise HTTPException(
+            status_code=404,
+            detail="Location not found"
+        )
+
+    listings = get_listings_by_location(location)
+
+    results = []
+
+    for listing in listings:
+
+        results.append({
+            "product_name": listing[0],
+            "supermarket": listing[1],
+            "location": listing[2],
+            "price": float(listing[3])
+        })
+
+    return results
+
+@app.get("/discounted-listings/{location}")
+def get_discounted_listings(location: str):
+
+    valid_locations = ["Hougang", "Sengkang", "Serangoon"]
+
+    if location not in valid_locations:
+        raise HTTPException(
+            status_code=404,
+            detail="Location not found"
+        )
+
+    deals = get_discounted_listings_by_location(location)
+
+    results = []
+
+    for deal in deals:
+        results.append({
+            "product_name": deal[0],
+            "supermarket": deal[1],
+            "location": deal[2],
+            "original_price": float(deal[3]),
+            "quantity": deal[4],
+            "expiry_date": deal[5],
+            "discount_percent": float(deal[6]),
+            "discounted_price": float(deal[7])
+        })
+
+    return results

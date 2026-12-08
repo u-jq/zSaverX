@@ -1,0 +1,23 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Database backups
+*.dump
+*.backup
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
