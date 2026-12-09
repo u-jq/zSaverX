@@ -33,27 +33,32 @@ let allProducts = [];
 
 
 // Display products on the website
-function displayProducts(products) {
+    function displayProducts(products) {
 
-    productList.innerHTML = "";
+        productList.innerHTML = "";
 
-    for (let product of products) {
+        for (let product of products) {
 
-        let productCard = document.createElement("div");
+            let productCard = document.createElement("div");
 
-        productCard.classList.add("product-card");
-        
-        productCard.innerHTML = `
-            <h3>${product[1]}</h3>
-            <p>Category: ${product[2]}</p>
-            <p>Price: $${product[3].toFixed(2)}</p>
-        `;
+            productCard.classList.add("product-card");
 
-        productList.appendChild(productCard);
+        productCard.addEventListener("click", function() {
+
+        window.location.href = `product.html?id=${product[0]}`;
+
+    });
+            
+            productCard.innerHTML = `
+                <h3>${product[1]}</h3>
+                <p>Category: ${product[2]}</p>
+            `;
+
+            productList.appendChild(productCard);
+
+        }
 
     }
-
-}
 
 function displayListings(listings, discounts = []) {
 
@@ -183,6 +188,7 @@ async function getListingsByLocation() {
     );
 
     let listings = await response.json();
+    console.log("First listing:", listings[0]);
 
     // Get discounted listings
     let discountResponse = await fetch(

@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Product Details | zSaverX</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>zSaverX</h1>
+        <p>Find smarter. Shop fresher.</p>
+    </header>
+
+    <main>
+
+        <a href="index.html">← Back to products</a>
+
+<div class="product-container">
+
+    <section id="productDetails">
+    </section>
+
+    <section id="storeComparison">
+
+        <h2>Compare Supermarkets</h2>
+
+        <label for="locationSelect">Choose location:</label>
+
+        <select id="locationSelect">
+            <option value="Hougang">Hougang</option>
+            <option value="Sengkang">Sengkang</option>
+            <option value="Serangoon">Serangoon</option>
+        </select>
+
+        <div id="listingResults">
+
+        </div>
+
+    </section>
+
+</div>
+    </main>
+   
+<script>
+
+    let params = new URLSearchParams(window.location.search);
+    let productId = params.get("id");
+
+    console.log("Selected Product ID:", productId);
+
+    fetch("http://127.0.0.1:8000/products?limit=100")
+
+        .then(response => response.json())
+
+        .then(products => {
+
+            let selectedProduct = products.find(product =>
+                product[0] === Number(productId)
+            );
+
+            // Check that the selected product exists
+            if (!selectedProduct) {
+                document.getElementById("productDetails").innerHTML =
+                    "<p>Product not found.</p>";
+                return;
+            }
+
+            let productDetails = document.getElementById("productDetails");
+
+            productDetails.innerHTML = `
+                <h2>${selectedProduct[1]}</h2>
+                <p>Category: ${selectedProduct[2]}</p>
+            `;
+
+            let locationSelect = document.getElementById("locationSelect");
+            let listingResults = document.getElementById("listingResults");
+
+
+            // Load supermarket listings
+            function loadListings(location) {
+
+                fetch(`http://127.0.0.1:8000/listings/${location}`)
+
+                    .then(response => response.json())
+
+                    .then(listings => {
+
+                        // 1. Filter by selected product
+                        let matchingListings = listings.filter(listing =>
+                            listing.product_name === selectedProduct[1]
+                        );
+
+                        // 2. Calculate actual price
+                        matchingListings.forEach(listing => {
+
+                            listing.actualPrice =
+                                Number(listing.price) *
+                                (1 - Number(listing.discount_percent) / 100);
+
+                        });
+
+                        // 3. Group batches by supermarket
+                        let supermarketGroups = {};
+
+                        matchingListings.forEach(listing => {
+
+                            let supermarket = listing.supermarket;
+
+                            if (!supermarketGroups[supermarket]) {
+                                supermarketGroups[supermarket] = [];
+                            }
+
+                            supermarketGroups[supermarket].push(listing);
+
+                        });
+
+                        // 4. Clear previous results
+                        listingResults.innerHTML = "";
+
+                        // 5. Find cheapest price overall
+                        let allPrices = matchingListings.map(listing =>
+                            listing.actualPrice
+                        );
+
+                        let cheapestPrice = allPrices.length > 0
+                            ? Math.min(...allPrices)
+                            : null;
+
+                        // 6. Sort supermarkets by cheapest batch
+                        let sortedSupermarkets =
+                            Object.entries(supermarketGroups).sort((a, b) => {
+
+                                let cheapestA = Math.min(
+                                    ...a[1].map(batch => batch.actualPrice)
+                                );
+
+                                let cheapestB = Math.min(
+                                    ...b[1].map(batch => batch.actualPrice)
+                                );
+
+                                return cheapestA - cheapestB;
+
+                            });
+
+
+                        // 7. Display one card per supermarket
+                        sortedSupermarkets.forEach(([supermarket, batches]) => {
+
+                            let cheapestBatch = batches.reduce((cheapest, current) =>
+                                current.actualPrice < cheapest.actualPrice
+                                    ? current
+                                    : cheapest
+                            );
+
+                            let isCheapestSupermarket =
+                                cheapestBatch.actualPrice === cheapestPrice;
+
+                            // Sort batches by expiry date
+                            batches.sort((a, b) =>
+                                new Date(a.expiry_date) - new Date(b.expiry_date)
+                            );
+
+                            listingResults.innerHTML += `
+
+                                <div class="listing-card">
+
+                                    <h3>${supermarket}</h3>
+
+                                    <p>
+                                        Best available price:
+                                        <strong>
+                                            $${cheapestBatch.actualPrice.toFixed(2)}
+                                        </strong>
+                                    </p>
+
+                                    ${isCheapestSupermarket
+                                        ? "<span class='cheapest-label'>CHEAPEST</span>"
+                                        : ""
+                                    }
+
+                                    <hr>
+
+                                    <h4>Available expiry dates</h4>
+
+                                    ${batches.map(batch => `
+
+                                        <div class="batch-info">
+
+                                            <p><strong>${batch.expiry_date}</strong></p>
+
+                                            <p>Quantity: ${batch.quantity} packs</p>
+
+                                            ${batch.discount_percent > 0 ? `
+                                                <p>
+                                                    <s>$${Number(batch.price).toFixed(2)}</s>
+                                                    <strong>$${batch.actualPrice.toFixed(2)}</strong>
+                                                </p>
+                                                <p>${batch.discount_percent}% OFF</p>
+                                            ` : `
+                                                <p>Regular price: $${Number(batch.price).toFixed(2)}</p>
+                                            `}
+
+                                        </div>
+
+                                    `).join("")}
+
+                                </div>
+
+                            `;
+
+                        });
+
+
+                        // 8. Show message if no stock is available
+                        if (matchingListings.length === 0) {
+
+                            listingResults.innerHTML =
+                                "<p>No available stock at this location.</p>";
+
+                        }
+
+                    });
+
+            } // End of loadListings()
+
+
+            // Load listings when page opens
+            loadListings(locationSelect.value);
+
+
+            // Reload listings when location changes
+            locationSelect.addEventListener("change", function() {
+
+                loadListings(locationSelect.value);
+
+            });
+
+        }); // End of products fetch
+
+</script>
+
+</body>
+
+</html>

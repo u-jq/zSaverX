@@ -263,4 +263,73 @@
     border-radius: 5px;
     margin-bottom: 10px;
 }
+.product-container {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 25px;
+}
 
+#productDetails {
+    margin-bottom: 30px;
+}
+
+#productDetails h2 {
+    font-size: 28px;
+    margin-top: 0;
+}
+
+#storeComparison {
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+.listing-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+    background-color: white;
+}
+
+.listing-card h3 {
+    margin-top: 0;
+}
+#productDetails {
+    margin-bottom: 20px;
+}
+
+#storeComparison {
+    flex: 1;
+}
+#productDetails h2 {
+    font-size: 28px;
+    margin-top: 0;
+}
+
+#productDetails p {
+    font-size: 16px;
+    margin-top: 15px;
+}
+.cheapest-label {
+    display: inline-block;
+    background-color: #d9f2df;
+    color: #216b38;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.batch-info {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.batch-info:last-child {
+    border-bottom: none;
+}
+
+.batch-info p {
+    margin: 6px 0;
+}

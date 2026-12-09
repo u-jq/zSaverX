@@ -15,7 +15,6 @@ def get_connection():
 
     return connection
 
-
 def get_discounted_deals(selected_location):
 
     connection = get_connection()
@@ -35,6 +34,7 @@ def get_discounted_deals(selected_location):
     return deals
 
 
+
 def get_listings_by_location(selected_location):
 
     connection = get_connection()
@@ -46,14 +46,32 @@ def get_listings_by_location(selected_location):
             p.name,
             b.supermarket,
             b.location,
-            sl.price
+            sl.price,
+            p.category,
+            ib.id,
+            ib.quantity,
+            ib.expiry_date,
+            ib.discount_percent
+
         FROM store_listings sl
+
         JOIN products p
             ON sl.product_id = p.id
+
         JOIN branches b
             ON sl.branch_id = b.id
+
+        JOIN inventory_batches ib
+            ON sl.id = ib.listing_id
+
         WHERE b.location = %s
-        ORDER BY p.name, b.supermarket
+          AND ib.expiry_date >= CURRENT_DATE
+          AND ib.quantity > 0
+
+        ORDER BY
+            p.name,
+            b.supermarket,
+            ib.expiry_date
         """,
         (selected_location,)
     )

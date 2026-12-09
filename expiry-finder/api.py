@@ -206,6 +206,7 @@ def get_deals(location: str):
     return results
 
 
+
 @app.get("/listings/{location}")
 def get_listings(location: str):
 
@@ -227,7 +228,12 @@ def get_listings(location: str):
             "product_name": listing[0],
             "supermarket": listing[1],
             "location": listing[2],
-            "price": float(listing[3])
+            "price": float(listing[3]),
+            "category": listing[4],
+            "batch_id": listing[5],
+            "quantity": listing[6],
+            "expiry_date": listing[7].isoformat(),
+            "discount_percent": float(listing[8])
         })
 
     return results
