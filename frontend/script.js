@@ -60,87 +60,90 @@ let allProducts = [];
 
     }
 
+
 function displayListings(listings, discounts = []) {
 
     productList.innerHTML = "";
 
-    for (let listing of listings) {
+    // Group all batches by product name
+    let productGroups = {};
+
+    listings.forEach(listing => {
+
+        let productName = listing.product_name;
+
+        if (!productGroups[productName]) {
+            productGroups[productName] = [];
+        }
+
+        productGroups[productName].push(listing);
+
+    });
+
+    // Create one card for each product
+    Object.entries(productGroups).forEach(([productName, batches]) => {
 
         let productCard = document.createElement("div");
 
         productCard.classList.add("product-card");
 
-        // Find a matching discounted product
-        let discount = discounts.find(function(deal) {
+        let batchHTML = batches.map(batch => {
 
-            return (
-                deal.product_name === listing.product_name &&
-                deal.supermarket === listing.supermarket
-            );
+            let price = Number(batch.price);
+            let discountPercent = Number(batch.discount_percent || 0);
 
-        });
-        if (discount) {
-        productCard.classList.add("discounted-card");
-        }
-        // If a discount exists, display discounted price
-        if (discount) {
+            let actualPrice = price * (1 - discountPercent / 100);
 
-            productCard.innerHTML = `
-            <span class="special-deal-label">SPECIAL DEAL</span>
-                <h3>${listing.product_name}</h3>
+            let expiryDate = new Date(
+                batch.expiry_date + "T00:00:00"
+            ).toLocaleDateString("en-GB");
 
-                <p>
-                Supermarket:
-                <span class="supermarket-name ${listing.supermarket.toLowerCase().replace(" ", "-")}">
-                ${listing.supermarket}
-                </span>
-                </p>
+            return `
+                <div class="batch-info">
 
-                <p>Location: ${listing.location}</p>
+                    <p>
+                        Supermarket:
+                        <span class="supermarket-name ${batch.supermarket.toLowerCase().replace(" ", "-")}">
+                            ${batch.supermarket}
+                        </span>
+                    </p>
 
-                <p>
-                    <span class="original-price">
-                        $${discount.original_price.toFixed(2)}
-                    </span>
+                    <p>Expiry: ${expiryDate}</p>
 
-                    <span class="discounted-price">
-                        $${discount.discounted_price.toFixed(2)}
-                    </span>
-                </p>
+                    <p>Quantity: ${batch.quantity} packs</p>
 
-                <span class="discount-badge">
-                    ${discount.discount_percent}% OFF
-                </span>
+                    ${discountPercent > 0 ? `
+                        <p>
+                            <s>$${price.toFixed(2)}</s>
+                            <strong>$${actualPrice.toFixed(2)}</strong>
+                        </p>
 
-                <p>Quantity: ${discount.quantity} packs</p>
+                        <span class="discount-badge">
+                            ${discountPercent}% OFF
+                        </span>
+                    ` : `
+                        <p>Price: $${price.toFixed(2)}</p>
+                    `}
 
-                <p>Expires: ${discount.expiry_date}</p>
+                </div>
             `;
 
-        } else {
+        }).join("");
 
-            productCard.innerHTML = `
-                <h3>${listing.product_name}</h3>
+        productCard.innerHTML = `
+            <h3>${productName}</h3>
 
-            <p>
-            Supermarket:
-            <span class="supermarket-name ${listing.supermarket.toLowerCase().replace(" ", "-")}">
-            ${listing.supermarket}
-            </span>
-            </p>
+            <p>Location: ${batches[0].location}</p>
 
-                <p>Location: ${listing.location}</p>
-
-                <p>Price: $${listing.price.toFixed(2)}</p>
-            `;
-
-        }
+            ${batchHTML}
+        `;
 
         productList.appendChild(productCard);
 
-    }
+    });
 
 }
+
 
 
 function getActualPrice(listing, discounts) {
@@ -181,6 +184,16 @@ async function getListingsByLocation() {
         displayProducts(allProducts);
         return;
     }
+    let selectedSupermarket = sortSelect.value;
+
+if (
+    ["FairPrice", "Cold Storage", "Giant"].includes(selectedSupermarket)
+) {
+    productList.innerHTML = "";
+    searchMessage.textContent = "Please select a location before filtering by supermarket.";
+    searchMessage.className = "search-error";
+    return;
+}
 
     // Get normal listings
     let response = await fetch(
@@ -205,6 +218,7 @@ async function getListingsByLocation() {
 
 // Search for products
 
+
 async function performSearch() {
 
     let searchTerm = searchBox.value.toLowerCase().trim();
@@ -213,115 +227,136 @@ async function performSearch() {
 
     let selectedCategory = categorySelect.value;
 
-    if (selectedLocation === "") {
+    let selectedSupermarket = sortSelect.value;
 
-      let matchingProducts = allProducts.filter(function(product) {
+    // Check whether a supermarket has been selected
+    let supermarkets = ["FairPrice", "Cold Storage", "Giant"];
 
-    let matchesName = product[1].toLowerCase().includes(searchTerm);
+    let isSupermarketSelected = supermarkets.includes(selectedSupermarket);
 
-    let matchesCategory = selectedCategory === "" || product[2] === selectedCategory;
+    // If no location, supermarket or search term is selected,
+    // show the normal product catalogue.
+    if (
+        selectedLocation === "" &&
+        !isSupermarketSelected &&
+        searchTerm === ""
+    ) {
 
-    return matchesName && matchesCategory;
+        let matchingProducts = allProducts.filter(function(product) {
 
-    });
-        let sortOption = sortSelect.value;
+            return selectedCategory === "" || product[2] === selectedCategory;
 
-    if (sortOption === "price-low") {
+        });
 
-    matchingProducts.sort(function(a, b) {
-        return a[3] - b[3];
-    });
+        displayProducts(matchingProducts);
 
-    }
-
-    if (sortOption === "price-high") {
-
-    matchingProducts.sort(function(a, b) {
-        return b[3] - a[3];
-    });
-
-    }
-       if (searchTerm === "") {
-    displayProducts(matchingProducts);
-    searchMessage.textContent = "";
-    return;
-    }
-
-        if (matchingProducts.length === 0) {
-
-            productList.innerHTML = "";
-            searchMessage.textContent = "No such product found in our database.";
-            searchMessage.className = "search-error";
-
-        } else {
-
-            displayProducts(matchingProducts);
-            searchMessage.textContent = "Found " + matchingProducts.length + " products.";
-            searchMessage.className = "search-success";
-
-        }
+        searchMessage.textContent = "";
 
         return;
     }
 
-    let response = await fetch(
-        `http://127.0.0.1:8000/listings/${selectedLocation}`
-    );
+    // Choose the correct API depending on location selection
+    let listingsURL;
+    let discountsURL;
+
+    if (selectedLocation === "") {
+
+        listingsURL = "http://127.0.0.1:8000/listings";
+
+        discountsURL = "http://127.0.0.1:8000/discounted-listings";
+
+    } else {
+
+        listingsURL = `http://127.0.0.1:8000/listings/${selectedLocation}`;
+
+        discountsURL = `http://127.0.0.1:8000/discounted-listings/${selectedLocation}`;
+
+    }
+
+    // Get inventory listings
+    let response = await fetch(listingsURL);
 
     let listings = await response.json();
 
-    let discountResponse = await fetch(
-        `http://127.0.0.1:8000/discounted-listings/${selectedLocation}`
-    );
+    // Get discounted listings
+    let discountResponse = await fetch(discountsURL);
 
     let discounts = await discountResponse.json();
 
+    // Filter the inventory
     let matchingListings = listings.filter(function(listing) {
 
-    let matchesName = listing.product_name.toLowerCase().includes(searchTerm);
+        let matchesName =
+            listing.product_name.toLowerCase().includes(searchTerm);
 
-    let matchesCategory = selectedCategory === "" || listing.category === selectedCategory;
+        let matchesCategory =
+            selectedCategory === "" ||
+            listing.category === selectedCategory;
 
-    return matchesName && matchesCategory;
+        let matchesSupermarket =
+            !isSupermarketSelected ||
+            listing.supermarket === selectedSupermarket;
 
-});
-    let sortOption = sortSelect.value;
-
-if (sortOption === "price-low") {
-
-    matchingListings.sort(function(a, b) {
-
-        return getActualPrice(a, discounts) - getActualPrice(b, discounts);
+        return matchesName && matchesCategory && matchesSupermarket;
 
     });
 
-}
+    // Sort by actual price after discount
+    if (selectedSupermarket === "price-low") {
 
-if (sortOption === "price-high") {
+        matchingListings.sort(function(a, b) {
 
-    matchingListings.sort(function(a, b) {
+            let priceA = Number(a.price) *
+                (1 - Number(a.discount_percent) / 100);
 
-        return getActualPrice(b, discounts) - getActualPrice(a, discounts);
+            let priceB = Number(b.price) *
+                (1 - Number(b.discount_percent) / 100);
 
-    });
+            return priceA - priceB;
 
-}
+        });
 
+    }
+
+    if (selectedSupermarket === "price-high") {
+
+        matchingListings.sort(function(a, b) {
+
+            let priceA = Number(a.price) *
+                (1 - Number(a.discount_percent) / 100);
+
+            let priceB = Number(b.price) *
+                (1 - Number(b.discount_percent) / 100);
+
+            return priceB - priceA;
+
+        });
+
+    }
+
+    // Display results
     if (matchingListings.length === 0) {
 
         productList.innerHTML = "";
-        searchMessage.textContent = "No such product found in this location.";
+
+        searchMessage.textContent =
+            "No matching products found.";
+
         searchMessage.className = "search-error";
 
     } else {
 
         displayListings(matchingListings, discounts);
-        searchMessage.textContent = "Found " + matchingListings.length + " listings.";
+
+        searchMessage.textContent =
+            "Found " + matchingListings.length + " listings.";
+
         searchMessage.className = "search-success";
 
     }
 
 }
+
 
 // Search button click
 searchButton.addEventListener("click", performSearch);

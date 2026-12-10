@@ -205,7 +205,28 @@ def get_deals(location: str):
 
     return results
 
+@app.get("/listings")
+def get_all_listings():
 
+    listings = get_listings_by_location(None)
+
+    results = []
+
+    for listing in listings:
+
+        results.append({
+            "product_name": listing[0],
+            "supermarket": listing[1],
+            "location": listing[2],
+            "price": float(listing[3]),
+            "category": listing[4],
+            "batch_id": listing[5],
+            "quantity": listing[6],
+            "expiry_date": listing[7].isoformat(),
+            "discount_percent": float(listing[8])
+        })
+
+    return results
 
 @app.get("/listings/{location}")
 def get_listings(location: str):
@@ -234,6 +255,28 @@ def get_listings(location: str):
             "quantity": listing[6],
             "expiry_date": listing[7].isoformat(),
             "discount_percent": float(listing[8])
+        })
+
+    return results
+
+@app.get("/discounted-listings")
+def get_all_discounted_listings():
+
+    deals = get_discounted_listings_by_location(None)
+
+    results = []
+
+    for deal in deals:
+
+        results.append({
+            "product_name": deal[0],
+            "supermarket": deal[1],
+            "location": deal[2],
+            "original_price": float(deal[3]),
+            "quantity": deal[4],
+            "expiry_date": deal[5].isoformat(),
+            "discount_percent": float(deal[6]),
+            "discounted_price": float(deal[7])
         })
 
     return results

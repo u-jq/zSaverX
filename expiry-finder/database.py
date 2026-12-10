@@ -50,7 +50,7 @@ def get_listings_by_location(selected_location):
             p.category,
             ib.id,
             ib.quantity,
-            ib.expiry_date,
+            (CURRENT_DATE + ib.days_until_expiry) AS expiry_date,
             ib.discount_percent
 
         FROM store_listings sl
@@ -64,16 +64,16 @@ def get_listings_by_location(selected_location):
         JOIN inventory_batches ib
             ON sl.id = ib.listing_id
 
-        WHERE b.location = %s
-          AND ib.expiry_date >= CURRENT_DATE
-          AND ib.quantity > 0
+        WHERE (%s::text IS NULL OR b.location = %s)
+        AND ib.days_until_expiry >= 0
+        AND ib.quantity > 0
 
         ORDER BY
             p.name,
             b.supermarket,
-            ib.expiry_date
+            ib.days_until_expiry
         """,
-        (selected_location,)
+        (selected_location,selected_location)
     )
 
     listings = cursor.fetchall()
@@ -98,7 +98,7 @@ def get_discounted_listings_by_location(selected_location):
             b.location,
             sl.price,
             ib.quantity,
-            ib.expiry_date,
+            (CURRENT_DATE + ib.days_until_expiry) AS expiry_date,
             ib.discount_percent,
 
             ROUND(
@@ -117,14 +117,14 @@ def get_discounted_listings_by_location(selected_location):
         JOIN branches b
             ON sl.branch_id = b.id
 
-        WHERE b.location = %s
+        WHERE (%s::text IS NULL OR b.location = %s)
         AND ib.discount_percent > 0
         AND ib.quantity > 0
-        AND ib.expiry_date >= CURRENT_DATE
+        AND ib.days_until_expiry >= 0
 
         ORDER BY ib.discount_percent DESC
         """,
-        (selected_location,)
+        (selected_location,selected_location)
     )
 
     deals = cursor.fetchall()

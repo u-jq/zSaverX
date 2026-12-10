@@ -313,17 +313,17 @@
 }
 .cheapest-label {
     display: inline-block;
-    background-color: #d9f2df;
-    color: #216b38;
+    background-color: #dcfce7;
+    color: #15803d;
     padding: 5px 10px;
     border-radius: 5px;
     font-size: 12px;
     font-weight: bold;
+    margin: 5px 0;
 }
-
 .batch-info {
-    padding: 12px 0;
-    border-bottom: 1px solid #eee;
+    padding: 16px 0;
+    border-bottom: 3px solid #bbb;
 }
 
 .batch-info:last-child {
@@ -332,4 +332,71 @@
 
 .batch-info p {
     margin: 6px 0;
+}
+
+.batch-info h4 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+.batch-info strong {
+    color: #222;
+}
+
+.batch-info p:first-of-type {
+    font-size: 16px;
+}
+
+.batch-info s {
+    color: #888;
+    margin-right: 6px;
+}
+
+.batch-info p strong {
+    font-size: 18px;
+}
+
+.comparison-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.comparison-header h2 {
+    margin: 0;
+}
+
+.sorting-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.expiry-message {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.expiry-red {
+    color: #dc2626;
+}
+
+.expiry-yellow {
+    color: #ca8a04;
+}
+
+.expiry-green {
+    color: #16a34a;
+}
+.total-quantity {
+    font-size: 14px;
+    color: #555;
+    margin: 8px 0 12px;
+}
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
 }
