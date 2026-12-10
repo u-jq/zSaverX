@@ -23,42 +23,41 @@ SET row_security = off;
 -- Name: get_discounted_deals(text); Type: FUNCTION; Schema: public; Owner: postgres
 --
 
-CREATE FUNCTION public.get_discounted_deals(selected_location text) RETURNS TABLE(product_name text, supermarket text, location text, original_price numeric, quantity integer, days_until_expiry integer, discount_percent numeric, discounted_price numeric)
-    LANGUAGE sql
-    AS $$
+
+CREATE FUNCTION public.get_discounted_deals(selected_location text)
+RETURNS TABLE(
+    product_name text,
+    supermarket text,
+    location text,
+    original_price numeric,
+    quantity integer,
+    days_until_expiry integer,
+    discount_percent numeric,
+    discounted_price numeric
+)
+LANGUAGE sql
+AS $$
     SELECT
         p.name,
         b.supermarket,
         b.location,
         sl.price,
         ib.quantity,
-        ib.expiry_date - CURRENT_DATE,
+        ib.days_until_expiry,
         ib.discount_percent,
         ROUND(
             sl.price * (1 - ib.discount_percent / 100),
             2
         )
-
     FROM inventory_batches ib
-
-    JOIN store_listings sl
-        ON ib.listing_id = sl.id
-
-    JOIN products p
-        ON sl.product_id = p.id
-
-    JOIN branches b
-        ON sl.branch_id = b.id
-
+    JOIN store_listings sl ON ib.listing_id = sl.id
+    JOIN products p ON sl.product_id = p.id
+    JOIN branches b ON sl.branch_id = b.id
     WHERE ib.discount_percent > 0
-        AND ib.expiry_date >= CURRENT_DATE
-        AND b.location = selected_location
-
-    ORDER BY ib.expiry_date ASC;
-
+      AND ib.days_until_expiry >= 0
+      AND b.location = selected_location
+    ORDER BY ib.days_until_expiry ASC;
 $$;
-
-
 ALTER FUNCTION public.get_discounted_deals(selected_location text) OWNER TO postgres;
 
 SET default_tablespace = '';
@@ -110,7 +109,8 @@ CREATE TABLE public.inventory_batches (
     listing_id integer,
     quantity integer,
     expiry_date date,
-    discount_percent numeric(5,2) DEFAULT 0
+    discount_percent numeric(5,2) DEFAULT 0,
+    days_until_expiry integer NOT NULL
 );
 
 
