@@ -93,10 +93,96 @@
             let productDetails = document.getElementById("productDetails");
 
             productDetails.innerHTML = `
-                <h2>${selectedProduct[1]}</h2>
-                <p>Category: ${selectedProduct[2]}</p>
+                <div class="product-info-content">
+                    <div>
+                        <h2>${selectedProduct[1]}</h2>
+                        <p>Category: ${selectedProduct[2]}</p>
+                    </div>
+                    <button id="productFavoriteButton" class="favorite-btn">
+                        Add to Favourites
+                    </button>
+                </div>
             `;
 
+            let favoriteButton = document.getElementById("productFavoriteButton");
+
+            let userData = localStorage.getItem("user");
+            let currentUser = userData ? JSON.parse(userData) : null;
+            let token = localStorage.getItem("access_token");
+
+            // Check whether this product is already in the customer's favourites
+            if (token && currentUser && currentUser.role === "customer") {
+
+                fetch("http://127.0.0.1:8000/favorites", {
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                })
+                .then(response => response.json())
+                .then(favorites => {
+
+                    const alreadySaved = favorites.some(favorite =>
+                        Number(favorite.product_id) === Number(selectedProduct[0])
+                    );
+
+                    if (alreadySaved) {
+                        favoriteButton.textContent = "Already in Favourites";
+                        favoriteButton.classList.add("saved");
+                        favoriteButton.disabled = true;
+                    }
+
+                })
+                .catch(error => {
+                    console.error("Unable to check favourites:", error);
+                });
+}
+            if (currentUser && currentUser.role !== "customer") {
+                favoriteButton.style.display = "none";
+            }
+
+            favoriteButton.addEventListener("click", async function(event) {
+                event.stopPropagation();
+
+                if (!token || !currentUser) {
+                    window.location.href = "login-role.html";
+                    return;
+                }
+
+                favoriteButton.disabled = true;
+                favoriteButton.textContent = "Saving...";
+
+                try {
+                    const response = await fetch("http://127.0.0.1:8000/favorites", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${token}`
+                        },
+                        body: JSON.stringify({
+                            product_id: selectedProduct[0]
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(result.detail || "Unable to save favourite.");
+                    }
+
+                    if (result.message && result.message.toLowerCase().includes("already")) {
+                        favoriteButton.textContent = "Already in Favourites";
+                    } else {
+                        favoriteButton.textContent = "Saved";
+                    }
+
+                    favoriteButton.classList.add("saved");
+
+                } catch (error) {
+                    favoriteButton.textContent = "Add to Favourites";
+                    favoriteButton.disabled = false;
+                    alert(error.message);
+                }
+            });
             let locationSelect = document.getElementById("locationSelect");
             let listingResults = document.getElementById("listingResults");
             let sortSelect = document.getElementById("sortSelect");

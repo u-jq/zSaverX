@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | zSaverX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="register-page">
+
+    <header>
+        <a href="index.html" class="logo">zSaverX</a>
+        <p>Find smarter. Shop fresher.</p>
+    </header>
+
+    <main class="account-container">
+        <section class="account-card">
+
+            <h2>Create Your Account</h2>
+            <p>Join zSaverX and shop smarter.</p>
+
+            <form id="registerForm">
+
+                <label for="username">Username</label>
+                <input type="text" id="username" minlength="3" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" minlength="8" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" minlength="8" required>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+            <p id="registerMessage"></p>
+
+            <p>Already have an account?
+                <a href="login-role.html">Login here</a>
+            </p>
+
+            <a href="index.html">Back to Home</a>
+
+        </section>
+    </main>
+
+    <script src="register.js"></script>
+</body>
+</html>

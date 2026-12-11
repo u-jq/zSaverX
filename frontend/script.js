@@ -28,38 +28,151 @@ sortSelect.addEventListener("change", function() {
     performSearch();
 });
 
+async function getCustomerFavorites() {
+    const token = localStorage.getItem("access_token");
+
+    if (!token) return [];
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/favorites", {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        if (!response.ok) return [];
+
+        return await response.json();
+
+    } catch (error) {
+        console.error("Unable to load favourites:", error);
+        return [];
+    }
+}
 // Store all products retrieved from PostgreSQL
 let allProducts = [];
 
+function displayProducts(products) {
 
-// Display products on the website
-    function displayProducts(products) {
+    productList.innerHTML = "";
 
-        productList.innerHTML = "";
+    // Get current user
+    let userData = localStorage.getItem("user");
+    let currentUser = userData ? JSON.parse(userData) : null;
+    let token = localStorage.getItem("access_token");
+    let favoritesPromise = getCustomerFavorites();
 
-        for (let product of products) {
+    // Check whether this product is already saved
 
-            let productCard = document.createElement("div");
+    for (let product of products) {
 
-            productCard.classList.add("product-card");
+        let productCard = document.createElement("div");
+
+        productCard.classList.add("product-card");
 
         productCard.addEventListener("click", function() {
+            window.location.href = `product.html?id=${product[0]}`;
+        });
 
-        window.location.href = `product.html?id=${product[0]}`;
+        productCard.innerHTML = `
+            <h3>${product[1]}</h3>
+            <p>Category: ${product[2]}</p>
+        `;
+
+        // Add favourite button
+        if (!currentUser || currentUser.role === "customer") {
+
+            let favoriteButton = document.createElement("button");
+
+            favoriteButton.classList.add("favorite-btn");
+            favoriteButton.textContent = "Add to Favourites";
+
+            // Check whether this product is already saved
+if (token && currentUser && currentUser.role === "customer") {
+
+    favoriteButton.disabled = true;
+    favoriteButton.textContent = "Checking...";
+
+    favoritesPromise.then(favorites => {
+
+        const alreadySaved = favorites.some(favorite =>
+            Number(favorite.product_id) === Number(product[0])
+        );
+
+        if (alreadySaved) {
+            favoriteButton.textContent = "Already in Favourites";
+            favoriteButton.classList.add("saved");
+        } else {
+            favoriteButton.textContent = "Add to Favourites";
+            favoriteButton.disabled = false;
+        }
 
     });
-            
-            productCard.innerHTML = `
-                <h3>${product[1]}</h3>
-                <p>Category: ${product[2]}</p>
-            `;
+}
 
-            productList.appendChild(productCard);
+            favoriteButton.addEventListener("click", async function(event) {
+
+                event.stopPropagation();
+
+                if (!token || !currentUser) {
+                    window.location.href = "login-role.html";
+                    return;
+                }
+
+                favoriteButton.disabled = true;
+                favoriteButton.textContent = "Saving...";
+
+                try {
+
+                    const response = await fetch(
+                        "http://127.0.0.1:8000/favorites",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": `Bearer ${token}`
+                            },
+                            body: JSON.stringify({
+                                product_id: product[0]
+                            })
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            result.detail || "Unable to save favourite."
+                        );
+                    }
+
+                    if (result.message && result.message.toLowerCase().includes("already")) {
+                        favoriteButton.textContent = "Already in Favourites";
+                        favoriteButton.classList.add("saved");
+                    } else {
+                        favoriteButton.textContent = "Saved";
+                        favoriteButton.classList.add("saved");
+                    }
+                } catch (error) {
+
+                    favoriteButton.textContent = "Add to Favourites";
+                    favoriteButton.disabled = false;
+
+                    alert(error.message);
+
+                }
+
+            });
+
+            productCard.appendChild(favoriteButton);
 
         }
 
+        productList.appendChild(productCard);
+
     }
 
+}
 
 function displayListings(listings, discounts = []) {
 
@@ -80,12 +193,46 @@ function displayListings(listings, discounts = []) {
 
     });
 
+    // Get current user
+    let userData = localStorage.getItem("user");
+    let currentUser = userData ? JSON.parse(userData) : null;
+    let token = localStorage.getItem("access_token");
+
+    // Check saved favourites
+    let favoritesPromise = Promise.resolve([]);
+
+    if (token && currentUser && currentUser.role === "customer") {
+        favoritesPromise = fetch("http://127.0.0.1:8000/favorites", {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        })
+        .then(response => response.ok ? response.json() : [])
+        .catch(error => {
+            console.error("Unable to load favourites:", error);
+            return [];
+        });
+    }
+
     // Create one card for each product
     Object.entries(productGroups).forEach(([productName, batches]) => {
 
         let productCard = document.createElement("div");
-
         productCard.classList.add("product-card");
+
+        // Find the product's database ID
+        let product = allProducts.find(function(item) {
+            return item[1] === productName;
+        });
+
+        // Open product details when card is clicked
+        productCard.addEventListener("click", function() {
+
+            if (product) {
+                window.location.href = `product.html?id=${product[0]}`;
+            }
+
+        });
 
         let batchHTML = batches.map(batch => {
 
@@ -138,13 +285,109 @@ function displayListings(listings, discounts = []) {
             ${batchHTML}
         `;
 
+        // Add favourite button for customers and logged-out visitors
+        if (!currentUser || currentUser.role === "customer") {
+
+            let favoriteButton = document.createElement("button");
+
+            favoriteButton.classList.add("favorite-btn");
+            favoriteButton.textContent = "Add to Favourites";
+
+            // Check whether this product is already saved
+if (token && currentUser && currentUser.role === "customer") {
+
+    favoriteButton.disabled = true;
+    favoriteButton.textContent = "Checking...";
+
+    favoritesPromise.then(favorites => {
+
+        const alreadySaved = favorites.some(favorite =>
+            Number(favorite.product_id) === Number(product[0])
+        );
+
+        if (alreadySaved) {
+            favoriteButton.textContent = "Already in Favourites";
+            favoriteButton.classList.add("saved");
+        } else {
+            favoriteButton.textContent = "Add to Favourites";
+            favoriteButton.disabled = false;
+        }
+
+        });
+    }
+
+            favoriteButton.addEventListener("click", async function(event) {
+
+                // Don't open the product detail page
+                event.stopPropagation();
+
+                // Ask visitors to log in first
+                if (!token || !currentUser) {
+                    window.location.href = "login-role.html";
+                    return;
+                }
+
+                if (!product) {
+                    alert("Unable to find this product.");
+                    return;
+                }
+
+                favoriteButton.disabled = true;
+                favoriteButton.textContent = "Saving...";
+
+                try {
+
+                    const response = await fetch(
+                        "http://127.0.0.1:8000/favorites",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": `Bearer ${token}`
+                            },
+
+                            body: JSON.stringify({
+                                product_id: product[0]
+                            })
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            result.detail || "Unable to save favourite."
+                        );
+                    }
+
+                    if (result.message && result.message.toLowerCase().includes("already")) {
+                        favoriteButton.textContent = "Already in Favourites";
+                        favoriteButton.classList.add("saved");
+                    } else {
+                        favoriteButton.textContent = "Saved";
+                        favoriteButton.classList.add("saved");
+                    }
+                } catch (error) {
+
+                    favoriteButton.textContent = "Add to Favourites";
+                    favoriteButton.disabled = false;
+
+                    alert(error.message);
+
+                }
+
+            });
+
+            productCard.appendChild(favoriteButton);
+
+        }
+
         productList.appendChild(productCard);
 
     });
 
 }
-
-
 
 function getActualPrice(listing, discounts) {
 

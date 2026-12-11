@@ -1,74 +1,92 @@
 
-    /* =========================
-    1. COLOUR PALETTE
-    ========================= */
+/* =========================
+   1. COLOUR PALETTE
+   ========================= */
 
-    :root {
-        --primary: #668FB5;
-        --primary-dark: #426F98;
-        --background: #F2F6FA;
-        --accent: #426F98;
-        --text: #263747;
-        --muted: #718096;
-        --white: #FFFFFF;
-        --border: #DCE5ED;
-        --success: #32845B;
-    }
-
-
-    /* =========================
-    2. GENERAL PAGE STYLE
-    ========================= */
-
-    body {
-        background-color: var(--background);
-        font-family: Arial, sans-serif;
-        margin: 0;
-        color: var(--text);
-    }
+:root {
+    --primary: #315C45;
+    --primary-dark: #244735;
+    --background: #F5F6F0;
+    --accent: #8BAF91;
+    --text: #26382E;
+    --muted: #77847A;
+    --white: #FFFFFF;
+    --border: #E1E7DE;
+    --success: #32845B;
+}
 
 
-    /* =========================
-    3. WEBSITE HEADER
-    ========================= */
+/* =========================
+   2. GENERAL PAGE STYLE
+   ========================= */
 
-    header {
-        background-color: #000000;
-        color: #FFFFFF;
-        padding: 30px;
-        text-align: center;
-    }
-
-    header h1 {
-        margin-bottom: 8px;
-    }
-
-    header p {
-        margin-top: 0;
-    }
+body {
+    background-color: var(--background);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: var(--text);
+}
 
 
-    /* =========================
-    4. MAIN CONTENT
-    ========================= */
 
-    main {
-        padding: 30px;
-        max-width: 1100px;
-        margin: auto;
-    }
+/* =========================
+   3. WEBSITE HEADER
+   ========================= */
 
-    section {
-        background-color: var(--white);
-        padding: 25px;
-        margin-bottom: 20px;
-        border-radius: 12px;
-    }
 
-    section h2 {
-        margin-top: 0;
-    }
+header {
+    background-color: #111820;
+    color: #FFFFFF;
+    padding: 22px 30px 18px;
+    text-align: left;
+    border-bottom: 6px solid #426F98;
+}
 
+header h1 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #FFFFFF;
+}
+
+header p {
+    margin-top: 0;
+    margin-bottom: 0;
+    color: #C5D0DA;
+}
+
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+
+/* =========================
+   4. MAIN CONTENT
+   ========================= */
+
+main {
+    padding: 35px 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+section {
+    background-color: var(--white);
+    padding: 28px;
+    margin-bottom: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+}
+
+section h2 {
+    margin-top: 0;
+    color: var(--primary-dark);
+    letter-spacing: -0.3px;
+}
 
     /* =========================
     5. SEARCH BAR
@@ -399,4 +417,363 @@
     text-decoration: none;
     color: inherit;
     cursor: pointer;
+}
+
+/* =========================
+   CHANGE PASSWORD PAGE
+   ========================= */
+
+.account-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+    padding: 30px 20px;
+}
+
+.account-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.account-card h2 {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.account-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.account-card label {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.account-card input {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.account-card button {
+    background: var(--primary-dark);
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.account-card button:hover {
+    background: var(--accent);
+}
+
+.account-card a {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--primary-dark);
+}
+
+#passwordMessage {
+    margin-top: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .account-card {
+        padding: 25px 20px;
+    }
+}
+
+
+/* =========================
+   HEADER AUTHENTICATION
+   ========================= */
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.auth-btn {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 9px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.auth-btn:hover {
+    background: white;
+    color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+    .auth-buttons {
+        gap: 7px;
+    }
+
+    .auth-btn {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+}
+
+/* REGISTRATION PAGE THEME */
+
+.register-page {
+    background: #E8F0FA;
+}
+
+.register-page .account-card {
+    background: #172B49;
+    border: 1px solid #263F66;
+    color: #FFFFFF;
+}
+
+.register-page .account-card h2,
+.register-page .account-card p,
+.register-page .account-card label {
+    color: #FFFFFF;
+}
+
+.register-page .account-card input {
+    background: #F2F6FA;
+    color: #263747;
+    border: 1px solid #426F98;
+}
+
+.register-page .account-card button {
+    background: #426F98;
+    color: #FFFFFF;
+}
+
+.register-page .account-card button:hover {
+    background: #668FB5;
+}
+
+.register-page .account-card a {
+    color: #A9C9EF;
+}
+
+/* LOGIN PAGE THEME */
+
+.login-page {
+    background: #E8F0FA;
+}
+
+.login-page .account-card {
+    background: #172B49;
+    border: 1px solid #263F66;
+    color: #FFFFFF;
+}
+
+.login-page .account-card h2,
+.login-page .account-card p,
+.login-page .account-card label {
+    color: #FFFFFF;
+}
+
+.login-page .account-card input {
+    background: #F2F6FA;
+    color: #263747;
+    border: 1px solid #426F98;
+}
+
+.login-page .account-card button {
+    background: #426F98;
+    color: #FFFFFF;
+}
+
+.login-page .account-card button:hover {
+    background: #668FB5;
+}
+
+.login-page .account-card a {
+    color: #A9C9EF;
+}
+.login-page .account-card button {
+    background: #426F98 !important;
+    color: #FFFFFF !important;
+    border: none;
+}
+
+.login-page .account-card button:hover {
+    background: #668FB5 !important;
+}
+/* LOGIN ROLE PAGE */
+
+.login-page .account-card {
+    background: #172B49;
+    border: 1px solid #263F66;
+    color: #FFFFFF;
+}
+
+.login-page .account-card h2,
+.login-page .account-card p {
+    color: #FFFFFF;
+}
+
+.login-page .account-card button {
+    background: #426F98;
+    color: #FFFFFF;
+    border: none;
+}
+
+.login-page .account-card button:hover {
+    background: #668FB5;
+}
+
+.login-page .account-card a {
+    color: #A9C9EF;
+}
+.auth-buttons button.auth-btn {
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.auth-buttons button.auth-btn:hover {
+    background: white;
+    color: var(--primary-dark);
+}
+
+/* MY FAVOURITES PAGE */
+
+.favorite-item {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 15px;
+}
+
+.favorite-item h3 {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.favorite-item p {
+    color: var(--muted);
+    margin: 6px 0;
+}
+
+.favorite-item button {
+    background: #426F98;
+    color: #FFFFFF;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.favorite-item button:hover {
+    background: #668FB5;
+}
+
+.favorite-item button:hover {
+    background: var(--accent);
+}
+
+#favoritesMessage {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* FAVOURITE BUTTON ON PRODUCT CARDS */
+
+.favorite-btn {
+    background: var(--primary-dark);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.favorite-btn:hover {
+    background: var(--accent);
+}
+
+.favorite-btn.saved {
+    background: #DCEFE5;
+    color: #26734D;
+    cursor: default;
+}
+
+.favorite-btn:disabled {
+    opacity: 0.8;
+}
+/* FAVOURITE BUTTON - BLUE THEME */
+
+.product-card button.favorite-btn {
+    background-color: #426F98 !important;
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 50px;
+}
+
+.product-card button.favorite-btn:hover {
+    background-color: #668FB5 !important;
+}
+
+.product-card button.favorite-btn.saved {
+    background-color: #263F66 !important;
+    color: #FFFFFF !important;
+}
+.product-info-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.product-info-content button {
+    background: #263F66 !important;
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 50px;
+    padding: 11px 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.product-info-content button:hover {
+    background: #172B49 !important;
+}
+
+.product-info-content button.saved {
+    background: #172B49 !important;
 }

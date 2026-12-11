@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | zSaverX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+    <header>
+        <h1><a href="index.html">zSaverX</a></h1>
+        <p>Find smarter. Shop fresher.</p>
+    </header>
+
+    <main class="account-container">
+
+        <section class="account-card">
+
+            <h2>Welcome Back</h2>
+            <p>Please select your account type.</p>
+
+            <button onclick="selectRole('customer')">
+                Customer Login
+            </button>
+
+            <button onclick="selectRole('employee')">
+                Employee Login
+            </button>
+
+            <p>
+                New customer?
+                <a href="register.html">Create an account</a>
+            </p>
+
+            <a href="index.html">Back to Home</a>
+
+        </section>
+
+    </main>
+
+    <script>
+        function selectRole(role) {
+            window.location.href = `login.html?role=${role}`;
+        }
+    </script>
+
+</body>
+</html>
