@@ -1,12 +1,12 @@
 import os
 import jwt
 
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pwdlib import PasswordHash
 
 from fastapi import Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, EmailStr
 
 from psycopg.errors import UniqueViolation
 
@@ -22,7 +22,14 @@ from database import (
     add_favorite,
     remove_favorite,
     get_user_favorites,
-    update_user_password
+    update_user_password,
+    create_expiry_report,
+    get_user_expiry_reports,
+    get_employee_expiry_reports,
+    review_expiry_report,
+    get_employee_inventory,
+    update_employee_inventory,
+    get_employee_audit_logs
 )
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -46,9 +53,8 @@ security = HTTPBearer(auto_error=False)
 
 class RegisterRequest(BaseModel):
     username: str = Field(min_length=3, max_length=100)
-    email: str = Field(min_length=5, max_length=255)
+    email: EmailStr
     password: str = Field(min_length=8)
-
 
 class LoginRequest(BaseModel):
     email: str
@@ -61,6 +67,21 @@ class ChangePasswordRequest(BaseModel):
     current_password: str
     new_password: str = Field(min_length=8)
     confirm_password: str = Field(min_length=8)
+
+class ExpiryReportRequest(BaseModel):
+    product_name: str = Field(min_length=1, max_length=255)
+    supermarket: str = Field(min_length=1, max_length=100)
+    branch_name: str = Field(min_length=1, max_length=255)
+    reported_expiry_date: date
+
+class ExpiryReportReviewRequest(BaseModel):
+    action: str = Field(min_length=1)
+    selected_batch_id: int | None = Field(default=None, gt=0)
+    review_notes: str | None = None
+
+class InventoryUpdateRequest(BaseModel):
+    quantity: int = Field(ge=0)
+    expiry_date: date
 
 app = FastAPI()
 
@@ -542,6 +563,177 @@ def login_user(user: LoginRequest):
             "role": existing_user[4],
             "branch_id": existing_user[5]
         }
+    }
+
+# =========================
+# CUSTOMER EXPIRY REPORT API
+# =========================
+
+@app.post("/expiry-reports")
+def submit_expiry_report(
+    request: ExpiryReportRequest,
+    current_user: dict = Depends(require_customer)
+):
+
+    # Clean up customer input
+    product_name = request.product_name.strip()
+    supermarket = request.supermarket.strip()
+    branch_name = request.branch_name.strip()
+
+    if not product_name or not supermarket or not branch_name:
+        raise HTTPException(
+            status_code=400,
+            detail="Product, supermarket and branch names are required."
+        )
+
+    result = create_expiry_report(
+        user_id=current_user["id"],
+        product_name=product_name,
+        supermarket=supermarket,
+        branch_name=branch_name,
+        reported_expiry_date=request.reported_expiry_date
+    )
+
+    if result.get("error") == "branch_not_found":
+        raise HTTPException(
+            status_code=404,
+            detail="We couldn't find this branch. Please check the supermarket and branch names."
+        )
+
+    return {
+        "message": "Expiry report submitted successfully!",
+        "report": result
+    }
+
+# =========================
+# CUSTOMER EXPIRY REPORT HISTORY API
+# =========================
+
+@app.get("/expiry-reports/my-reports")
+def get_my_expiry_reports(
+    current_user: dict = Depends(require_customer)
+):
+    reports = get_user_expiry_reports(
+        user_id=current_user["id"]
+    )
+
+    return {
+        "reports": reports
+    }
+
+# =========================
+# EMPLOYEE EXPIRY REPORT QUEUE API
+# =========================
+
+@app.get("/employee/expiry-reports")
+def get_employee_reports(
+    current_user: dict = Depends(require_employee)
+):
+    reports = get_employee_expiry_reports(
+        branch_id=current_user["branch_id"]
+    )
+
+    return {
+        "reports": reports
+    }
+
+
+# =========================
+# EMPLOYEE REVIEW EXPIRY REPORT API
+# =========================
+
+@app.post("/employee/expiry-reports/{report_id}/review")
+def review_employee_expiry_report(
+    report_id: int,
+    request: ExpiryReportReviewRequest,
+    current_user: dict = Depends(require_employee)
+):
+    result = review_expiry_report(
+        report_id=report_id,
+        employee_id=current_user["id"],
+        employee_branch_id=current_user["branch_id"],
+        action=request.action.lower(),
+        selected_batch_id=request.selected_batch_id,
+        review_notes=request.review_notes
+    )
+
+    if result.get("error") == "report_not_found":
+        raise HTTPException(
+            status_code=404,
+            detail="Report not found for your branch."
+        )
+
+    if result.get("error") == "already_reviewed":
+        raise HTTPException(
+            status_code=409,
+            detail="This report has already been reviewed."
+        )
+
+    if result.get("error") in (
+        "invalid_action",
+        "batch_required",
+        "invalid_batch",
+        "rejection_reason_required"
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail=result["error"]
+        )
+
+    return result
+
+@app.get("/employee/inventory")
+def employee_inventory(
+    current_user: dict = Depends(require_employee)
+):
+    inventory = get_employee_inventory(
+        current_user["branch_id"]
+    )
+
+    return {
+        "inventory": inventory
+    }
+
+@app.put("/employee/inventory/{batch_id}")
+def update_inventory(
+    batch_id: int,
+    request: InventoryUpdateRequest,
+    current_user: dict = Depends(require_employee)
+):
+    result = update_employee_inventory(
+        batch_id=batch_id,
+        branch_id=current_user["branch_id"],
+        user_id=current_user["id"],
+        quantity=request.quantity,
+        expiry_date=request.expiry_date
+    )
+
+    if result is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Inventory batch not found in your assigned branch."
+        )
+
+    return {
+        "message": "Inventory updated successfully!",
+        "inventory": result
+    }
+
+
+# =========================
+# EMPLOYEE AUDIT LOG API
+# =========================
+
+@app.get("/employee/audit-logs")
+def employee_audit_logs(
+    current_user: dict = Depends(require_employee)
+):
+    logs = get_employee_audit_logs(
+        current_user["branch_id"]
+    )
+
+    return {
+        "audit_logs": logs
     }
 
 # =========================

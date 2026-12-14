@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Product Report | zSaverX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="report-header">
+    <div class="report-brand">
+        <a href="index.html" class="logo">zSaverX</a>
+        <p>Find smarter. Shop fresher.</p>
+    </div>
+
+    <a href="my-reports.html" class="auth-btn">
+        My Reports
+    </a>
+    </header>
+
+    <main class="report-container">
+
+        <h2>Submit an Expiry Report</h2>
+
+        <p>
+            Spotted an expiry date that doesn't match our records?
+            Let us know so our team can verify it.
+        </p>
+
+        <form id="reportForm">
+
+            <label for="productName">Product Name</label>
+            <input
+                type="text"
+                id="productName"
+                placeholder="e.g. Aloe Vera Sheet Mask"
+                required
+            >
+
+            <label for="supermarket">Supermarket</label>
+            <input
+                type="text"
+                id="supermarket"
+                placeholder="e.g. Cold Storage"
+                required
+            >
+
+            <label for="branchName">Branch Name</label>
+            <input
+                type="text"
+                id="branchName"
+                placeholder="e.g. Hougang Sample Outlet"
+                required
+            >
+
+            <label for="expiryDate">Expiry Date on Product (DD/MM/YYYY)</label>
+            <input
+                type="date"
+                id="expiryDate"
+                required
+            >
+
+            <button type="submit" id="submitReportBtn">
+                Submit Report
+            </button>
+
+        </form>
+
+        <p id="reportMessage"></p>
+
+        <a href="index.html" class="back-link">
+            Back to Home
+        </a>
+
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="report.js"></script>
+
+</body>
+</html>

@@ -466,18 +466,19 @@ section h2 {
 }
 
 .account-card button {
-    background: var(--primary-dark);
+    background: #426F98;
     color: white;
     border: none;
     padding: 13px;
-    border-radius: 6px;
+    border-radius: 12px;
     cursor: pointer;
     font-size: 15px;
     margin-top: 10px;
+    font-weight: 600;
 }
 
 .account-card button:hover {
-    background: var(--accent);
+    background: #315B82;
 }
 
 .account-card a {
@@ -776,4 +777,474 @@ section h2 {
 
 .product-info-content button.saved {
     background: #172B49 !important;
+}
+
+/* Expiry Report Page */
+
+.report-container {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.report-container h2 {
+    color: #315B82;
+    margin-bottom: 12px;
+}
+
+.report-container p {
+    color: #263747;
+    line-height: 1.6;
+}
+
+#reportForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+#reportForm label {
+    font-weight: 600;
+    color: #263747;
+    margin-top: 8px;
+}
+
+#reportForm input {
+    padding: 12px;
+    border: 1px solid #DCE5ED;
+    border-radius: 10px;
+    font-size: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#submitReportBtn {
+    margin-top: 16px;
+    padding: 13px;
+    background: #426F98;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#submitReportBtn:hover {
+    background: #315B82;
+}
+
+#reportMessage {
+    margin-top: 16px;
+    font-weight: 600;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: #426F98;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .report-container {
+        margin: 20px 15px;
+        padding: 22px;
+    }
+}
+/* Report Page Header */
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    gap: 15px;
+}
+
+.report-brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.report-brand p {
+    margin: 5px 0 0;
+}
+
+.report-header .auth-btn {
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+@media (max-width: 500px) {
+    .report-header {
+        padding: 12px 15px;
+    }
+}
+
+/* My Reports Page */
+
+.my-reports-container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.my-reports-container h2 {
+    color: #315B82;
+    margin-bottom: 12px;
+}
+
+.my-reports-description {
+    color: #263747;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.report-card {
+    border: 1px solid #DCE5ED;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    background: #FFFFFF;
+}
+
+.report-card h3 {
+    color: #315B82;
+    margin: 14px 0;
+}
+
+.report-card p {
+    color: #263747;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.report-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.report-status.pending {
+    background: #FFF2CC;
+    color: #805B00;
+}
+
+.report-status.approved {
+    background: #DDF3E4;
+    color: #216E3A;
+}
+
+.report-status.rejected {
+    background: #FCE4E4;
+    color: #A12626;
+}
+
+.rejection-reason {
+    background: #F2F6FA;
+    border-left: 4px solid #426F98;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 14px !important;
+}
+
+@media (max-width: 600px) {
+    .my-reports-container {
+        margin: 20px 15px;
+        padding: 22px;
+    }
+}
+
+/* Employee Report Review Page */
+
+.employee-reports-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+}
+
+.employee-reports-container h2 {
+    color: #315B82;
+    margin-bottom: 10px;
+}
+
+.employee-reports-container > p {
+    color: #263747;
+    line-height: 1.6;
+}
+
+.employee-report-card {
+    background: white;
+    border: 1px solid #DCE5ED;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.employee-report-card h3 {
+    color: #315B82;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.employee-report-card p {
+    color: #263747;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+.batch-select,
+.rejection-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DCE5ED;
+    border-radius: 10px;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin-top: 8px;
+    background: #F8FAFC;
+    color: #263747;
+}
+
+.rejection-input {
+    min-height: 85px;
+    resize: vertical;
+    margin-top: 18px;
+    font-family: inherit;
+}
+
+.review-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.review-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.approve-btn {
+    background: #426F98;
+    color: white;
+}
+
+.approve-btn:hover {
+    background: #315B82;
+}
+
+.reject-btn {
+    background: #FCE8E6;
+    color: #B42318;
+}
+
+.reject-btn:hover {
+    background: #F8D7D4;
+}
+
+.review-buttons button:disabled {
+    background: #DCE5ED;
+    color: #718096;
+    cursor: not-allowed;
+}
+
+#reportsMessage {
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+
+    .employee-reports-container {
+        margin: 20px 15px;
+        padding: 15px;
+    }
+
+    .employee-report-card {
+        padding: 18px;
+    }
+
+    .review-buttons {
+        flex-direction: column;
+    }
+
+}
+
+.inventory-controls {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.inventory-controls input,
+.inventory-controls select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DCE5ED;
+    border-radius: 10px;
+    font-size: 14px;
+    background: white;
+    box-sizing: border-box;
+    color: #263747;
+}
+
+.inventory-controls input:focus,
+.inventory-controls select:focus {
+    outline: none;
+    border-color: #668FB5;
+}
+
+@media (max-width: 600px) {
+    .inventory-controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+.inventory-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.summary-card {
+    background: white;
+    border: 1px solid #DCE5ED;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.summary-icon {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.summary-card h3 {
+    color: #718096;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.summary-card p {
+    color: #426F98;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0 0 5px;
+}
+
+.summary-card span {
+    color: #718096;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .inventory-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .summary-card {
+        padding: 16px;
+    }
+}
+.inventory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.inventory-header .auth-btn {
+    margin-left: auto;
+}
+
+/* =========================
+   AUDIT LOGS PAGE
+========================= */
+
+.audit-log-card {
+    background: #FFFFFF;
+    border: 1px solid #DCE5ED;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.audit-log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.audit-log-header h3 {
+    color: #426F98;
+    margin: 0;
+}
+
+.audit-log-header span {
+    background: #F2F6FA;
+    color: #426F98;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.audit-log-card p {
+    color: #263747;
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+.audit-log-changes {
+    background: #F2F6FA;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.audit-log-date {
+    color: #718096 !important;
+    font-size: 13px;
+    text-align: right;
+    margin-top: 15px !important;
+}
+
+@media (max-width: 600px) {
+    .audit-log-card {
+        padding: 15px;
+    }
+
+    .audit-log-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .audit-log-date {
+        text-align: left;
+    }
 }

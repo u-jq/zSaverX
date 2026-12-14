@@ -21,7 +21,7 @@ function updateNavigation() {
     if (user.role === "customer") {
 
         authButtons.innerHTML = `
-            <a href="submit-report.html" class="auth-btn">
+            <a href="report.html" class="auth-btn">
                 Submit Product Report
             </a>
 
@@ -37,7 +37,6 @@ function updateNavigation() {
                 Logout
             </button>
         `;
-
     }
 
     // Employee navigation
@@ -48,7 +47,7 @@ function updateNavigation() {
                 Update Inventory
             </a>
 
-            <a href="reports.html" class="auth-btn">
+            <a href="review-reports.html" class="auth-btn">
                 Review Product Reports
             </a>
 
@@ -60,7 +59,6 @@ function updateNavigation() {
                 Logout
             </button>
         `;
-
     }
 
     // Logout button
