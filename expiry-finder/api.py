@@ -57,9 +57,9 @@ class RegisterRequest(BaseModel):
     password: str = Field(min_length=8)
 
 class LoginRequest(BaseModel):
-    email: str
-    password: str
-
+    email: EmailStr
+    password: str = Field(min_length=8)
+    
 class FavoriteRequest(BaseModel):
     product_id: int = Field(gt=0)
 
