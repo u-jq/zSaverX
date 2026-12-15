@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict FB4bcyO1wbC5w8Mj42cIKN1RjIPMZ53IfPcvTPFqQnyJaMuWYxEn4hBHtEXHPRG
+\restrict OjfFDtof3Jgj4GZDe7bOZaS6hhmp7sytOUxyQyZPhPgrPDmqf1TVUvK0zaHmfFm
 
 -- Dumped from database version 19.0
 -- Dumped by pg_dump version 19.0
@@ -20,1837 +20,1846 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
--- Data for Name: branches; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: branches; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-INSERT INTO public.branches (id, supermarket, branch_name, location) VALUES (4, 'FairPrice', 'Sengkang Sample Outlet', 'Sengkang');
-INSERT INTO public.branches (id, supermarket, branch_name, location) VALUES (5, 'Cold Storage', 'Sengkang Sample Outlet', 'Sengkang');
-INSERT INTO public.branches (id, supermarket, branch_name, location) VALUES (6, 'Giant', 'Sengkang Sample Outlet', 'Sengkang');
-INSERT INTO public.branches (id, supermarket, branch_name, location) VALUES (7, 'FairPrice', 'Serangoon Sample Outlet', 'Serangoon');
-INSERT INTO public.branches (id, supermarket, branch_name, location) VALUES (8, 'Cold Storage', 'Serangoon Sample Outlet', 'Serangoon');
-INSERT INTO public.branches (id, supermarket, branch_name, location) VALUES (9, 'Giant', 'Serangoon Sample Outlet', 'Serangoon');
-INSERT INTO public.branches (id, supermarket, branch_name, location) VALUES (1, 'FairPrice', 'Hougang Sample Outlet', 'Hougang');
-INSERT INTO public.branches (id, supermarket, branch_name, location) VALUES (2, 'Cold Storage', 'Hougang Sample Outlet', 'Hougang');
-INSERT INTO public.branches (id, supermarket, branch_name, location) VALUES (3, 'Giant', 'Hougang Sample Outlet', 'Hougang');
-
-
---
--- Data for Name: products; Type: TABLE DATA; Schema: public; Owner: postgres
---
-
-INSERT INTO public.products (id, name, category, price) VALUES (57, 'Greek Yogurt', 'Dairy', 6.50);
-INSERT INTO public.products (id, name, category, price) VALUES (58, 'Strawberry Yogurt', 'Dairy', 4.20);
-INSERT INTO public.products (id, name, category, price) VALUES (59, 'Vanilla Yogurt', 'Dairy', 3.80);
-INSERT INTO public.products (id, name, category, price) VALUES (60, 'Chocolate Milk', 'Dairy', 5.50);
-INSERT INTO public.products (id, name, category, price) VALUES (61, 'Eggs (10 pack)', 'Eggs', 3.80);
-INSERT INTO public.products (id, name, category, price) VALUES (62, 'White Bread', 'Bakery', 2.50);
-INSERT INTO public.products (id, name, category, price) VALUES (63, 'Wholemeal Bread', 'Bakery', 3.00);
-INSERT INTO public.products (id, name, category, price) VALUES (64, 'Orange Juice', 'Drinks', 4.20);
-INSERT INTO public.products (id, name, category, price) VALUES (65, 'Apple Juice', 'Drinks', 3.90);
-INSERT INTO public.products (id, name, category, price) VALUES (67, 'Cheddar Cheese', 'Dairy', 5.50);
-INSERT INTO public.products (id, name, category, price) VALUES (68, 'Oat Milk', 'Drinks', 4.50);
-INSERT INTO public.products (id, name, category, price) VALUES (4, 'Quail Eggs (15 pack)', 'Eggs', 4.50);
-INSERT INTO public.products (id, name, category, price) VALUES (70, 'Garnier Hydra Bomb Sheet Mask', 'Beauty Masks', 3.50);
-INSERT INTO public.products (id, name, category, price) VALUES (71, 'Torriden Dive-In Sheet Mask', 'Beauty Masks', 4.50);
-INSERT INTO public.products (id, name, category, price) VALUES (72, 'Mediheal Tea Tree Sheet Mask', 'Beauty Masks', 3.90);
-INSERT INTO public.products (id, name, category, price) VALUES (73, 'Vitamin C (30 tablets)', 'Supplements', 12.90);
-INSERT INTO public.products (id, name, category, price) VALUES (74, 'Vitamin D3 (60 tablets)', 'Supplements', 14.90);
-INSERT INTO public.products (id, name, category, price) VALUES (75, 'Multivitamin (30 tablets)', 'Supplements', 18.90);
-INSERT INTO public.products (id, name, category, price) VALUES (76, 'Hyaluronic Acid Serum', 'Skincare', 16.90);
-INSERT INTO public.products (id, name, category, price) VALUES (77, 'Facial Moisturiser', 'Skincare', 14.90);
-INSERT INTO public.products (id, name, category, price) VALUES (78, 'Croissants', 'Bakery', 4.50);
-INSERT INTO public.products (id, name, category, price) VALUES (79, 'Blueberry Muffins', 'Bakery', 4.80);
-INSERT INTO public.products (id, name, category, price) VALUES (80, 'Garlic Bread', 'Bakery', 3.90);
-INSERT INTO public.products (id, name, category, price) VALUES (81, 'Banana Bread', 'Bakery', 4.50);
-INSERT INTO public.products (id, name, category, price) VALUES (82, 'Hydrating Sheet Mask', 'Beauty Masks', 3.50);
-INSERT INTO public.products (id, name, category, price) VALUES (83, 'Aloe Vera Sheet Mask', 'Beauty Masks', 3.80);
-INSERT INTO public.products (id, name, category, price) VALUES (84, 'Collagen Sheet Mask', 'Beauty Masks', 4.50);
-INSERT INTO public.products (id, name, category, price) VALUES (85, 'Soy Milk', 'Drinks', 3.80);
-INSERT INTO public.products (id, name, category, price) VALUES (86, 'Green Tea', 'Drinks', 2.50);
-INSERT INTO public.products (id, name, category, price) VALUES (87, 'Lemon Tea', 'Drinks', 2.80);
-INSERT INTO public.products (id, name, category, price) VALUES (88, 'Brown Eggs (10 pack)', 'Eggs', 4.50);
-INSERT INTO public.products (id, name, category, price) VALUES (89, 'Omega-3 Eggs (10 pack)', 'Eggs', 5.80);
-INSERT INTO public.products (id, name, category, price) VALUES (90, 'Free Range Eggs (10 pack)', 'Eggs', 6.50);
-INSERT INTO public.products (id, name, category, price) VALUES (91, 'Organic Eggs (10 pack)', 'Eggs', 7.50);
-INSERT INTO public.products (id, name, category, price) VALUES (1, 'Milk', 'Dairy', 4.00);
-INSERT INTO public.products (id, name, category, price) VALUES (92, 'Frozen Chicken Nuggets', 'Frozen Foods', 8.90);
-INSERT INTO public.products (id, name, category, price) VALUES (93, 'Frozen Chicken Wings', 'Frozen Foods', 9.90);
-INSERT INTO public.products (id, name, category, price) VALUES (94, 'Frozen Dumplings', 'Frozen Foods', 7.50);
-INSERT INTO public.products (id, name, category, price) VALUES (95, 'Frozen Fish Fillets', 'Frozen Foods', 10.90);
-INSERT INTO public.products (id, name, category, price) VALUES (96, 'Frozen French Fries', 'Frozen Foods', 4.50);
-INSERT INTO public.products (id, name, category, price) VALUES (97, 'Frozen Hawaiian Pizza', 'Frozen Foods', 8.90);
-INSERT INTO public.products (id, name, category, price) VALUES (98, 'Facial Cleanser', 'Skincare', 12.90);
-INSERT INTO public.products (id, name, category, price) VALUES (99, 'Sunscreen', 'Skincare', 18.90);
-INSERT INTO public.products (id, name, category, price) VALUES (100, 'Night Cream', 'Skincare', 19.90);
-INSERT INTO public.products (id, name, category, price) VALUES (101, 'Hydrating Toner', 'Skincare', 15.90);
-INSERT INTO public.products (id, name, category, price) VALUES (102, 'Calcium (30 tablets)', 'Supplements', 13.90);
-INSERT INTO public.products (id, name, category, price) VALUES (103, 'Omega-3 (30 capsules)', 'Supplements', 16.90);
-INSERT INTO public.products (id, name, category, price) VALUES (104, 'Probiotics (30 capsules)', 'Supplements', 19.90);
+COPY public.branches (id, supermarket, branch_name, location) FROM stdin;
+4	FairPrice	Sengkang Sample Outlet	Sengkang
+5	Cold Storage	Sengkang Sample Outlet	Sengkang
+6	Giant	Sengkang Sample Outlet	Sengkang
+7	FairPrice	Serangoon Sample Outlet	Serangoon
+8	Cold Storage	Serangoon Sample Outlet	Serangoon
+9	Giant	Serangoon Sample Outlet	Serangoon
+1	FairPrice	Hougang Sample Outlet	Hougang
+2	Cold Storage	Hougang Sample Outlet	Hougang
+3	Giant	Hougang Sample Outlet	Hougang
+\.
 
 
 --
--- Data for Name: store_listings; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: products; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (1, 1, 1, 4.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (2, 1, 2, 3.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (3, 1, 3, 3.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (4, 60, 1, 5.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (5, 60, 2, 5.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (6, 60, 3, 4.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (7, 57, 2, 6.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (8, 58, 2, 4.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (9, 57, 1, 6.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (10, 57, 3, 6.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (12, 68, 9, 4.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (13, 61, 4, 3.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (14, 63, 3, 2.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (16, 65, 1, 3.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (17, 68, 7, 4.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (18, 67, 5, 5.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (19, 63, 7, 3.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (20, 65, 4, 4.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (21, 68, 3, 4.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (22, 63, 9, 3.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (23, 61, 1, 3.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (24, 65, 7, 4.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (25, 68, 1, 4.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (26, 63, 4, 3.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (27, 62, 2, 2.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (28, 61, 3, 3.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (29, 65, 9, 3.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (30, 64, 5, 4.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (31, 61, 7, 4.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (32, 68, 4, 4.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (33, 65, 3, 3.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (34, 61, 9, 3.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (35, 63, 1, 3.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (36, 62, 5, 2.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (37, 64, 2, 4.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (38, 61, 8, 4.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (39, 68, 6, 4.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (40, 63, 6, 2.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (41, 65, 8, 4.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (43, 65, 6, 3.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (45, 63, 8, 3.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (46, 61, 6, 3.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (47, 67, 2, 5.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (48, 68, 8, 5.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (49, 65, 5, 4.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (51, 67, 4, 5.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (52, 64, 9, 4.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (54, 64, 7, 4.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (55, 61, 5, 4.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (56, 64, 3, 4.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (58, 62, 8, 3.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (59, 67, 1, 5.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (61, 64, 1, 4.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (64, 62, 6, 2.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (66, 67, 3, 5.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (68, 68, 5, 4.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (69, 67, 7, 5.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (71, 63, 5, 3.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (73, 67, 9, 5.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (74, 64, 4, 4.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (75, 62, 1, 2.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (76, 64, 6, 4.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (77, 67, 8, 6.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (78, 68, 2, 4.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (79, 63, 2, 3.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (80, 62, 4, 2.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (83, 65, 2, 4.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (85, 62, 7, 2.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (87, 62, 9, 2.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (88, 61, 2, 4.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (89, 64, 8, 4.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (90, 67, 6, 5.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (91, 62, 3, 2.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (92, 4, 1, 4.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (94, 59, 2, 4.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (95, 4, 3, 4.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (96, 59, 3, 3.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (98, 4, 2, 4.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (100, 59, 1, 3.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (101, 57, 4, 6.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (102, 58, 4, 4.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (103, 59, 4, 3.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (104, 60, 4, 5.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (105, 4, 4, 4.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (106, 1, 4, 4.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (108, 57, 5, 6.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (109, 58, 5, 4.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (110, 59, 5, 4.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (111, 60, 5, 5.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (112, 4, 5, 4.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (113, 1, 5, 4.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (115, 57, 6, 6.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (116, 58, 6, 4.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (117, 59, 6, 3.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (118, 60, 6, 5.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (119, 4, 6, 4.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (120, 1, 6, 3.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (122, 57, 7, 6.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (123, 58, 7, 4.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (124, 59, 7, 4.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (125, 60, 7, 5.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (126, 4, 7, 4.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (127, 1, 7, 4.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (129, 57, 8, 7.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (130, 58, 8, 4.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (131, 59, 8, 4.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (132, 60, 8, 6.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (133, 4, 8, 5.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (134, 1, 8, 4.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (136, 57, 9, 6.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (137, 58, 9, 4.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (138, 59, 9, 3.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (139, 60, 9, 5.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (140, 4, 9, 4.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (141, 1, 9, 4.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (143, 58, 1, 4.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (144, 58, 3, 4.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (145, 75, 6, 18.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (146, 76, 5, 17.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (147, 70, 6, 3.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (148, 77, 8, 15.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (149, 73, 8, 13.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (150, 72, 5, 4.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (151, 71, 5, 4.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (152, 77, 6, 14.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (153, 74, 5, 15.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (154, 73, 6, 12.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (155, 70, 8, 4.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (156, 75, 8, 19.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (157, 75, 7, 19.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (158, 71, 2, 4.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (159, 77, 1, 14.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (160, 73, 1, 12.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (161, 72, 2, 4.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (162, 70, 9, 3.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (163, 74, 2, 15.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (164, 75, 9, 18.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (165, 70, 7, 3.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (166, 70, 3, 3.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (167, 75, 3, 18.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (168, 73, 4, 13.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (169, 77, 4, 15.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (170, 73, 9, 12.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (171, 76, 2, 17.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (172, 70, 1, 3.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (173, 77, 9, 14.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (174, 73, 7, 13.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (175, 77, 7, 15.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (176, 75, 1, 18.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (177, 77, 3, 14.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (178, 73, 3, 12.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (179, 75, 4, 19.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (180, 70, 4, 3.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (181, 74, 9, 14.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (182, 75, 2, 19.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (183, 72, 7, 4.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (184, 71, 7, 4.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (185, 74, 7, 15.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (186, 72, 9, 3.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (187, 76, 1, 16.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (188, 70, 2, 3.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (189, 71, 9, 4.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (190, 74, 3, 14.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (191, 76, 4, 17.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (192, 71, 3, 4.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (193, 72, 3, 3.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (194, 76, 7, 17.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (195, 74, 1, 14.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (196, 71, 1, 4.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (197, 77, 2, 15.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (198, 73, 2, 13.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (199, 72, 1, 3.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (200, 76, 9, 16.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (201, 72, 4, 4.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (202, 71, 4, 4.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (203, 76, 3, 16.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (204, 74, 4, 15.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (205, 71, 6, 4.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (206, 72, 6, 3.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (207, 73, 5, 13.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (208, 77, 5, 15.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (209, 74, 6, 14.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (210, 76, 8, 17.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (211, 76, 6, 16.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (212, 75, 5, 19.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (213, 70, 5, 3.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (214, 74, 8, 15.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (215, 71, 8, 5.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (216, 72, 8, 4.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (217, 78, 4, 4.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (218, 79, 4, 4.85);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (219, 80, 4, 3.98);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (220, 81, 4, 4.64);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (221, 82, 4, 3.64);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (222, 83, 4, 3.99);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (223, 84, 4, 4.28);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (224, 85, 4, 3.65);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (225, 86, 4, 2.43);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (226, 87, 4, 2.74);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (227, 88, 4, 4.46);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (228, 89, 4, 5.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (229, 90, 4, 6.57);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (230, 91, 4, 7.65);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (231, 92, 4, 9.17);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (232, 93, 4, 10.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (233, 94, 4, 7.88);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (234, 95, 4, 10.36);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (235, 96, 4, 4.32);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (236, 97, 4, 8.63);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (237, 98, 4, 12.64);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (238, 99, 4, 18.71);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (239, 100, 4, 19.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (240, 101, 4, 16.06);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (241, 102, 4, 14.18);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (242, 103, 4, 17.41);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (243, 104, 4, 20.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (244, 78, 5, 4.55);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (245, 79, 5, 4.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (246, 80, 5, 4.02);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (247, 81, 5, 4.68);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (248, 82, 5, 3.68);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (249, 83, 5, 3.61);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (250, 84, 5, 4.32);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (251, 85, 5, 3.69);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (252, 86, 5, 2.45);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (253, 87, 5, 2.77);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (254, 88, 5, 4.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (255, 89, 5, 5.86);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (256, 90, 5, 6.63);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (257, 91, 5, 7.73);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (258, 92, 5, 9.26);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (259, 93, 5, 10.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (260, 94, 5, 7.13);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (261, 95, 5, 10.46);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (262, 96, 5, 4.37);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (263, 97, 5, 8.72);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (264, 98, 5, 12.77);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (265, 99, 5, 18.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (266, 100, 5, 20.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (267, 101, 5, 16.22);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (268, 102, 5, 14.32);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (269, 103, 5, 17.58);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (270, 104, 5, 20.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (271, 78, 6, 4.59);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (272, 79, 6, 4.94);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (273, 80, 6, 4.06);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (274, 81, 6, 4.73);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (275, 82, 6, 3.33);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (276, 83, 6, 3.65);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (277, 84, 6, 4.37);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (278, 85, 6, 3.72);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (279, 86, 6, 2.48);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (280, 87, 6, 2.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (281, 88, 6, 4.55);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (282, 89, 6, 5.92);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (283, 90, 6, 6.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (284, 91, 6, 7.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (285, 92, 6, 9.35);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (286, 93, 6, 9.41);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (287, 94, 6, 7.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (288, 95, 6, 10.57);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (289, 96, 6, 4.41);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (290, 97, 6, 8.81);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (291, 98, 6, 12.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (292, 99, 6, 19.09);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (293, 100, 6, 20.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (294, 101, 6, 16.38);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (295, 102, 6, 14.46);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (296, 103, 6, 17.75);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (297, 104, 6, 18.91);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (298, 78, 7, 4.64);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (299, 79, 7, 4.99);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (300, 80, 7, 4.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (301, 81, 7, 4.28);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (302, 82, 7, 3.36);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (303, 83, 7, 3.69);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (304, 84, 7, 4.41);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (305, 85, 7, 3.76);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (306, 86, 7, 2.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (307, 87, 7, 2.83);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (308, 88, 7, 4.59);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (309, 89, 7, 5.97);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (310, 90, 7, 6.76);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (311, 91, 7, 7.88);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (312, 92, 7, 8.46);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (313, 93, 7, 9.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (314, 94, 7, 7.28);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (315, 95, 7, 10.68);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (316, 96, 7, 4.46);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (317, 97, 7, 8.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (318, 98, 7, 13.03);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (319, 99, 7, 19.28);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (320, 100, 7, 20.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (321, 101, 7, 16.54);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (322, 102, 7, 14.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (323, 103, 7, 16.06);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (324, 104, 7, 19.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (325, 78, 8, 4.68);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (326, 79, 8, 5.04);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (327, 80, 8, 3.71);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (328, 81, 8, 4.32);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (329, 82, 8, 3.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (330, 83, 8, 3.72);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (331, 84, 8, 4.46);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (332, 85, 8, 3.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (333, 86, 8, 2.53);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (334, 87, 8, 2.86);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (335, 88, 8, 4.64);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (336, 89, 8, 6.03);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (337, 90, 8, 6.83);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (338, 91, 8, 7.13);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (339, 92, 8, 8.54);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (340, 93, 8, 9.60);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (341, 94, 8, 7.35);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (342, 95, 8, 10.79);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (343, 96, 8, 4.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (344, 97, 8, 8.99);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (345, 98, 8, 13.16);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (346, 99, 8, 19.47);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (347, 100, 8, 20.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (348, 101, 8, 16.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (349, 102, 8, 13.21);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (350, 103, 8, 16.22);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (351, 104, 8, 19.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (352, 78, 9, 4.73);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (353, 79, 9, 4.56);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (354, 80, 9, 3.74);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (355, 81, 9, 4.37);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (356, 82, 9, 3.43);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (357, 83, 9, 3.76);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (358, 84, 9, 4.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (359, 85, 9, 3.84);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (360, 86, 9, 2.55);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (361, 87, 9, 2.88);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (362, 88, 9, 4.68);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (363, 89, 9, 6.09);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (364, 90, 9, 6.18);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (365, 91, 9, 7.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (366, 92, 9, 8.63);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (367, 93, 9, 9.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (368, 94, 9, 7.43);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (369, 95, 9, 10.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (370, 96, 9, 4.55);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (371, 97, 9, 9.08);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (372, 98, 9, 13.29);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (373, 99, 9, 19.66);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (374, 100, 9, 20.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (375, 101, 9, 15.11);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (376, 102, 9, 13.34);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (377, 103, 9, 16.39);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (378, 104, 9, 19.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (379, 78, 1, 4.37);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (380, 79, 1, 4.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (381, 80, 1, 3.86);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (382, 81, 1, 4.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (383, 82, 1, 3.54);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (384, 83, 1, 3.88);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (385, 84, 1, 4.64);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (386, 85, 1, 3.95);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (387, 86, 1, 2.63);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (388, 87, 1, 2.66);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (389, 88, 1, 4.32);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (390, 89, 1, 5.63);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (391, 90, 1, 6.37);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (392, 91, 1, 7.43);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (393, 92, 1, 8.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (394, 93, 1, 10.00);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (395, 94, 1, 7.65);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (396, 95, 1, 11.23);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (397, 96, 1, 4.68);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (398, 97, 1, 9.35);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (399, 98, 1, 12.26);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (400, 99, 1, 18.14);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (401, 100, 1, 19.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (402, 101, 1, 15.58);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (403, 102, 1, 13.76);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (404, 103, 1, 16.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (405, 104, 1, 20.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (406, 78, 2, 4.41);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (407, 79, 2, 4.75);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (408, 80, 2, 3.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (409, 81, 2, 4.55);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (410, 82, 2, 3.57);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (411, 83, 2, 3.91);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (412, 84, 2, 4.68);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (413, 85, 2, 3.99);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (414, 86, 2, 2.38);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (415, 87, 2, 2.69);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (416, 88, 2, 4.37);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (417, 89, 2, 5.68);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (418, 90, 2, 6.44);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (419, 91, 2, 7.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (420, 92, 2, 8.99);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (421, 93, 2, 10.10);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (422, 94, 2, 7.73);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (423, 95, 2, 11.34);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (424, 96, 2, 4.73);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (425, 97, 2, 8.46);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (426, 98, 2, 12.38);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (427, 99, 2, 18.33);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (428, 100, 2, 19.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (429, 101, 2, 15.74);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (430, 102, 2, 13.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (431, 103, 2, 17.07);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (432, 104, 2, 20.30);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (433, 78, 3, 4.46);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (434, 79, 3, 4.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (435, 80, 3, 3.94);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (436, 81, 3, 4.59);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (437, 82, 3, 3.61);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (438, 83, 3, 3.95);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (439, 84, 3, 4.73);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (440, 85, 3, 3.61);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (441, 86, 3, 2.40);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (442, 87, 3, 2.72);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (443, 88, 3, 4.41);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (444, 89, 3, 5.74);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (445, 90, 3, 6.50);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (446, 91, 3, 7.58);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (447, 92, 3, 9.08);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (448, 93, 3, 10.20);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (449, 94, 3, 7.80);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (450, 95, 3, 11.45);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (451, 96, 3, 4.28);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (452, 97, 3, 8.54);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (453, 98, 3, 12.51);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (454, 99, 3, 18.52);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (455, 100, 3, 19.70);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (456, 101, 3, 15.90);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (457, 102, 3, 14.04);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (458, 103, 3, 17.24);
-INSERT INTO public.store_listings (id, product_id, branch_id, price) VALUES (459, 104, 3, 20.50);
+COPY public.products (id, name, category, price) FROM stdin;
+57	Greek Yogurt	Dairy	6.50
+58	Strawberry Yogurt	Dairy	4.20
+59	Vanilla Yogurt	Dairy	3.80
+60	Chocolate Milk	Dairy	5.50
+61	Eggs (10 pack)	Eggs	3.80
+62	White Bread	Bakery	2.50
+63	Wholemeal Bread	Bakery	3.00
+64	Orange Juice	Drinks	4.20
+65	Apple Juice	Drinks	3.90
+67	Cheddar Cheese	Dairy	5.50
+68	Oat Milk	Drinks	4.50
+4	Quail Eggs (15 pack)	Eggs	4.50
+70	Garnier Hydra Bomb Sheet Mask	Beauty Masks	3.50
+71	Torriden Dive-In Sheet Mask	Beauty Masks	4.50
+72	Mediheal Tea Tree Sheet Mask	Beauty Masks	3.90
+73	Vitamin C (30 tablets)	Supplements	12.90
+74	Vitamin D3 (60 tablets)	Supplements	14.90
+75	Multivitamin (30 tablets)	Supplements	18.90
+76	Hyaluronic Acid Serum	Skincare	16.90
+77	Facial Moisturiser	Skincare	14.90
+78	Croissants	Bakery	4.50
+79	Blueberry Muffins	Bakery	4.80
+80	Garlic Bread	Bakery	3.90
+81	Banana Bread	Bakery	4.50
+82	Hydrating Sheet Mask	Beauty Masks	3.50
+83	Aloe Vera Sheet Mask	Beauty Masks	3.80
+84	Collagen Sheet Mask	Beauty Masks	4.50
+85	Soy Milk	Drinks	3.80
+86	Green Tea	Drinks	2.50
+87	Lemon Tea	Drinks	2.80
+88	Brown Eggs (10 pack)	Eggs	4.50
+89	Omega-3 Eggs (10 pack)	Eggs	5.80
+90	Free Range Eggs (10 pack)	Eggs	6.50
+91	Organic Eggs (10 pack)	Eggs	7.50
+1	Milk	Dairy	4.00
+92	Frozen Chicken Nuggets	Frozen Foods	8.90
+93	Frozen Chicken Wings	Frozen Foods	9.90
+94	Frozen Dumplings	Frozen Foods	7.50
+95	Frozen Fish Fillets	Frozen Foods	10.90
+96	Frozen French Fries	Frozen Foods	4.50
+97	Frozen Hawaiian Pizza	Frozen Foods	8.90
+98	Facial Cleanser	Skincare	12.90
+99	Sunscreen	Skincare	18.90
+100	Night Cream	Skincare	19.90
+101	Hydrating Toner	Skincare	15.90
+102	Calcium (30 tablets)	Supplements	13.90
+103	Omega-3 (30 capsules)	Supplements	16.90
+104	Probiotics (30 capsules)	Supplements	19.90
+105	Employee Test Product	Drinks	3.50
+\.
 
 
 --
--- Data for Name: inventory_batches; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: store_listings; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1, 7, 5, '2026-12-03', 0.00, -7);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (3, 7, 8, '2026-12-20', 0.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (5, 8, 10, '2026-12-18', 0.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (7, 12, 9, '2026-12-26', 0.00, 16);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (8, 13, 16, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (9, 14, 7, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (11, 16, 5, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (12, 17, 12, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (13, 18, 19, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (14, 19, 10, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (15, 20, 17, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (16, 21, 8, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (17, 22, 15, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (18, 23, 6, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (19, 24, 13, '2027-01-07', 0.00, 28);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (20, 25, 20, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (21, 26, 11, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (22, 27, 18, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (23, 28, 9, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (24, 29, 16, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (25, 30, 7, '2026-12-14', 0.00, 4);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (26, 31, 14, '2026-12-15', 0.00, 5);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (27, 32, 5, '2026-12-16', 0.00, 6);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (28, 33, 12, '2026-12-17', 0.00, 7);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (29, 34, 19, '2026-12-18', 0.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (30, 35, 10, '2026-12-19', 0.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (31, 36, 17, '2026-12-20', 0.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (32, 37, 8, '2026-12-21', 0.00, 11);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (33, 38, 15, '2026-12-22', 0.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (189, 94, 5, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (190, 95, 14, '2026-12-19', 0.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (191, 95, 10, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (192, 96, 5, '2026-12-20', 0.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (193, 96, 3, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (196, 98, 19, '2026-12-22', 0.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (197, 98, 13, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (200, 100, 17, '2026-12-24', 0.00, 14);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (201, 100, 11, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (202, 101, 8, '2026-12-25', 0.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (203, 101, 4, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (205, 102, 9, '2027-01-20', 0.00, 41);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (206, 103, 6, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (207, 103, 14, '2027-01-21', 0.00, 42);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (208, 104, 13, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (209, 104, 7, '2027-01-22', 0.00, 43);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (210, 105, 20, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (211, 105, 12, '2027-01-23', 0.00, 44);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (212, 106, 11, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (213, 106, 5, '2027-01-24', 0.00, 45);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (216, 108, 9, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (217, 108, 3, '2027-01-26', 0.00, 47);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (218, 109, 16, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (219, 109, 8, '2027-01-27', 0.00, 48);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (220, 110, 7, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (221, 110, 13, '2027-01-28', 0.00, 49);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (222, 111, 14, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (223, 111, 6, '2027-01-29', 0.00, 50);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (224, 112, 5, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (225, 112, 11, '2027-01-30', 0.00, 51);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (371, 6, 8, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (372, 134, 16, '2027-03-05', 0.00, 85);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (374, 144, 11, '2027-03-15', 0.00, 95);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (375, 39, 11, '2027-04-02', 0.00, 113);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (377, 89, 16, '2027-03-01', 0.00, 81);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (378, 36, 8, '2027-03-30', 0.00, 110);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (34, 39, 6, '2026-12-23', 0.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (35, 40, 13, '2026-12-24', 0.00, 14);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (38, 43, 18, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (40, 45, 16, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (41, 46, 7, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (42, 47, 14, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (43, 48, 5, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (44, 49, 12, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (46, 51, 10, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (47, 52, 17, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (49, 54, 15, '2027-01-07', 0.00, 28);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (50, 55, 6, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (51, 56, 13, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (53, 58, 11, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (54, 59, 18, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (56, 61, 16, '2026-12-15', 0.00, 5);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (59, 64, 5, '2026-12-18', 0.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (61, 66, 19, '2026-12-20', 0.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (64, 69, 8, '2026-12-23', 0.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (66, 71, 6, '2026-12-25', 0.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (68, 73, 20, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (69, 74, 11, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (70, 75, 18, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (71, 76, 9, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (72, 77, 16, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (73, 78, 7, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (74, 79, 14, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (75, 80, 5, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (78, 83, 10, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (80, 85, 8, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (82, 87, 6, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (83, 88, 13, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (84, 89, 20, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (85, 90, 11, '2026-12-14', 0.00, 4);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (86, 91, 18, '2026-12-15', 0.00, 5);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (88, 12, 3, '2027-01-20', 0.00, 41);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (89, 13, 8, '2027-01-21', 0.00, 42);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (90, 14, 13, '2027-01-22', 0.00, 43);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (92, 16, 11, '2027-01-24', 0.00, 45);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (93, 17, 4, '2027-01-25', 0.00, 46);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (94, 18, 9, '2027-01-26', 0.00, 47);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (95, 19, 14, '2027-01-27', 0.00, 48);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (96, 20, 7, '2027-01-28', 0.00, 49);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (97, 21, 12, '2027-01-29', 0.00, 50);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (98, 22, 5, '2027-01-30', 0.00, 51);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (99, 23, 10, '2027-01-31', 0.00, 52);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (100, 24, 3, '2027-02-01', 0.00, 53);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (101, 25, 8, '2027-02-02', 0.00, 54);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (102, 26, 13, '2027-02-03', 0.00, 55);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (103, 27, 6, '2027-02-04', 0.00, 56);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (104, 28, 11, '2027-02-05', 0.00, 57);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (105, 29, 4, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (106, 30, 9, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (107, 31, 14, '2027-02-08', 0.00, 60);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (108, 32, 7, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (109, 33, 12, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (110, 34, 5, '2027-02-11', 0.00, 63);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (111, 35, 10, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (112, 36, 3, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (113, 37, 8, '2027-02-14', 0.00, 66);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (114, 38, 13, '2027-02-15', 0.00, 67);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (115, 39, 6, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (116, 40, 11, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (117, 41, 4, '2027-02-18', 0.00, 70);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (119, 43, 14, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (121, 45, 12, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (122, 46, 5, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (123, 47, 10, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (124, 48, 3, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (125, 49, 8, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (127, 51, 6, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (128, 52, 11, '2027-01-15', 0.00, 36);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (130, 54, 9, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (131, 55, 14, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (132, 56, 7, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (134, 58, 5, '2027-01-21', 0.00, 42);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (135, 59, 10, '2027-01-22', 0.00, 43);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (137, 61, 8, '2027-01-24', 0.00, 45);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (140, 64, 11, '2027-01-27', 0.00, 48);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (142, 66, 9, '2027-01-29', 0.00, 50);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (144, 68, 7, '2027-01-31', 0.00, 52);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (145, 69, 12, '2027-02-01', 0.00, 53);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (147, 71, 10, '2027-02-03', 0.00, 55);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (149, 73, 8, '2027-02-05', 0.00, 57);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (150, 74, 13, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (151, 75, 6, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (152, 76, 11, '2027-02-08', 0.00, 60);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (153, 77, 4, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (154, 78, 9, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (155, 79, 14, '2027-02-11', 0.00, 63);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (156, 80, 7, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (159, 83, 10, '2027-02-15', 0.00, 67);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (161, 85, 8, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (163, 87, 6, '2027-02-19', 0.00, 71);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (164, 88, 11, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (165, 89, 4, '2027-02-21', 0.00, 73);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (166, 90, 9, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (167, 91, 14, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (168, 1, 12, '2026-12-15', 0.00, 5);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (169, 1, 8, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (170, 2, 19, '2026-12-16', 0.00, 6);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (171, 2, 13, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (172, 3, 10, '2026-12-17', 0.00, 7);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (173, 3, 6, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (174, 4, 17, '2026-12-18', 0.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (175, 4, 11, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (176, 5, 8, '2026-12-19', 0.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (177, 5, 4, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (178, 6, 15, '2026-12-20', 0.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (179, 6, 9, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (180, 9, 20, '2026-12-23', 0.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (181, 9, 12, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (182, 10, 11, '2026-12-24', 0.00, 14);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (183, 10, 5, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (184, 92, 9, '2026-12-16', 0.00, 6);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (185, 92, 7, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (4, 8, 6, '2026-12-08', 40.00, -2);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (36, 41, 20, '2026-12-25', 15.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (226, 113, 12, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (227, 113, 4, '2027-01-31', 0.00, 52);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (230, 115, 10, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (231, 115, 14, '2027-02-02', 0.00, 54);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (232, 116, 17, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (233, 116, 7, '2027-02-03', 0.00, 55);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (234, 117, 8, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (235, 117, 12, '2027-02-04', 0.00, 56);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (236, 118, 15, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (237, 118, 5, '2027-02-05', 0.00, 57);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (238, 119, 6, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (239, 119, 10, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (240, 120, 13, '2026-12-14', 0.00, 4);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (241, 120, 3, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (244, 122, 11, '2026-12-16', 0.00, 6);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (245, 122, 13, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (246, 123, 18, '2026-12-17', 0.00, 7);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (247, 123, 6, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (248, 124, 9, '2026-12-18', 0.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (249, 124, 11, '2027-02-11', 0.00, 63);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (250, 125, 16, '2026-12-19', 0.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (251, 125, 4, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (252, 126, 7, '2026-12-20', 0.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (253, 126, 9, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (254, 127, 14, '2026-12-21', 0.00, 11);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (255, 127, 14, '2027-02-14', 0.00, 66);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (258, 129, 12, '2026-12-23', 0.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (259, 129, 12, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (260, 130, 19, '2026-12-24', 0.00, 14);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (261, 130, 5, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (262, 131, 10, '2026-12-25', 0.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (263, 131, 10, '2027-02-18', 0.00, 70);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (264, 132, 17, '2026-12-26', 0.00, 16);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (265, 132, 3, '2027-02-19', 0.00, 71);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (266, 133, 8, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (267, 133, 8, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (268, 134, 15, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (269, 134, 13, '2027-02-21', 0.00, 73);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (273, 136, 11, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (274, 137, 20, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (275, 137, 4, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (276, 138, 11, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (277, 138, 9, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (278, 139, 18, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (279, 139, 14, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (280, 140, 9, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (281, 140, 7, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (282, 141, 16, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (283, 141, 12, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (286, 143, 14, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (287, 143, 10, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (288, 144, 5, '2027-01-07', 0.00, 28);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (289, 144, 3, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (290, 116, 13, '2027-03-28', 0.00, 108);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (291, 87, 14, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (292, 71, 13, '2027-03-24', 0.00, 104);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (293, 68, 10, '2027-03-21', 0.00, 101);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (294, 51, 8, '2027-03-04', 0.00, 84);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (295, 80, 7, '2027-04-02', 0.00, 113);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (297, 52, 9, '2027-03-05', 0.00, 85);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (298, 132, 14, '2027-03-03', 0.00, 83);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (300, 92, 4, '2027-03-04', 0.00, 84);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (301, 101, 13, '2027-03-13', 0.00, 93);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (302, 69, 11, '2027-03-22', 0.00, 102);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (303, 115, 12, '2027-03-27', 0.00, 107);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (307, 112, 9, '2027-03-24', 0.00, 104);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (308, 108, 5, '2027-03-20', 0.00, 100);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (309, 22, 9, '2027-03-16', 0.00, 96);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (310, 59, 16, '2027-03-12', 0.00, 92);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (313, 127, 9, '2027-02-26', 0.00, 78);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (314, 124, 6, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (315, 98, 10, '2027-03-10', 0.00, 90);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (316, 73, 15, '2027-03-26', 0.00, 106);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (317, 103, 15, '2027-03-15', 0.00, 95);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (322, 117, 14, '2027-03-29', 0.00, 109);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (323, 88, 15, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (325, 125, 7, '2027-02-24', 0.00, 76);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (326, 119, 16, '2027-03-31', 0.00, 111);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (327, 113, 10, '2027-03-25', 0.00, 105);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (328, 40, 12, '2027-04-03', 0.00, 114);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (329, 43, 15, '2027-02-24', 0.00, 76);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (330, 9, 11, '2027-03-03', 0.00, 83);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (331, 120, 2, '2027-04-01', 0.00, 112);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (333, 79, 6, '2027-04-01', 0.00, 112);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (334, 48, 5, '2027-03-01', 0.00, 81);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (335, 26, 13, '2027-03-20', 0.00, 100);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (336, 85, 12, '2027-02-25', 0.00, 77);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (338, 95, 7, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (341, 61, 3, '2027-03-14', 0.00, 94);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (342, 19, 6, '2027-03-13', 0.00, 93);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (343, 77, 4, '2027-03-30', 0.00, 110);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (344, 30, 2, '2027-03-24', 0.00, 104);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (345, 21, 8, '2027-03-15', 0.00, 95);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (346, 131, 13, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (347, 3, 5, '2027-02-25', 0.00, 77);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (348, 17, 4, '2027-03-11', 0.00, 91);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (349, 37, 9, '2027-03-31', 0.00, 111);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (350, 28, 15, '2027-03-22', 0.00, 102);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (351, 104, 16, '2027-03-16', 0.00, 96);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (352, 5, 7, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (353, 56, 13, '2027-03-09', 0.00, 89);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (354, 91, 3, '2027-03-03', 0.00, 83);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (355, 74, 16, '2027-03-27', 0.00, 107);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (356, 54, 11, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (357, 29, 16, '2027-03-23', 0.00, 103);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (358, 4, 6, '2027-02-26', 0.00, 78);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (359, 138, 5, '2027-03-09', 0.00, 89);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (360, 34, 6, '2027-03-28', 0.00, 108);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (361, 96, 8, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (362, 83, 10, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (365, 10, 12, '2027-03-04', 0.00, 84);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (366, 90, 2, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (367, 105, 2, '2027-03-17', 0.00, 97);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (368, 35, 7, '2027-03-29', 0.00, 109);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (369, 45, 2, '2027-02-26', 0.00, 78);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (204, 102, 15, '2026-12-26', 35.00, 16);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (379, 31, 3, '2027-03-25', 0.00, 105);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (381, 102, 14, '2027-03-14', 0.00, 94);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (382, 14, 16, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (383, 66, 8, '2027-03-19', 0.00, 99);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (384, 109, 6, '2027-03-21', 0.00, 101);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (385, 13, 15, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (386, 118, 15, '2027-03-30', 0.00, 110);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (387, 133, 15, '2027-03-04', 0.00, 84);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (388, 111, 8, '2027-03-23', 0.00, 103);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (389, 2, 4, '2027-02-24', 0.00, 76);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (390, 16, 3, '2027-03-10', 0.00, 90);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (392, 123, 5, '2027-02-22', 0.00, 74);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (393, 75, 2, '2027-03-28', 0.00, 108);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (395, 126, 8, '2027-02-25', 0.00, 77);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (398, 41, 13, '2027-02-22', 0.00, 74);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (399, 46, 3, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (401, 32, 4, '2027-03-26', 0.00, 106);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (402, 100, 12, '2027-03-12', 0.00, 92);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (403, 136, 3, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (404, 38, 10, '2027-04-01', 0.00, 112);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (405, 140, 7, '2027-03-11', 0.00, 91);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (406, 139, 6, '2027-03-10', 0.00, 90);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (407, 12, 14, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (408, 137, 4, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (409, 78, 5, '2027-03-31', 0.00, 111);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (410, 24, 11, '2027-03-18', 0.00, 98);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (411, 25, 12, '2027-03-19', 0.00, 99);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (412, 141, 8, '2027-03-12', 0.00, 92);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (413, 122, 4, '2027-04-03', 0.00, 114);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (414, 94, 6, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (415, 49, 6, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (416, 47, 4, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (417, 20, 7, '2027-03-14', 0.00, 94);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (418, 33, 5, '2027-03-27', 0.00, 107);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (419, 1, 3, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (420, 76, 3, '2027-03-29', 0.00, 109);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (421, 106, 3, '2027-03-18', 0.00, 98);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (422, 18, 5, '2027-03-12', 0.00, 92);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (423, 64, 6, '2027-03-17', 0.00, 97);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (424, 110, 7, '2027-03-22', 0.00, 102);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (425, 55, 12, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (426, 130, 12, '2027-03-01', 0.00, 81);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (427, 129, 11, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (428, 27, 14, '2027-03-21', 0.00, 101);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (429, 143, 10, '2027-03-14', 0.00, 94);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (430, 23, 10, '2027-03-17', 0.00, 97);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (431, 58, 15, '2027-03-11', 0.00, 91);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (432, 8, 10, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (433, 145, 6, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (434, 146, 7, '2027-02-08', 0.00, 60);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (435, 147, 8, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (436, 148, 9, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (437, 149, 10, '2027-02-11', 0.00, 63);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (438, 150, 11, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (439, 151, 12, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (440, 152, 13, '2027-02-14', 0.00, 66);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (441, 153, 14, '2027-02-15', 0.00, 67);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (442, 154, 15, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (443, 155, 16, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (444, 156, 17, '2027-02-18', 0.00, 70);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (445, 157, 18, '2027-02-19', 0.00, 71);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (446, 158, 19, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (447, 159, 20, '2027-02-21', 0.00, 73);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (448, 160, 5, '2027-02-22', 0.00, 74);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (449, 161, 6, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (450, 162, 7, '2027-02-24', 0.00, 76);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (451, 163, 8, '2027-02-25', 0.00, 77);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (452, 164, 9, '2027-02-26', 0.00, 78);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (453, 165, 10, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (454, 166, 11, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (455, 167, 12, '2027-03-01', 0.00, 81);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (456, 168, 13, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (457, 169, 14, '2027-03-03', 0.00, 83);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (458, 170, 15, '2027-03-04', 0.00, 84);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (459, 171, 16, '2027-03-05', 0.00, 85);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (460, 172, 17, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (461, 173, 18, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (462, 174, 19, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (463, 175, 20, '2027-03-09', 0.00, 89);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (464, 176, 5, '2027-03-10', 0.00, 90);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (465, 177, 6, '2027-03-11', 0.00, 91);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (466, 178, 7, '2027-03-12', 0.00, 92);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (467, 179, 8, '2027-03-13', 0.00, 93);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (468, 180, 9, '2026-12-14', 0.00, 4);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (469, 181, 10, '2026-12-15', 0.00, 5);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (470, 182, 11, '2026-12-16', 0.00, 6);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (471, 183, 12, '2026-12-17', 0.00, 7);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (472, 184, 13, '2026-12-18', 0.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (473, 185, 14, '2026-12-19', 0.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (474, 186, 15, '2026-12-20', 0.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (475, 187, 16, '2026-12-21', 0.00, 11);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (476, 188, 17, '2026-12-22', 0.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (477, 189, 18, '2026-12-23', 0.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (478, 190, 19, '2026-12-24', 0.00, 14);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (479, 191, 20, '2026-12-25', 0.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (480, 192, 5, '2026-12-26', 0.00, 16);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (481, 193, 6, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (482, 194, 7, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (483, 195, 8, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (484, 196, 9, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (485, 197, 10, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (486, 198, 11, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (487, 199, 12, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (488, 200, 13, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (489, 201, 14, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (490, 202, 15, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (491, 203, 16, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (492, 204, 17, '2027-01-07', 0.00, 28);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (493, 205, 18, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (494, 206, 19, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (495, 207, 20, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (496, 208, 5, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (497, 209, 6, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (498, 210, 7, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (499, 211, 8, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (500, 212, 9, '2027-01-15', 0.00, 36);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (501, 213, 10, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (502, 214, 11, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (503, 215, 12, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (504, 216, 13, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (505, 209, 12, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (506, 209, 15, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (507, 184, 4, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (508, 184, 7, '2027-02-05', 0.00, 57);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (509, 179, 16, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (510, 179, 19, '2027-01-31', 0.00, 52);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (511, 181, 18, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (512, 181, 4, '2027-02-02', 0.00, 54);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (513, 205, 8, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (514, 205, 11, '2027-02-26', 0.00, 78);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (515, 146, 17, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (516, 146, 20, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (517, 190, 10, '2027-01-25', 0.00, 46);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (518, 190, 13, '2027-02-11', 0.00, 63);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (519, 201, 4, '2027-02-05', 0.00, 57);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (520, 201, 7, '2027-02-22', 0.00, 74);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (521, 162, 16, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (522, 162, 19, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (523, 216, 19, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (524, 216, 5, '2027-03-09', 0.00, 89);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (525, 174, 11, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (526, 174, 14, '2027-01-26', 0.00, 47);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (527, 213, 16, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (528, 213, 19, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (529, 170, 7, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (530, 170, 10, '2027-01-22', 0.00, 43);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (531, 192, 12, '2027-01-27', 0.00, 48);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (532, 192, 15, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (533, 176, 13, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (534, 176, 16, '2027-01-28', 0.00, 49);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (535, 169, 6, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (536, 169, 9, '2027-01-21', 0.00, 42);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (537, 168, 5, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (538, 168, 8, '2027-01-20', 0.00, 41);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (539, 163, 17, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (540, 163, 20, '2027-01-15', 0.00, 36);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (541, 175, 12, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (542, 175, 15, '2027-01-27', 0.00, 48);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (543, 180, 17, '2027-01-15', 0.00, 36);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (544, 180, 20, '2027-02-01', 0.00, 53);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (545, 167, 4, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (546, 167, 7, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (547, 158, 12, '2026-12-24', 0.00, 14);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (548, 158, 15, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (549, 156, 10, '2026-12-22', 0.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (550, 156, 13, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (551, 197, 17, '2027-02-01', 0.00, 53);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (552, 197, 20, '2027-02-18', 0.00, 70);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (553, 155, 9, '2026-12-21', 0.00, 11);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (554, 155, 12, '2027-01-07', 0.00, 28);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (555, 195, 15, '2027-01-30', 0.00, 51);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (556, 195, 18, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (557, 207, 10, '2027-02-11', 0.00, 63);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (558, 207, 13, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (559, 199, 19, '2027-02-03', 0.00, 55);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (560, 199, 5, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (561, 194, 14, '2027-01-29', 0.00, 50);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (562, 194, 17, '2027-02-15', 0.00, 67);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (563, 173, 10, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (564, 173, 13, '2027-01-25', 0.00, 46);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (565, 149, 20, '2027-03-10', 0.00, 90);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (566, 149, 6, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (567, 200, 20, '2027-02-04', 0.00, 56);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (568, 200, 6, '2027-02-21', 0.00, 73);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (569, 166, 20, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (570, 166, 6, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (571, 189, 9, '2027-01-24', 0.00, 45);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (572, 189, 12, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (573, 161, 15, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (574, 161, 18, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (575, 188, 8, '2027-01-23', 0.00, 44);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (576, 188, 11, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (577, 152, 6, '2027-03-13', 0.00, 93);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (578, 152, 9, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (579, 206, 9, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (580, 206, 12, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (581, 153, 7, '2026-12-19', 0.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (582, 153, 10, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (583, 157, 11, '2026-12-23', 0.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (584, 157, 14, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (585, 147, 18, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (586, 147, 4, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (587, 214, 17, '2027-02-18', 0.00, 70);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (588, 214, 20, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (589, 202, 5, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (590, 202, 8, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (591, 196, 16, '2027-01-31', 0.00, 52);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (592, 196, 19, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (593, 183, 20, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (594, 183, 6, '2027-02-04', 0.00, 56);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (595, 150, 4, '2027-03-11', 0.00, 91);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (596, 150, 7, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (597, 210, 13, '2027-02-14', 0.00, 66);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (598, 210, 16, '2027-03-03', 0.00, 83);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (599, 193, 13, '2027-01-28', 0.00, 49);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (600, 193, 16, '2027-02-14', 0.00, 66);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (601, 187, 7, '2027-01-22', 0.00, 43);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (602, 187, 10, '2027-02-08', 0.00, 60);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (603, 164, 18, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (604, 164, 4, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (605, 208, 11, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (606, 208, 14, '2027-03-01', 0.00, 81);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (607, 191, 11, '2027-01-26', 0.00, 47);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (608, 191, 14, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (609, 160, 14, '2026-12-26', 0.00, 16);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (610, 160, 17, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (611, 159, 13, '2026-12-25', 0.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (612, 159, 16, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (613, 172, 9, '2027-01-07', 0.00, 28);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (614, 172, 12, '2027-01-24', 0.00, 45);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (615, 186, 6, '2027-01-21', 0.00, 42);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (616, 186, 9, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (617, 154, 8, '2026-12-20', 0.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (618, 154, 11, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (619, 211, 14, '2027-02-15', 0.00, 67);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (620, 211, 17, '2027-03-04', 0.00, 84);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (621, 198, 18, '2027-02-02', 0.00, 54);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (622, 198, 4, '2027-02-19', 0.00, 71);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (623, 212, 15, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (624, 212, 18, '2027-03-05', 0.00, 85);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (625, 177, 14, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (626, 177, 17, '2027-01-29', 0.00, 50);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (627, 182, 19, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (628, 182, 5, '2027-02-03', 0.00, 55);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (629, 204, 7, '2027-02-08', 0.00, 60);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (630, 204, 10, '2027-02-25', 0.00, 77);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (631, 185, 5, '2027-01-20', 0.00, 41);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (632, 185, 8, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (633, 215, 18, '2027-02-19', 0.00, 71);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (634, 215, 4, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (635, 171, 8, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (636, 171, 11, '2027-01-23', 0.00, 44);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (637, 178, 15, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (638, 178, 18, '2027-01-30', 0.00, 51);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (639, 145, 16, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (640, 145, 19, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (641, 148, 19, '2027-03-09', 0.00, 89);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (642, 148, 5, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (643, 165, 19, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (644, 165, 5, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (645, 203, 6, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (646, 203, 9, '2027-02-24', 0.00, 76);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (647, 151, 5, '2027-03-12', 0.00, 92);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (648, 151, 8, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (2, 7, 12, '2026-12-10', 50.00, 0);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (188, 94, 7, '2026-12-18', 25.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (63, 68, 17, '2026-12-22', 20.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (272, 136, 13, '2026-12-30', 30.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (649, 251, 20, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (650, 285, 20, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (651, 264, 16, '2027-02-08', 0.00, 60);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (652, 452, 17, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (653, 455, 20, '2027-01-26', 0.00, 47);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (654, 276, 11, '2027-02-02', 0.00, 54);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (655, 384, 17, '2027-03-10', 0.00, 90);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (656, 253, 5, '2027-02-21', 0.00, 73);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (657, 399, 15, '2026-12-25', 0.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (658, 270, 5, '2026-12-22', 15.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (659, 437, 19, '2026-12-21', 15.00, 11);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (660, 268, 20, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (661, 310, 11, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (662, 397, 13, '2026-12-11', 30.00, 1);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (663, 339, 6, '2027-01-24', 0.00, 45);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (664, 330, 14, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (665, 359, 9, '2026-12-15', 30.00, 5);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (666, 265, 17, '2027-02-15', 0.00, 67);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (667, 405, 4, '2027-02-05', 0.00, 57);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (668, 379, 12, '2027-02-03', 0.00, 55);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (669, 292, 10, '2027-02-24', 0.00, 76);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (670, 218, 4, '2026-12-18', 15.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (671, 373, 6, '2026-12-23', 15.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (672, 238, 7, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (673, 230, 16, '2026-12-12', 30.00, 2);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (674, 414, 13, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (675, 449, 14, '2026-12-15', 30.00, 5);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (676, 307, 8, '2026-12-11', 30.00, 1);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (677, 382, 15, '2027-02-24', 0.00, 76);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (678, 335, 19, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (679, 295, 13, '2026-12-17', 30.00, 7);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (680, 228, 14, '2027-02-26', 0.00, 78);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (681, 252, 4, '2027-02-14', 0.00, 66);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (682, 255, 7, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (683, 357, 7, '2027-03-01', 0.00, 81);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (684, 241, 10, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (685, 325, 9, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (686, 284, 19, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (687, 442, 7, '2027-01-25', 0.00, 46);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (688, 239, 8, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (689, 288, 6, '2027-01-27', 0.00, 48);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (690, 296, 14, '2026-12-24', 15.00, 14);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (691, 282, 17, '2026-12-16', 30.00, 6);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (692, 428, 10, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (693, 321, 5, '2026-12-19', 15.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (694, 324, 8, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (695, 424, 6, '2026-12-20', 15.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (696, 381, 14, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (697, 408, 7, '2027-02-26', 0.00, 78);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (698, 243, 12, '2026-12-13', 30.00, 3);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (699, 250, 19, '2027-01-31', 0.00, 52);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (700, 458, 6, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (701, 413, 12, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (702, 315, 16, '2027-02-05', 0.00, 57);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (703, 343, 10, '2027-02-21', 0.00, 73);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (704, 234, 20, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (705, 346, 13, '2026-12-14', 30.00, 4);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (706, 337, 4, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (707, 280, 15, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (708, 297, 15, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (709, 459, 7, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (710, 419, 18, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (711, 314, 15, '2027-01-29', 0.00, 50);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (712, 444, 9, '2027-02-08', 0.00, 60);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (713, 391, 7, '2027-01-28', 0.00, 49);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (714, 400, 16, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (715, 274, 9, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (716, 320, 4, '2026-12-12', 30.00, 2);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (717, 426, 8, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (718, 412, 11, '2026-12-26', 0.00, 16);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (719, 304, 5, '2027-02-18', 0.00, 70);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (720, 361, 11, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (721, 355, 5, '2027-02-15', 0.00, 67);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (722, 277, 12, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (723, 261, 13, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (724, 348, 15, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (725, 332, 16, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (726, 333, 17, '2026-12-13', 30.00, 3);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (727, 404, 20, '2027-01-29', 0.00, 50);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (728, 233, 19, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (729, 376, 9, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (730, 226, 12, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (731, 433, 15, '2027-02-21', 0.00, 73);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (732, 303, 4, '2027-02-11', 0.00, 63);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (733, 293, 11, '2027-03-03', 0.00, 83);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (734, 365, 15, '2027-01-26', 0.00, 47);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (735, 287, 5, '2027-01-20', 0.00, 41);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (736, 401, 17, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (737, 281, 16, '2027-03-09', 0.00, 89);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (738, 301, 19, '2027-01-28', 0.00, 49);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (739, 340, 7, '2027-01-31', 0.00, 52);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (740, 367, 17, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (741, 392, 8, '2027-02-04', 0.00, 56);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (742, 298, 16, '2027-01-07', 0.00, 28);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (743, 429, 11, '2027-01-24', 0.00, 45);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (744, 432, 14, '2027-02-14', 0.00, 66);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (745, 254, 6, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (746, 396, 12, '2027-03-04', 0.00, 84);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (747, 319, 20, '2027-03-05', 0.00, 85);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (748, 221, 7, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (749, 435, 17, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (750, 258, 10, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (751, 398, 14, '2026-12-18', 15.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (752, 366, 16, '2027-02-02', 0.00, 54);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (753, 317, 18, '2027-02-19', 0.00, 71);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (754, 440, 5, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (755, 421, 20, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (756, 358, 8, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (757, 326, 10, '2027-01-23', 0.00, 44);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (758, 278, 13, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (759, 289, 7, '2027-02-03', 0.00, 55);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (760, 279, 14, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (761, 443, 8, '2027-02-01', 0.00, 53);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (762, 416, 15, '2027-01-23', 0.00, 44);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (763, 232, 18, '2026-12-26', 0.00, 16);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (764, 427, 9, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (765, 377, 10, '2027-01-20', 0.00, 41);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (766, 403, 19, '2027-01-22', 0.00, 43);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (767, 374, 7, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (768, 244, 13, '2026-12-20', 15.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (769, 456, 4, '2027-02-02', 0.00, 54);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (770, 300, 18, '2027-01-21', 0.00, 42);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (771, 353, 20, '2027-02-01', 0.00, 53);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (772, 256, 8, '2026-12-14', 30.00, 4);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (773, 266, 18, '2027-02-22', 0.00, 74);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (774, 305, 6, '2027-02-25', 0.00, 77);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (775, 318, 19, '2027-02-26', 0.00, 78);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (776, 312, 13, '2027-01-15', 0.00, 36);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (777, 370, 20, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (778, 313, 14, '2027-01-22', 0.00, 43);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (779, 262, 14, '2027-01-25', 0.00, 46);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (780, 362, 12, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (781, 356, 6, '2027-02-22', 0.00, 74);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (782, 299, 17, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (783, 329, 13, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (784, 454, 19, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (785, 390, 6, '2027-01-21', 0.00, 42);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (786, 439, 4, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (787, 438, 20, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (788, 309, 10, '2026-12-25', 0.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (789, 349, 16, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (790, 363, 13, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (791, 341, 8, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (792, 286, 4, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (793, 409, 8, '2027-03-05', 0.00, 85);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (794, 446, 11, '2027-02-22', 0.00, 74);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (795, 434, 16, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (796, 417, 16, '2027-01-30', 0.00, 51);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (797, 389, 5, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (798, 447, 12, '2027-03-01', 0.00, 81);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (799, 351, 18, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (800, 386, 19, '2026-12-24', 15.00, 14);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (801, 302, 20, '2027-02-04', 0.00, 56);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (802, 269, 4, '2026-12-15', 30.00, 5);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (803, 249, 18, '2027-01-24', 0.00, 45);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (804, 430, 12, '2027-01-31', 0.00, 52);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (805, 316, 17, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (806, 336, 20, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (807, 378, 11, '2027-01-27', 0.00, 48);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (808, 369, 19, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (809, 457, 5, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (810, 352, 19, '2027-01-25', 0.00, 46);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (811, 395, 11, '2027-02-25', 0.00, 77);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (812, 224, 10, '2027-01-29', 0.00, 50);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (813, 406, 5, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (814, 334, 18, '2026-12-20', 15.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (815, 441, 6, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (816, 385, 18, '2026-12-17', 30.00, 7);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (817, 393, 9, '2027-02-11', 0.00, 63);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (818, 219, 5, '2026-12-25', 0.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (819, 273, 8, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (820, 450, 15, '2026-12-22', 15.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (821, 338, 5, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (822, 271, 6, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (823, 350, 17, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (824, 235, 4, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (825, 394, 10, '2027-02-18', 0.00, 70);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (826, 387, 20, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (827, 248, 17, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (828, 418, 17, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (829, 246, 15, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (830, 354, 4, '2027-02-08', 0.00, 60);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (831, 267, 19, '2027-03-01', 0.00, 81);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (832, 402, 18, '2027-01-15', 0.00, 36);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (833, 227, 13, '2027-02-19', 0.00, 71);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (834, 380, 13, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (835, 247, 16, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (836, 347, 14, '2026-12-21', 15.00, 11);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (837, 311, 12, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (838, 410, 9, '2026-12-12', 30.00, 2);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (839, 242, 11, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (840, 342, 9, '2027-02-14', 0.00, 66);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (841, 236, 5, '2027-01-23', 0.00, 44);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (842, 323, 7, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (843, 322, 6, '2026-12-26', 0.00, 16);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (844, 368, 18, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (845, 294, 12, '2027-03-10', 0.00, 90);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (846, 451, 16, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (847, 407, 6, '2027-02-19', 0.00, 71);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (848, 257, 9, '2026-12-21', 15.00, 11);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (849, 222, 8, '2027-01-15', 0.00, 36);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (850, 275, 10, '2027-01-26', 0.00, 47);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (851, 371, 4, '2027-03-09', 0.00, 89);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (852, 290, 8, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (853, 364, 14, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (854, 237, 6, '2027-01-30', 0.00, 51);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (855, 372, 5, '2026-12-16', 30.00, 6);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (856, 360, 10, '2026-12-22', 15.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (857, 225, 11, '2027-02-05', 0.00, 57);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (858, 422, 4, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (859, 327, 11, '2027-01-30', 0.00, 51);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (860, 229, 15, '2027-03-05', 0.00, 85);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (861, 245, 14, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (862, 425, 7, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (863, 415, 14, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (864, 220, 6, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (865, 259, 11, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (866, 291, 9, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (867, 423, 5, '2026-12-13', 30.00, 3);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (868, 431, 13, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (869, 388, 4, '2027-01-07', 0.00, 28);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (870, 344, 11, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (871, 375, 8, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (872, 448, 13, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (873, 306, 7, '2027-03-04', 0.00, 84);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (874, 345, 12, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (875, 436, 18, '2026-12-14', 30.00, 4);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (876, 308, 9, '2026-12-18', 15.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (877, 420, 19, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (878, 331, 15, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (879, 445, 10, '2027-02-15', 0.00, 67);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (880, 411, 10, '2026-12-19', 15.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (881, 260, 12, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (882, 272, 7, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (883, 240, 9, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (884, 223, 9, '2027-01-22', 0.00, 43);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (885, 283, 18, '2026-12-23', 15.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (886, 231, 17, '2026-12-19', 15.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (887, 217, 20, '2026-12-11', 30.00, 1);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (888, 383, 16, '2027-03-03', 0.00, 83);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (889, 328, 12, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (890, 263, 15, '2027-02-01', 0.00, 53);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (891, 453, 18, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (892, 251, 6, '2027-02-18', 0.00, 70);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (893, 285, 6, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (894, 264, 19, '2027-02-19', 0.00, 71);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (895, 452, 20, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (896, 455, 6, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (897, 276, 14, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (898, 384, 20, '2026-12-21', 15.00, 11);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (899, 253, 8, '2027-03-04', 0.00, 84);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (900, 399, 18, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (901, 270, 8, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (902, 437, 5, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (903, 268, 6, '2026-12-19', 15.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (904, 310, 14, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (905, 397, 16, '2026-12-22', 15.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (906, 339, 9, '2027-02-04', 0.00, 56);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (907, 330, 17, '2027-03-03', 0.00, 83);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (908, 359, 12, '2026-12-26', 0.00, 16);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (909, 265, 20, '2027-02-26', 0.00, 78);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (910, 405, 7, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (911, 379, 15, '2027-02-14', 0.00, 66);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (912, 292, 13, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (913, 218, 7, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (914, 373, 9, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (915, 238, 10, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (916, 230, 19, '2026-12-23', 15.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (917, 414, 16, '2027-01-20', 0.00, 41);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (918, 449, 17, '2026-12-26', 0.00, 16);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (919, 307, 11, '2026-12-22', 15.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (920, 382, 18, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (921, 335, 5, '2027-01-07', 0.00, 28);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (922, 295, 16, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (923, 228, 17, '2027-03-09', 0.00, 89);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (924, 252, 7, '2027-02-25', 0.00, 77);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (925, 255, 10, '2026-12-18', 15.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (926, 357, 10, '2026-12-12', 30.00, 2);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (927, 241, 13, '2027-03-10', 0.00, 90);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (928, 325, 12, '2027-01-27', 0.00, 48);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (929, 284, 5, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (930, 442, 10, '2027-02-05', 0.00, 57);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (931, 239, 11, '2027-02-24', 0.00, 76);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (932, 288, 9, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (933, 296, 17, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (934, 282, 20, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (935, 428, 13, '2027-01-28', 0.00, 49);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (936, 321, 8, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (937, 324, 11, '2027-01-20', 0.00, 41);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (938, 424, 9, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (939, 381, 17, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (940, 408, 10, '2027-03-09', 0.00, 89);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (941, 243, 15, '2026-12-24', 15.00, 14);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (942, 250, 5, '2027-02-11', 0.00, 63);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (943, 458, 9, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (944, 413, 15, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (945, 315, 19, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (946, 343, 13, '2027-03-04', 0.00, 84);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (947, 234, 6, '2027-01-20', 0.00, 41);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (948, 346, 16, '2026-12-25', 0.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (949, 337, 7, '2027-01-21', 0.00, 42);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (950, 280, 18, '2026-12-13', 30.00, 3);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (951, 297, 18, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (952, 459, 10, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (953, 419, 4, '2027-02-24', 0.00, 76);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (954, 314, 18, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (955, 444, 12, '2027-02-19', 0.00, 71);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (956, 391, 10, '2027-02-08', 0.00, 60);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (957, 400, 19, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (958, 274, 12, '2027-01-30', 0.00, 51);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (959, 320, 7, '2026-12-23', 15.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (960, 426, 11, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (961, 412, 14, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (962, 304, 8, '2027-03-01', 0.00, 81);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (963, 361, 14, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (964, 355, 8, '2027-02-26', 0.00, 78);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (965, 277, 15, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (966, 261, 16, '2027-01-29', 0.00, 50);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (967, 348, 18, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (968, 332, 19, '2026-12-17', 30.00, 7);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (969, 333, 20, '2026-12-24', 15.00, 14);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (970, 404, 6, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (971, 233, 5, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (972, 376, 12, '2027-01-24', 0.00, 45);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (973, 226, 15, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (974, 433, 18, '2027-03-04', 0.00, 84);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (975, 303, 7, '2027-02-22', 0.00, 74);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (976, 293, 14, '2026-12-14', 30.00, 4);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (977, 365, 18, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (978, 287, 8, '2027-01-31', 0.00, 52);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (979, 401, 20, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (980, 281, 19, '2026-12-20', 15.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (981, 301, 5, '2027-02-08', 0.00, 60);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (982, 340, 10, '2027-02-11', 0.00, 63);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (983, 367, 20, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (984, 392, 11, '2027-02-15', 0.00, 67);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (985, 298, 19, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (986, 429, 14, '2027-02-04', 0.00, 56);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (987, 432, 17, '2027-02-25', 0.00, 77);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (988, 254, 9, '2026-12-11', 30.00, 1);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (989, 396, 15, '2026-12-15', 30.00, 5);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (990, 319, 6, '2026-12-16', 30.00, 6);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (991, 221, 10, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (992, 435, 20, '2026-12-18', 15.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (993, 258, 13, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (994, 398, 17, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (995, 366, 19, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (996, 317, 4, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (997, 440, 8, '2027-01-22', 0.00, 43);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (998, 421, 6, '2027-03-10', 0.00, 90);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (999, 358, 11, '2026-12-19', 15.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1000, 326, 13, '2027-02-03', 0.00, 55);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1001, 278, 16, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1002, 289, 10, '2027-02-14', 0.00, 66);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1003, 279, 17, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1004, 443, 11, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1005, 416, 18, '2027-02-03', 0.00, 55);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1006, 232, 4, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1007, 427, 12, '2027-01-21', 0.00, 42);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1008, 377, 13, '2027-01-31', 0.00, 52);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1009, 403, 5, '2027-02-02', 0.00, 54);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1010, 374, 10, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1011, 244, 16, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1012, 456, 7, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1013, 300, 4, '2027-02-01', 0.00, 53);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1014, 353, 6, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1015, 256, 11, '2026-12-25', 0.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1016, 266, 4, '2027-03-05', 0.00, 85);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1017, 305, 9, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1018, 318, 5, '2027-03-09', 0.00, 89);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1019, 312, 16, '2027-01-26', 0.00, 47);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1020, 370, 6, '2026-12-13', 30.00, 3);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1021, 313, 17, '2027-02-02', 0.00, 54);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1022, 262, 17, '2027-02-05', 0.00, 57);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1023, 362, 15, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1024, 356, 9, '2027-03-05', 0.00, 85);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1025, 299, 20, '2027-01-25', 0.00, 46);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1026, 329, 16, '2027-02-24', 0.00, 76);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1027, 454, 5, '2027-01-30', 0.00, 51);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1028, 390, 9, '2027-02-01', 0.00, 53);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1029, 439, 7, '2027-01-15', 0.00, 36);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1030, 438, 6, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1031, 309, 13, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1032, 349, 19, '2027-01-15', 0.00, 36);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1033, 363, 16, '2027-01-23', 0.00, 44);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1034, 341, 11, '2027-02-18', 0.00, 70);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1035, 286, 7, '2027-01-24', 0.00, 45);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1036, 409, 11, '2026-12-16', 30.00, 6);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1037, 446, 14, '2027-03-05', 0.00, 85);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1038, 434, 19, '2026-12-11', 30.00, 1);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1039, 417, 19, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1040, 389, 8, '2027-01-25', 0.00, 46);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1041, 447, 15, '2026-12-12', 30.00, 2);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1042, 351, 4, '2027-01-29', 0.00, 50);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1043, 386, 5, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1044, 302, 6, '2027-02-15', 0.00, 67);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1045, 269, 7, '2026-12-26', 0.00, 16);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1046, 249, 4, '2027-02-04', 0.00, 56);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1047, 430, 15, '2027-02-11', 0.00, 63);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1048, 316, 20, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1049, 336, 6, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1050, 378, 14, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1051, 369, 5, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1052, 457, 8, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1053, 352, 5, '2027-02-05', 0.00, 57);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1054, 395, 14, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1055, 224, 13, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1056, 406, 8, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1057, 334, 4, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1058, 441, 9, '2027-01-29', 0.00, 50);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1059, 385, 4, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1060, 393, 12, '2027-02-22', 0.00, 74);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1061, 219, 8, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1062, 273, 11, '2027-01-23', 0.00, 44);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1063, 450, 18, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1064, 338, 8, '2027-01-28', 0.00, 49);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1065, 271, 9, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1066, 350, 20, '2027-01-22', 0.00, 43);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1067, 235, 7, '2027-01-27', 0.00, 48);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1068, 394, 13, '2027-03-01', 0.00, 81);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1069, 387, 6, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1070, 248, 20, '2027-01-28', 0.00, 49);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1071, 418, 20, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1072, 246, 18, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1073, 354, 7, '2027-02-19', 0.00, 71);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1074, 267, 5, '2026-12-12', 30.00, 2);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1075, 402, 4, '2027-01-26', 0.00, 47);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1076, 227, 16, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1077, 380, 16, '2027-02-21', 0.00, 73);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1078, 247, 19, '2027-01-21', 0.00, 42);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1079, 347, 17, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1080, 311, 15, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1081, 410, 12, '2026-12-23', 15.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1082, 242, 14, '2026-12-17', 30.00, 7);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1083, 342, 12, '2027-02-25', 0.00, 77);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1084, 236, 8, '2027-02-03', 0.00, 55);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1085, 323, 10, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1086, 322, 9, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1087, 368, 4, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1088, 294, 15, '2026-12-21', 15.00, 11);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1089, 451, 19, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1090, 407, 9, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1091, 257, 12, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1092, 222, 11, '2027-01-26', 0.00, 47);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1093, 275, 13, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1094, 371, 7, '2026-12-20', 15.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1095, 290, 11, '2027-02-21', 0.00, 73);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1096, 364, 17, '2027-01-30', 0.00, 51);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1097, 237, 9, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1098, 372, 8, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1099, 360, 13, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1100, 225, 14, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1101, 422, 7, '2026-12-17', 30.00, 7);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1102, 327, 14, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1103, 229, 18, '2026-12-16', 30.00, 6);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1104, 245, 17, '2027-01-07', 0.00, 28);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1105, 425, 10, '2027-01-07', 0.00, 28);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1106, 415, 17, '2027-01-27', 0.00, 48);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1107, 220, 9, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1108, 259, 14, '2027-01-15', 0.00, 36);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1109, 291, 12, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1110, 423, 8, '2026-12-24', 15.00, 14);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1111, 431, 16, '2027-02-18', 0.00, 70);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1112, 388, 7, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1113, 344, 14, '2026-12-11', 30.00, 1);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1114, 375, 11, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1115, 448, 16, '2026-12-19', 15.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1116, 306, 10, '2026-12-15', 30.00, 5);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1117, 345, 15, '2026-12-18', 15.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1118, 436, 4, '2026-12-25', 0.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1119, 308, 12, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1120, 420, 5, '2027-03-03', 0.00, 83);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1121, 331, 18, '2027-03-10', 0.00, 90);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1122, 445, 13, '2027-02-26', 0.00, 78);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1123, 411, 13, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1124, 260, 15, '2027-01-22', 0.00, 43);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1125, 272, 10, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1126, 240, 12, '2027-03-03', 0.00, 83);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1127, 223, 12, '2027-02-02', 0.00, 54);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1128, 283, 4, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1129, 231, 20, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1130, 217, 6, '2026-12-22', 15.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1131, 383, 19, '2026-12-14', 30.00, 4);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1132, 328, 15, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1133, 263, 18, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1134, 453, 4, '2027-01-23', 0.00, 44);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1135, 251, 9, '2027-03-01', 0.00, 81);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1136, 285, 9, '2027-01-28', 0.00, 49);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1137, 264, 5, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1138, 452, 6, '2027-01-27', 0.00, 48);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1139, 455, 9, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1140, 276, 17, '2027-02-24', 0.00, 76);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1141, 384, 6, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1142, 253, 11, '2026-12-15', 30.00, 5);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1143, 399, 4, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1144, 270, 11, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1145, 437, 8, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1146, 268, 9, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1147, 310, 17, '2027-01-23', 0.00, 44);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1148, 397, 19, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1149, 339, 12, '2027-02-15', 0.00, 67);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1150, 330, 20, '2026-12-14', 30.00, 4);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1151, 359, 15, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1152, 265, 6, '2027-03-09', 0.00, 89);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1153, 405, 10, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1154, 379, 18, '2027-02-25', 0.00, 77);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1155, 292, 16, '2026-12-18', 15.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1156, 218, 10, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1157, 373, 12, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1158, 238, 13, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1159, 230, 5, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1160, 414, 19, '2027-01-31', 0.00, 52);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1161, 449, 20, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1162, 307, 14, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1163, 382, 4, '2026-12-18', 15.00, 8);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1164, 335, 8, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1165, 295, 19, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1166, 228, 20, '2026-12-20', 15.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1167, 252, 10, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1168, 255, 13, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1169, 357, 13, '2026-12-23', 15.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1170, 241, 16, '2026-12-21', 15.00, 11);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1171, 325, 15, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1172, 284, 8, '2027-01-21', 0.00, 42);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1173, 442, 13, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1174, 239, 14, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1175, 288, 12, '2027-02-18', 0.00, 70);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1176, 296, 20, '2027-01-15', 0.00, 36);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1177, 282, 6, '2027-01-07', 0.00, 28);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1178, 428, 16, '2027-02-08', 0.00, 60);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1179, 321, 11, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1180, 324, 14, '2027-01-31', 0.00, 52);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1181, 424, 12, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1182, 381, 20, '2026-12-11', 30.00, 1);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1183, 408, 13, '2026-12-20', 15.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1184, 243, 18, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1185, 250, 8, '2027-02-22', 0.00, 74);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1186, 458, 12, '2027-03-10', 0.00, 90);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1187, 413, 18, '2027-01-24', 0.00, 45);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1188, 315, 5, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1189, 343, 16, '2026-12-15', 30.00, 5);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1190, 234, 9, '2027-01-31', 0.00, 52);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1191, 346, 19, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1192, 337, 10, '2027-02-01', 0.00, 53);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1193, 280, 4, '2026-12-24', 15.00, 14);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1194, 297, 4, '2027-01-22', 0.00, 43);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1195, 459, 13, '2026-12-17', 30.00, 7);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1196, 419, 7, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1197, 314, 4, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1198, 444, 15, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1199, 391, 13, '2027-02-19', 0.00, 71);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1200, 400, 5, '2027-01-23', 0.00, 44);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1201, 274, 15, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1202, 320, 10, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1203, 426, 14, '2027-01-25', 0.00, 46);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1204, 412, 17, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1205, 304, 11, '2026-12-12', 30.00, 2);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1206, 361, 17, '2027-01-20', 0.00, 41);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1207, 355, 11, '2027-03-09', 0.00, 89);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1208, 277, 18, '2027-03-03', 0.00, 83);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1209, 261, 19, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1210, 348, 4, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1211, 332, 5, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1212, 333, 6, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1213, 404, 9, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1214, 233, 8, '2027-01-24', 0.00, 45);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1215, 376, 15, '2027-02-04', 0.00, 56);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1216, 226, 18, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1217, 433, 4, '2026-12-15', 30.00, 5);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1218, 303, 10, '2027-03-05', 0.00, 85);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1219, 293, 17, '2026-12-25', 0.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1220, 365, 4, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1221, 287, 11, '2027-02-11', 0.00, 63);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1222, 401, 6, '2027-01-30', 0.00, 51);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1223, 281, 5, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1224, 301, 8, '2027-02-19', 0.00, 71);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1225, 340, 13, '2027-02-22', 0.00, 74);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1226, 367, 6, '2027-03-03', 0.00, 83);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1227, 392, 14, '2027-02-26', 0.00, 78);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1228, 298, 5, '2027-01-29', 0.00, 50);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1229, 429, 17, '2027-02-15', 0.00, 67);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1230, 432, 20, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1231, 254, 12, '2026-12-22', 15.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1232, 396, 18, '2026-12-26', 0.00, 16);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1233, 319, 9, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1234, 221, 13, '2027-01-30', 0.00, 51);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1235, 435, 6, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1236, 258, 16, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1237, 398, 20, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1238, 366, 5, '2027-02-24', 0.00, 76);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1239, 317, 7, '2026-12-13', 30.00, 3);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1240, 440, 11, '2027-02-02', 0.00, 54);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1241, 421, 9, '2026-12-21', 15.00, 11);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1242, 358, 14, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1243, 326, 16, '2027-02-14', 0.00, 66);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1244, 278, 19, '2027-03-10', 0.00, 90);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1245, 289, 13, '2027-02-25', 0.00, 77);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1246, 279, 20, '2026-12-17', 30.00, 7);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1247, 443, 14, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1248, 416, 4, '2027-02-14', 0.00, 66);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1249, 232, 7, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1250, 427, 15, '2027-02-01', 0.00, 53);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1251, 377, 16, '2027-02-11', 0.00, 63);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1252, 403, 8, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1253, 374, 13, '2027-01-21', 0.00, 42);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1254, 244, 19, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1255, 456, 10, '2027-02-24', 0.00, 76);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1256, 300, 7, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1257, 353, 9, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1258, 256, 14, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1259, 266, 7, '2026-12-16', 30.00, 6);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1260, 305, 12, '2026-12-19', 15.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1261, 318, 8, '2026-12-20', 15.00, 10);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1262, 312, 19, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1263, 370, 9, '2026-12-24', 15.00, 14);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1264, 313, 20, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1265, 262, 20, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1266, 362, 18, '2027-01-27', 0.00, 48);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1267, 356, 12, '2026-12-16', 30.00, 6);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1268, 299, 6, '2027-02-05', 0.00, 57);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1269, 329, 19, '2027-03-07', 0.00, 87);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1270, 454, 8, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1271, 390, 12, '2027-02-12', 0.00, 64);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1272, 439, 10, '2027-01-26', 0.00, 47);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1273, 438, 9, '2027-01-19', 0.00, 40);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1274, 309, 16, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1275, 349, 5, '2027-01-26', 0.00, 47);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1276, 363, 19, '2027-02-03', 0.00, 55);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1277, 341, 14, '2027-03-01', 0.00, 81);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1278, 286, 10, '2027-02-04', 0.00, 56);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1279, 409, 14, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1280, 446, 17, '2026-12-16', 30.00, 6);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1281, 434, 5, '2026-12-22', 15.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1282, 417, 5, '2027-02-21', 0.00, 73);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1283, 389, 11, '2027-02-05', 0.00, 57);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1284, 447, 18, '2026-12-23', 15.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1285, 351, 7, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1286, 386, 8, '2027-01-15', 0.00, 36);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1287, 302, 9, '2027-02-26', 0.00, 78);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1288, 269, 10, '2027-01-06', 0.00, 27);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1289, 249, 7, '2027-02-15', 0.00, 67);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1290, 430, 18, '2027-02-22', 0.00, 74);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1291, 316, 6, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1292, 336, 9, '2027-01-25', 0.00, 46);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1293, 378, 17, '2027-02-18', 0.00, 70);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1294, 369, 8, '2026-12-17', 30.00, 7);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1295, 457, 11, '2027-03-03', 0.00, 83);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1296, 352, 8, '2027-02-16', 0.00, 68);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1297, 395, 17, '2026-12-19', 15.00, 9);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1298, 224, 16, '2027-02-20', 0.00, 72);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1299, 406, 11, '2027-03-06', 0.00, 86);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1300, 334, 7, '2027-01-11', 0.00, 32);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1301, 441, 12, '2027-02-09', 0.00, 61);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1302, 385, 7, '2027-01-08', 0.00, 29);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1303, 393, 15, '2027-03-05', 0.00, 85);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1304, 219, 11, '2027-01-16', 0.00, 37);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1305, 273, 14, '2027-02-03', 0.00, 55);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1306, 450, 4, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1307, 338, 11, '2027-02-08', 0.00, 60);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1308, 271, 12, '2027-01-20', 0.00, 41);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1309, 350, 6, '2027-02-02', 0.00, 54);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1310, 235, 10, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1311, 394, 16, '2026-12-12', 30.00, 2);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1312, 387, 9, '2027-01-22', 0.00, 43);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1313, 248, 6, '2027-02-08', 0.00, 60);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1314, 418, 6, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1315, 246, 4, '2027-01-25', 0.00, 46);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1316, 354, 10, '2027-03-02', 0.00, 82);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1317, 267, 8, '2026-12-23', 15.00, 13);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1318, 402, 7, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1319, 227, 19, '2026-12-13', 30.00, 3);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1320, 380, 19, '2027-03-04', 0.00, 84);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1321, 247, 5, '2027-02-01', 0.00, 53);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1322, 347, 20, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1323, 311, 18, '2027-01-30', 0.00, 51);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1324, 410, 15, '2027-01-03', 0.00, 24);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1325, 242, 17, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1326, 342, 15, '2027-03-08', 0.00, 88);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1327, 236, 11, '2027-02-14', 0.00, 66);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1328, 323, 13, '2027-01-24', 0.00, 45);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1329, 322, 12, '2027-01-17', 0.00, 38);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1330, 368, 7, '2027-03-10', 0.00, 90);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1331, 294, 18, '2027-01-01', 0.00, 22);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1332, 451, 5, '2027-01-20', 0.00, 41);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1333, 407, 12, '2026-12-13', 30.00, 3);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1334, 257, 15, '2027-01-12', 0.00, 33);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1335, 222, 14, '2027-02-06', 0.00, 58);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1336, 275, 16, '2027-02-17', 0.00, 69);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1337, 371, 10, '2026-12-31', 0.00, 21);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1338, 290, 14, '2027-03-04', 0.00, 84);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1339, 364, 20, '2027-02-10', 0.00, 62);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1340, 237, 12, '2027-02-21', 0.00, 73);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1341, 372, 11, '2027-01-07', 0.00, 28);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1342, 360, 16, '2027-01-13', 0.00, 34);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1343, 225, 17, '2027-02-27', 0.00, 79);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1344, 422, 10, '2026-12-28', 0.00, 18);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1345, 327, 17, '2027-02-21', 0.00, 73);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1346, 229, 4, '2026-12-27', 0.00, 17);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1347, 245, 20, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1348, 425, 13, '2027-01-18', 0.00, 39);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1349, 415, 20, '2027-02-07', 0.00, 59);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1350, 220, 12, '2027-01-23', 0.00, 44);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1351, 259, 17, '2027-01-26', 0.00, 47);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1352, 291, 15, '2026-12-11', 30.00, 1);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1353, 423, 11, '2027-01-04', 0.00, 25);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1354, 431, 19, '2027-03-01', 0.00, 81);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1355, 388, 10, '2027-01-29', 0.00, 50);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1356, 344, 17, '2026-12-22', 15.00, 12);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1357, 375, 14, '2027-01-28', 0.00, 49);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1358, 448, 19, '2026-12-30', 0.00, 20);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1359, 306, 13, '2026-12-26', 0.00, 16);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1360, 345, 18, '2026-12-29', 0.00, 19);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1361, 436, 7, '2027-01-05', 0.00, 26);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1362, 308, 15, '2027-01-09', 0.00, 30);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1363, 420, 8, '2026-12-14', 30.00, 4);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1364, 331, 4, '2026-12-21', 15.00, 11);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1365, 445, 16, '2027-03-09', 0.00, 89);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1366, 411, 16, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1367, 260, 18, '2027-02-02', 0.00, 54);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1368, 272, 13, '2027-01-27', 0.00, 48);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1369, 240, 15, '2026-12-14', 30.00, 4);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1370, 223, 15, '2027-02-13', 0.00, 65);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1371, 283, 7, '2027-01-14', 0.00, 35);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1372, 231, 6, '2027-01-10', 0.00, 31);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1373, 217, 9, '2027-01-02', 0.00, 23);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1374, 383, 5, '2026-12-25', 0.00, 15);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1375, 328, 18, '2027-02-28', 0.00, 80);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1376, 263, 4, '2027-02-23', 0.00, 75);
-INSERT INTO public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) VALUES (1377, 453, 7, '2027-02-03', 0.00, 55);
+COPY public.store_listings (id, product_id, branch_id, price) FROM stdin;
+1	1	1	4.20
+2	1	2	3.90
+3	1	3	3.50
+4	60	1	5.50
+5	60	2	5.20
+6	60	3	4.90
+7	57	2	6.50
+8	58	2	4.20
+9	57	1	6.80
+10	57	3	6.20
+12	68	9	4.50
+13	61	4	3.90
+14	63	3	2.80
+16	65	1	3.90
+17	68	7	4.70
+18	67	5	5.90
+19	63	7	3.20
+20	65	4	4.00
+21	68	3	4.30
+22	63	9	3.00
+23	61	1	3.80
+24	65	7	4.10
+25	68	1	4.50
+26	63	4	3.10
+27	62	2	2.80
+28	61	3	3.60
+29	65	9	3.90
+30	64	5	4.60
+31	61	7	4.00
+32	68	4	4.60
+33	65	3	3.70
+34	61	9	3.80
+35	63	1	3.00
+36	62	5	2.90
+37	64	2	4.50
+38	61	8	4.30
+39	68	6	4.40
+40	63	6	2.90
+41	65	8	4.40
+43	65	6	3.80
+45	63	8	3.50
+46	61	6	3.70
+47	67	2	5.80
+48	68	8	5.00
+49	65	5	4.30
+51	67	4	5.60
+52	64	9	4.20
+54	64	7	4.40
+55	61	5	4.20
+56	64	3	4.00
+58	62	8	3.00
+59	67	1	5.50
+61	64	1	4.20
+64	62	6	2.40
+66	67	3	5.30
+68	68	5	4.90
+69	67	7	5.70
+71	63	5	3.40
+73	67	9	5.50
+74	64	4	4.30
+75	62	1	2.50
+76	64	6	4.10
+77	67	8	6.00
+78	68	2	4.80
+79	63	2	3.30
+80	62	4	2.60
+83	65	2	4.20
+85	62	7	2.70
+87	62	9	2.50
+88	61	2	4.10
+89	64	8	4.70
+90	67	6	5.40
+91	62	3	2.30
+92	4	1	4.50
+94	59	2	4.10
+95	4	3	4.30
+96	59	3	3.60
+98	4	2	4.80
+100	59	1	3.80
+101	57	4	6.60
+102	58	4	4.30
+103	59	4	3.90
+104	60	4	5.60
+105	4	4	4.60
+106	1	4	4.10
+108	57	5	6.90
+109	58	5	4.60
+110	59	5	4.20
+111	60	5	5.90
+112	4	5	4.90
+113	1	5	4.40
+115	57	6	6.40
+116	58	6	4.10
+117	59	6	3.70
+118	60	6	5.40
+119	4	6	4.40
+120	1	6	3.90
+122	57	7	6.70
+123	58	7	4.40
+124	59	7	4.00
+125	60	7	5.70
+126	4	7	4.70
+127	1	7	4.20
+129	57	8	7.00
+130	58	8	4.70
+131	59	8	4.30
+132	60	8	6.00
+133	4	8	5.00
+134	1	8	4.50
+136	57	9	6.50
+137	58	9	4.20
+138	59	9	3.80
+139	60	9	5.50
+140	4	9	4.50
+141	1	9	4.00
+143	58	1	4.20
+144	58	3	4.00
+145	75	6	18.80
+146	76	5	17.30
+147	70	6	3.40
+148	77	8	15.40
+149	73	8	13.40
+150	72	5	4.30
+151	71	5	4.90
+152	77	6	14.80
+153	74	5	15.30
+154	73	6	12.80
+155	70	8	4.00
+156	75	8	19.40
+157	75	7	19.10
+158	71	2	4.80
+159	77	1	14.90
+160	73	1	12.90
+161	72	2	4.20
+162	70	9	3.50
+163	74	2	15.20
+164	75	9	18.90
+165	70	7	3.70
+166	70	3	3.30
+167	75	3	18.70
+168	73	4	13.00
+169	77	4	15.00
+170	73	9	12.90
+171	76	2	17.20
+172	70	1	3.50
+173	77	9	14.90
+174	73	7	13.10
+175	77	7	15.10
+176	75	1	18.90
+177	77	3	14.70
+178	73	3	12.70
+179	75	4	19.00
+180	70	4	3.60
+181	74	9	14.90
+182	75	2	19.20
+183	72	7	4.10
+184	71	7	4.70
+185	74	7	15.10
+186	72	9	3.90
+187	76	1	16.90
+188	70	2	3.80
+189	71	9	4.50
+190	74	3	14.70
+191	76	4	17.00
+192	71	3	4.30
+193	72	3	3.70
+194	76	7	17.10
+195	74	1	14.90
+196	71	1	4.50
+197	77	2	15.20
+198	73	2	13.20
+199	72	1	3.90
+200	76	9	16.90
+201	72	4	4.00
+202	71	4	4.60
+203	76	3	16.70
+204	74	4	15.00
+205	71	6	4.40
+206	72	6	3.80
+207	73	5	13.30
+208	77	5	15.30
+209	74	6	14.80
+210	76	8	17.40
+211	76	6	16.80
+212	75	5	19.30
+213	70	5	3.90
+214	74	8	15.40
+215	71	8	5.00
+216	72	8	4.40
+217	78	4	4.50
+218	79	4	4.85
+219	80	4	3.98
+220	81	4	4.64
+221	82	4	3.64
+222	83	4	3.99
+223	84	4	4.28
+224	85	4	3.65
+225	86	4	2.43
+226	87	4	2.74
+227	88	4	4.46
+228	89	4	5.80
+229	90	4	6.57
+230	91	4	7.65
+231	92	4	9.17
+232	93	4	10.30
+233	94	4	7.88
+234	95	4	10.36
+235	96	4	4.32
+236	97	4	8.63
+237	98	4	12.64
+238	99	4	18.71
+239	100	4	19.90
+240	101	4	16.06
+241	102	4	14.18
+242	103	4	17.41
+243	104	4	20.70
+244	78	5	4.55
+245	79	5	4.90
+246	80	5	4.02
+247	81	5	4.68
+248	82	5	3.68
+249	83	5	3.61
+250	84	5	4.32
+251	85	5	3.69
+252	86	5	2.45
+253	87	5	2.77
+254	88	5	4.50
+255	89	5	5.86
+256	90	5	6.63
+257	91	5	7.73
+258	92	5	9.26
+259	93	5	10.40
+260	94	5	7.13
+261	95	5	10.46
+262	96	5	4.37
+263	97	5	8.72
+264	98	5	12.77
+265	99	5	18.90
+266	100	5	20.10
+267	101	5	16.22
+268	102	5	14.32
+269	103	5	17.58
+270	104	5	20.90
+271	78	6	4.59
+272	79	6	4.94
+273	80	6	4.06
+274	81	6	4.73
+275	82	6	3.33
+276	83	6	3.65
+277	84	6	4.37
+278	85	6	3.72
+279	86	6	2.48
+280	87	6	2.80
+281	88	6	4.55
+282	89	6	5.92
+283	90	6	6.70
+284	91	6	7.80
+285	92	6	9.35
+286	93	6	9.41
+287	94	6	7.20
+288	95	6	10.57
+289	96	6	4.41
+290	97	6	8.81
+291	98	6	12.90
+292	99	6	19.09
+293	100	6	20.30
+294	101	6	16.38
+295	102	6	14.46
+296	103	6	17.75
+297	104	6	18.91
+298	78	7	4.64
+299	79	7	4.99
+300	80	7	4.10
+301	81	7	4.28
+302	82	7	3.36
+303	83	7	3.69
+304	84	7	4.41
+305	85	7	3.76
+306	86	7	2.50
+307	87	7	2.83
+308	88	7	4.59
+309	89	7	5.97
+310	90	7	6.76
+311	91	7	7.88
+312	92	7	8.46
+313	93	7	9.50
+314	94	7	7.28
+315	95	7	10.68
+316	96	7	4.46
+317	97	7	8.90
+318	98	7	13.03
+319	99	7	19.28
+320	100	7	20.50
+321	101	7	16.54
+322	102	7	14.60
+323	103	7	16.06
+324	104	7	19.10
+325	78	8	4.68
+326	79	8	5.04
+327	80	8	3.71
+328	81	8	4.32
+329	82	8	3.40
+330	83	8	3.72
+331	84	8	4.46
+332	85	8	3.80
+333	86	8	2.53
+334	87	8	2.86
+335	88	8	4.64
+336	89	8	6.03
+337	90	8	6.83
+338	91	8	7.13
+339	92	8	8.54
+340	93	8	9.60
+341	94	8	7.35
+342	95	8	10.79
+343	96	8	4.50
+344	97	8	8.99
+345	98	8	13.16
+346	99	8	19.47
+347	100	8	20.70
+348	101	8	16.70
+349	102	8	13.21
+350	103	8	16.22
+351	104	8	19.30
+352	78	9	4.73
+353	79	9	4.56
+354	80	9	3.74
+355	81	9	4.37
+356	82	9	3.43
+357	83	9	3.76
+358	84	9	4.50
+359	85	9	3.84
+360	86	9	2.55
+361	87	9	2.88
+362	88	9	4.68
+363	89	9	6.09
+364	90	9	6.18
+365	91	9	7.20
+366	92	9	8.63
+367	93	9	9.70
+368	94	9	7.43
+369	95	9	10.90
+370	96	9	4.55
+371	97	9	9.08
+372	98	9	13.29
+373	99	9	19.66
+374	100	9	20.90
+375	101	9	15.11
+376	102	9	13.34
+377	103	9	16.39
+378	104	9	19.50
+379	78	1	4.37
+380	79	1	4.70
+381	80	1	3.86
+382	81	1	4.50
+383	82	1	3.54
+384	83	1	3.88
+385	84	1	4.64
+386	85	1	3.95
+387	86	1	2.63
+388	87	1	2.66
+389	88	1	4.32
+390	89	1	5.63
+391	90	1	6.37
+392	91	1	7.43
+393	92	1	8.90
+394	93	1	10.00
+395	94	1	7.65
+396	95	1	11.23
+397	96	1	4.68
+398	97	1	9.35
+399	98	1	12.26
+400	99	1	18.14
+401	100	1	19.30
+402	101	1	15.58
+403	102	1	13.76
+404	103	1	16.90
+405	104	1	20.10
+406	78	2	4.41
+407	79	2	4.75
+408	80	2	3.90
+409	81	2	4.55
+410	82	2	3.57
+411	83	2	3.91
+412	84	2	4.68
+413	85	2	3.99
+414	86	2	2.38
+415	87	2	2.69
+416	88	2	4.37
+417	89	2	5.68
+418	90	2	6.44
+419	91	2	7.50
+420	92	2	8.99
+421	93	2	10.10
+422	94	2	7.73
+423	95	2	11.34
+424	96	2	4.73
+425	97	2	8.46
+426	98	2	12.38
+427	99	2	18.33
+428	100	2	19.50
+429	101	2	15.74
+430	102	2	13.90
+431	103	2	17.07
+432	104	2	20.30
+433	78	3	4.46
+434	79	3	4.80
+435	80	3	3.94
+436	81	3	4.59
+437	82	3	3.61
+438	83	3	3.95
+439	84	3	4.73
+440	85	3	3.61
+441	86	3	2.40
+442	87	3	2.72
+443	88	3	4.41
+444	89	3	5.74
+445	90	3	6.50
+446	91	3	7.58
+447	92	3	9.08
+448	93	3	10.20
+449	94	3	7.80
+450	95	3	11.45
+451	96	3	4.28
+452	97	3	8.54
+453	98	3	12.51
+454	99	3	18.52
+455	100	3	19.70
+456	101	3	15.90
+457	102	3	14.04
+458	103	3	17.24
+459	104	3	20.50
+\.
 
 
 --
--- Name: branches_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Data for Name: inventory_batches; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.inventory_batches (id, listing_id, quantity, expiry_date, discount_percent, days_until_expiry) FROM stdin;
+1	7	8	2026-12-07	0.00	-7
+880	411	12	2027-01-23	10.00	39
+3	7	8	2026-12-20	0.00	10
+5	8	10	2026-12-18	0.00	8
+7	12	9	2026-12-26	0.00	16
+8	13	16	2026-12-27	0.00	17
+9	14	7	2026-12-28	0.00	18
+11	16	5	2026-12-30	0.00	20
+12	17	12	2026-12-31	0.00	21
+13	18	19	2027-01-01	0.00	22
+14	19	10	2027-01-02	0.00	23
+15	20	17	2027-01-03	0.00	24
+16	21	8	2027-01-04	0.00	25
+17	22	15	2027-01-05	0.00	26
+18	23	6	2027-01-06	0.00	27
+19	24	13	2027-01-07	0.00	28
+20	25	20	2027-01-08	0.00	29
+21	26	11	2027-01-09	0.00	30
+22	27	18	2027-01-10	0.00	31
+23	28	9	2027-01-11	0.00	32
+24	29	16	2027-01-12	0.00	33
+25	30	7	2026-12-14	0.00	4
+26	31	14	2026-12-15	0.00	5
+27	32	5	2026-12-16	0.00	6
+28	33	12	2026-12-17	0.00	7
+29	34	19	2026-12-18	0.00	8
+30	35	10	2026-12-19	0.00	9
+31	36	17	2026-12-20	0.00	10
+32	37	8	2026-12-21	0.00	11
+33	38	15	2026-12-22	0.00	12
+189	94	5	2027-01-12	0.00	33
+190	95	14	2026-12-19	0.00	9
+191	95	10	2027-01-13	0.00	34
+192	96	5	2026-12-20	0.00	10
+193	96	3	2027-01-14	0.00	35
+196	98	19	2026-12-22	0.00	12
+197	98	13	2027-01-16	0.00	37
+200	100	17	2026-12-24	0.00	14
+201	100	11	2027-01-18	0.00	39
+202	101	8	2026-12-25	0.00	15
+203	101	4	2027-01-19	0.00	40
+205	102	9	2027-01-20	0.00	41
+206	103	6	2026-12-27	0.00	17
+207	103	14	2027-01-21	0.00	42
+208	104	13	2026-12-28	0.00	18
+209	104	7	2027-01-22	0.00	43
+210	105	20	2026-12-29	0.00	19
+211	105	12	2027-01-23	0.00	44
+212	106	11	2026-12-30	0.00	20
+213	106	5	2027-01-24	0.00	45
+216	108	9	2027-01-01	0.00	22
+217	108	3	2027-01-26	0.00	47
+218	109	16	2027-01-02	0.00	23
+219	109	8	2027-01-27	0.00	48
+220	110	7	2027-01-03	0.00	24
+221	110	13	2027-01-28	0.00	49
+222	111	14	2027-01-04	0.00	25
+223	111	6	2027-01-29	0.00	50
+224	112	5	2027-01-05	0.00	26
+225	112	11	2027-01-30	0.00	51
+371	6	8	2027-02-28	0.00	80
+372	134	16	2027-03-05	0.00	85
+374	144	11	2027-03-15	0.00	95
+375	39	11	2027-04-02	0.00	113
+377	89	16	2027-03-01	0.00	81
+378	36	8	2027-03-30	0.00	110
+78	83	10	2027-02-15	0.00	63
+34	39	6	2026-12-23	0.00	13
+35	40	13	2026-12-24	0.00	14
+38	43	18	2026-12-27	0.00	17
+40	45	16	2026-12-29	0.00	19
+41	46	7	2026-12-30	0.00	20
+42	47	14	2026-12-31	0.00	21
+43	48	5	2027-01-01	0.00	22
+44	49	12	2027-01-02	0.00	23
+46	51	10	2027-01-04	0.00	25
+47	52	17	2027-01-05	0.00	26
+49	54	15	2027-01-07	0.00	28
+50	55	6	2027-01-08	0.00	29
+51	56	13	2027-01-09	0.00	30
+53	58	11	2027-01-11	0.00	32
+54	59	18	2027-01-12	0.00	33
+56	61	16	2026-12-15	0.00	5
+59	64	5	2026-12-18	0.00	8
+61	66	19	2026-12-20	0.00	10
+64	69	8	2026-12-23	0.00	13
+66	71	6	2026-12-25	0.00	15
+68	73	20	2026-12-27	0.00	17
+69	74	11	2026-12-28	0.00	18
+70	75	18	2026-12-29	0.00	19
+71	76	9	2026-12-30	0.00	20
+72	77	16	2026-12-31	0.00	21
+73	78	7	2027-01-01	0.00	22
+74	79	14	2027-01-02	0.00	23
+75	80	5	2027-01-03	0.00	24
+80	85	8	2027-01-08	0.00	29
+82	87	6	2027-01-10	0.00	31
+83	88	13	2027-01-11	0.00	32
+84	89	20	2027-01-12	0.00	33
+85	90	11	2026-12-14	0.00	4
+86	91	18	2026-12-15	0.00	5
+88	12	3	2027-01-20	0.00	41
+89	13	8	2027-01-21	0.00	42
+90	14	13	2027-01-22	0.00	43
+92	16	11	2027-01-24	0.00	45
+93	17	4	2027-01-25	0.00	46
+94	18	9	2027-01-26	0.00	47
+95	19	14	2027-01-27	0.00	48
+96	20	7	2027-01-28	0.00	49
+97	21	12	2027-01-29	0.00	50
+98	22	5	2027-01-30	0.00	51
+99	23	10	2027-01-31	0.00	52
+100	24	3	2027-02-01	0.00	53
+101	25	8	2027-02-02	0.00	54
+102	26	13	2027-02-03	0.00	55
+103	27	6	2027-02-04	0.00	56
+104	28	11	2027-02-05	0.00	57
+105	29	4	2027-02-06	0.00	58
+106	30	9	2027-02-07	0.00	59
+107	31	14	2027-02-08	0.00	60
+108	32	7	2027-02-09	0.00	61
+109	33	12	2027-02-10	0.00	62
+110	34	5	2027-02-11	0.00	63
+111	35	10	2027-02-12	0.00	64
+112	36	3	2027-02-13	0.00	65
+113	37	8	2027-02-14	0.00	66
+114	38	13	2027-02-15	0.00	67
+115	39	6	2027-02-16	0.00	68
+116	40	11	2027-02-17	0.00	69
+117	41	4	2027-02-18	0.00	70
+119	43	14	2027-02-20	0.00	72
+121	45	12	2027-01-08	0.00	29
+122	46	5	2027-01-09	0.00	30
+123	47	10	2027-01-10	0.00	31
+124	48	3	2027-01-11	0.00	32
+125	49	8	2027-01-12	0.00	33
+127	51	6	2027-01-14	0.00	35
+128	52	11	2027-01-15	0.00	36
+130	54	9	2027-01-17	0.00	38
+131	55	14	2027-01-18	0.00	39
+132	56	7	2027-01-19	0.00	40
+134	58	5	2027-01-21	0.00	42
+135	59	10	2027-01-22	0.00	43
+137	61	8	2027-01-24	0.00	45
+140	64	11	2027-01-27	0.00	48
+142	66	9	2027-01-29	0.00	50
+144	68	7	2027-01-31	0.00	52
+145	69	12	2027-02-01	0.00	53
+147	71	10	2027-02-03	0.00	55
+149	73	8	2027-02-05	0.00	57
+150	74	13	2027-02-06	0.00	58
+151	75	6	2027-02-07	0.00	59
+152	76	11	2027-02-08	0.00	60
+153	77	4	2027-02-09	0.00	61
+154	78	9	2027-02-10	0.00	62
+155	79	14	2027-02-11	0.00	63
+156	80	7	2027-02-12	0.00	64
+159	83	10	2027-02-15	0.00	67
+161	85	8	2027-02-17	0.00	69
+163	87	6	2027-02-19	0.00	71
+164	88	11	2027-02-20	0.00	72
+165	89	4	2027-02-21	0.00	73
+166	90	9	2027-01-08	0.00	29
+167	91	14	2027-01-09	0.00	30
+168	1	12	2026-12-15	0.00	5
+169	1	8	2027-01-09	0.00	30
+170	2	19	2026-12-16	0.00	6
+171	2	13	2027-01-10	0.00	31
+172	3	10	2026-12-17	0.00	7
+173	3	6	2027-01-11	0.00	32
+174	4	17	2026-12-18	0.00	8
+175	4	11	2027-01-12	0.00	33
+176	5	8	2026-12-19	0.00	9
+177	5	4	2027-01-13	0.00	34
+178	6	15	2026-12-20	0.00	10
+179	6	9	2027-01-14	0.00	35
+180	9	20	2026-12-23	0.00	13
+181	9	12	2027-01-17	0.00	38
+182	10	11	2026-12-24	0.00	14
+183	10	5	2027-01-18	0.00	39
+184	92	9	2026-12-16	0.00	6
+185	92	7	2027-01-10	0.00	31
+4	8	6	2026-12-08	40.00	-2
+36	41	20	2026-12-25	15.00	15
+226	113	12	2027-01-06	0.00	27
+227	113	4	2027-01-31	0.00	52
+230	115	10	2027-01-08	0.00	29
+231	115	14	2027-02-02	0.00	54
+232	116	17	2027-01-09	0.00	30
+233	116	7	2027-02-03	0.00	55
+234	117	8	2027-01-10	0.00	31
+235	117	12	2027-02-04	0.00	56
+236	118	15	2027-01-11	0.00	32
+237	118	5	2027-02-05	0.00	57
+238	119	6	2027-01-12	0.00	33
+239	119	10	2027-02-06	0.00	58
+240	120	13	2026-12-14	0.00	4
+241	120	3	2027-02-07	0.00	59
+244	122	11	2026-12-16	0.00	6
+245	122	13	2027-02-09	0.00	61
+246	123	18	2026-12-17	0.00	7
+247	123	6	2027-02-10	0.00	62
+248	124	9	2026-12-18	0.00	8
+249	124	11	2027-02-11	0.00	63
+250	125	16	2026-12-19	0.00	9
+251	125	4	2027-02-12	0.00	64
+252	126	7	2026-12-20	0.00	10
+253	126	9	2027-02-13	0.00	65
+254	127	14	2026-12-21	0.00	11
+255	127	14	2027-02-14	0.00	66
+258	129	12	2026-12-23	0.00	13
+259	129	12	2027-02-16	0.00	68
+260	130	19	2026-12-24	0.00	14
+261	130	5	2027-02-17	0.00	69
+262	131	10	2026-12-25	0.00	15
+263	131	10	2027-02-18	0.00	70
+264	132	17	2026-12-26	0.00	16
+265	132	3	2027-02-19	0.00	71
+266	133	8	2026-12-27	0.00	17
+267	133	8	2027-02-20	0.00	72
+268	134	15	2026-12-28	0.00	18
+269	134	13	2027-02-21	0.00	73
+273	136	11	2027-01-09	0.00	30
+274	137	20	2026-12-31	0.00	21
+275	137	4	2027-01-10	0.00	31
+276	138	11	2027-01-01	0.00	22
+277	138	9	2027-01-11	0.00	32
+278	139	18	2027-01-02	0.00	23
+279	139	14	2027-01-12	0.00	33
+280	140	9	2027-01-03	0.00	24
+281	140	7	2027-01-13	0.00	34
+282	141	16	2027-01-04	0.00	25
+283	141	12	2027-01-14	0.00	35
+286	143	14	2027-01-06	0.00	27
+287	143	10	2027-01-16	0.00	37
+288	144	5	2027-01-07	0.00	28
+289	144	3	2027-01-17	0.00	38
+290	116	13	2027-03-28	0.00	108
+291	87	14	2027-02-27	0.00	79
+292	71	13	2027-03-24	0.00	104
+293	68	10	2027-03-21	0.00	101
+294	51	8	2027-03-04	0.00	84
+295	80	7	2027-04-02	0.00	113
+297	52	9	2027-03-05	0.00	85
+298	132	14	2027-03-03	0.00	83
+300	92	4	2027-03-04	0.00	84
+301	101	13	2027-03-13	0.00	93
+302	69	11	2027-03-22	0.00	102
+303	115	12	2027-03-27	0.00	107
+307	112	9	2027-03-24	0.00	104
+308	108	5	2027-03-20	0.00	100
+309	22	9	2027-03-16	0.00	96
+310	59	16	2027-03-12	0.00	92
+313	127	9	2027-02-26	0.00	78
+314	124	6	2027-02-23	0.00	75
+315	98	10	2027-03-10	0.00	90
+316	73	15	2027-03-26	0.00	106
+317	103	15	2027-03-15	0.00	95
+322	117	14	2027-03-29	0.00	109
+323	88	15	2027-02-28	0.00	80
+325	125	7	2027-02-24	0.00	76
+326	119	16	2027-03-31	0.00	111
+327	113	10	2027-03-25	0.00	105
+328	40	12	2027-04-03	0.00	114
+329	43	15	2027-02-24	0.00	76
+330	9	11	2027-03-03	0.00	83
+331	120	2	2027-04-01	0.00	112
+333	79	6	2027-04-01	0.00	112
+334	48	5	2027-03-01	0.00	81
+335	26	13	2027-03-20	0.00	100
+336	85	12	2027-02-25	0.00	77
+338	95	7	2027-03-07	0.00	87
+341	61	3	2027-03-14	0.00	94
+342	19	6	2027-03-13	0.00	93
+343	77	4	2027-03-30	0.00	110
+344	30	2	2027-03-24	0.00	104
+345	21	8	2027-03-15	0.00	95
+346	131	13	2027-03-02	0.00	82
+347	3	5	2027-02-25	0.00	77
+348	17	4	2027-03-11	0.00	91
+349	37	9	2027-03-31	0.00	111
+350	28	15	2027-03-22	0.00	102
+351	104	16	2027-03-16	0.00	96
+352	5	7	2027-02-27	0.00	79
+353	56	13	2027-03-09	0.00	89
+354	91	3	2027-03-03	0.00	83
+355	74	16	2027-03-27	0.00	107
+356	54	11	2027-03-07	0.00	87
+357	29	16	2027-03-23	0.00	103
+358	4	6	2027-02-26	0.00	78
+359	138	5	2027-03-09	0.00	89
+360	34	6	2027-03-28	0.00	108
+361	96	8	2027-03-08	0.00	88
+362	83	10	2027-02-23	0.00	75
+365	10	12	2027-03-04	0.00	84
+366	90	2	2027-03-02	0.00	82
+367	105	2	2027-03-17	0.00	97
+368	35	7	2027-03-29	0.00	109
+369	45	2	2027-02-26	0.00	78
+204	102	15	2026-12-26	35.00	16
+379	31	3	2027-03-25	0.00	105
+381	102	14	2027-03-14	0.00	94
+382	14	16	2027-03-08	0.00	88
+383	66	8	2027-03-19	0.00	99
+384	109	6	2027-03-21	0.00	101
+385	13	15	2027-03-07	0.00	87
+386	118	15	2027-03-30	0.00	110
+387	133	15	2027-03-04	0.00	84
+388	111	8	2027-03-23	0.00	103
+389	2	4	2027-02-24	0.00	76
+390	16	3	2027-03-10	0.00	90
+392	123	5	2027-02-22	0.00	74
+393	75	2	2027-03-28	0.00	108
+395	126	8	2027-02-25	0.00	77
+398	41	13	2027-02-22	0.00	74
+399	46	3	2027-02-27	0.00	79
+401	32	4	2027-03-26	0.00	106
+402	100	12	2027-03-12	0.00	92
+403	136	3	2027-03-07	0.00	87
+404	38	10	2027-04-01	0.00	112
+405	140	7	2027-03-11	0.00	91
+406	139	6	2027-03-10	0.00	90
+407	12	14	2027-03-06	0.00	86
+408	137	4	2027-03-08	0.00	88
+409	78	5	2027-03-31	0.00	111
+410	24	11	2027-03-18	0.00	98
+411	25	12	2027-03-19	0.00	99
+412	141	8	2027-03-12	0.00	92
+413	122	4	2027-04-03	0.00	114
+414	94	6	2027-03-06	0.00	86
+415	49	6	2027-03-02	0.00	82
+416	47	4	2027-02-28	0.00	80
+417	20	7	2027-03-14	0.00	94
+418	33	5	2027-03-27	0.00	107
+419	1	3	2027-02-23	0.00	75
+420	76	3	2027-03-29	0.00	109
+421	106	3	2027-03-18	0.00	98
+422	18	5	2027-03-12	0.00	92
+423	64	6	2027-03-17	0.00	97
+424	110	7	2027-03-22	0.00	102
+425	55	12	2027-03-08	0.00	88
+426	130	12	2027-03-01	0.00	81
+427	129	11	2027-02-28	0.00	80
+428	27	14	2027-03-21	0.00	101
+429	143	10	2027-03-14	0.00	94
+430	23	10	2027-03-17	0.00	97
+431	58	15	2027-03-11	0.00	91
+432	8	10	2027-03-02	0.00	82
+433	145	6	2027-02-07	0.00	59
+434	146	7	2027-02-08	0.00	60
+435	147	8	2027-02-09	0.00	61
+436	148	9	2027-02-10	0.00	62
+437	149	10	2027-02-11	0.00	63
+438	150	11	2027-02-12	0.00	64
+439	151	12	2027-02-13	0.00	65
+440	152	13	2027-02-14	0.00	66
+441	153	14	2027-02-15	0.00	67
+442	154	15	2027-02-16	0.00	68
+443	155	16	2027-02-17	0.00	69
+444	156	17	2027-02-18	0.00	70
+445	157	18	2027-02-19	0.00	71
+446	158	19	2027-02-20	0.00	72
+447	159	20	2027-02-21	0.00	73
+448	160	5	2027-02-22	0.00	74
+449	161	6	2027-02-23	0.00	75
+450	162	7	2027-02-24	0.00	76
+451	163	8	2027-02-25	0.00	77
+452	164	9	2027-02-26	0.00	78
+453	165	10	2027-02-27	0.00	79
+454	166	11	2027-02-28	0.00	80
+455	167	12	2027-03-01	0.00	81
+456	168	13	2027-03-02	0.00	82
+457	169	14	2027-03-03	0.00	83
+458	170	15	2027-03-04	0.00	84
+459	171	16	2027-03-05	0.00	85
+460	172	17	2027-03-06	0.00	86
+461	173	18	2027-03-07	0.00	87
+462	174	19	2027-03-08	0.00	88
+463	175	20	2027-03-09	0.00	89
+464	176	5	2027-03-10	0.00	90
+465	177	6	2027-03-11	0.00	91
+466	178	7	2027-03-12	0.00	92
+467	179	8	2027-03-13	0.00	93
+468	180	9	2026-12-14	0.00	4
+469	181	10	2026-12-15	0.00	5
+470	182	11	2026-12-16	0.00	6
+471	183	12	2026-12-17	0.00	7
+472	184	13	2026-12-18	0.00	8
+473	185	14	2026-12-19	0.00	9
+474	186	15	2026-12-20	0.00	10
+475	187	16	2026-12-21	0.00	11
+476	188	17	2026-12-22	0.00	12
+477	189	18	2026-12-23	0.00	13
+478	190	19	2026-12-24	0.00	14
+479	191	20	2026-12-25	0.00	15
+480	192	5	2026-12-26	0.00	16
+481	193	6	2026-12-27	0.00	17
+482	194	7	2026-12-28	0.00	18
+483	195	8	2026-12-29	0.00	19
+484	196	9	2026-12-30	0.00	20
+485	197	10	2026-12-31	0.00	21
+486	198	11	2027-01-01	0.00	22
+487	199	12	2027-01-02	0.00	23
+488	200	13	2027-01-03	0.00	24
+489	201	14	2027-01-04	0.00	25
+490	202	15	2027-01-05	0.00	26
+491	203	16	2027-01-06	0.00	27
+492	204	17	2027-01-07	0.00	28
+493	205	18	2027-01-08	0.00	29
+494	206	19	2027-01-09	0.00	30
+495	207	20	2027-01-10	0.00	31
+496	208	5	2027-01-11	0.00	32
+497	209	6	2027-01-12	0.00	33
+498	210	7	2027-01-13	0.00	34
+499	211	8	2027-01-14	0.00	35
+500	212	9	2027-01-15	0.00	36
+501	213	10	2027-01-16	0.00	37
+502	214	11	2027-01-17	0.00	38
+503	215	12	2027-01-18	0.00	39
+504	216	13	2027-01-19	0.00	40
+505	209	12	2027-02-13	0.00	65
+506	209	15	2027-03-02	0.00	82
+507	184	4	2027-01-19	0.00	40
+508	184	7	2027-02-05	0.00	57
+509	179	16	2027-01-14	0.00	35
+510	179	19	2027-01-31	0.00	52
+511	181	18	2027-01-16	0.00	37
+512	181	4	2027-02-02	0.00	54
+513	205	8	2027-02-09	0.00	61
+514	205	11	2027-02-26	0.00	78
+515	146	17	2027-03-07	0.00	87
+516	146	20	2026-12-29	0.00	19
+517	190	10	2027-01-25	0.00	46
+518	190	13	2027-02-11	0.00	63
+519	201	4	2027-02-05	0.00	57
+520	201	7	2027-02-22	0.00	74
+521	162	16	2026-12-28	0.00	18
+522	162	19	2027-01-14	0.00	35
+523	216	19	2027-02-20	0.00	72
+524	216	5	2027-03-09	0.00	89
+525	174	11	2027-01-09	0.00	30
+526	174	14	2027-01-26	0.00	47
+527	213	16	2027-02-17	0.00	69
+528	213	19	2027-03-06	0.00	86
+529	170	7	2027-01-05	0.00	26
+530	170	10	2027-01-22	0.00	43
+531	192	12	2027-01-27	0.00	48
+532	192	15	2027-02-13	0.00	65
+533	176	13	2027-01-11	0.00	32
+534	176	16	2027-01-28	0.00	49
+535	169	6	2027-01-04	0.00	25
+536	169	9	2027-01-21	0.00	42
+537	168	5	2027-01-03	0.00	24
+538	168	8	2027-01-20	0.00	41
+539	163	17	2026-12-29	0.00	19
+540	163	20	2027-01-15	0.00	36
+541	175	12	2027-01-10	0.00	31
+542	175	15	2027-01-27	0.00	48
+543	180	17	2027-01-15	0.00	36
+544	180	20	2027-02-01	0.00	53
+545	167	4	2027-01-02	0.00	23
+546	167	7	2027-01-19	0.00	40
+547	158	12	2026-12-24	0.00	14
+548	158	15	2027-01-10	0.00	31
+549	156	10	2026-12-22	0.00	12
+550	156	13	2027-01-08	0.00	29
+551	197	17	2027-02-01	0.00	53
+552	197	20	2027-02-18	0.00	70
+553	155	9	2026-12-21	0.00	11
+554	155	12	2027-01-07	0.00	28
+555	195	15	2027-01-30	0.00	51
+556	195	18	2027-02-16	0.00	68
+557	207	10	2027-02-11	0.00	63
+558	207	13	2027-02-28	0.00	80
+559	199	19	2027-02-03	0.00	55
+560	199	5	2027-02-20	0.00	72
+561	194	14	2027-01-29	0.00	50
+562	194	17	2027-02-15	0.00	67
+563	173	10	2027-01-08	0.00	29
+564	173	13	2027-01-25	0.00	46
+565	149	20	2027-03-10	0.00	90
+566	149	6	2027-01-01	0.00	22
+567	200	20	2027-02-04	0.00	56
+568	200	6	2027-02-21	0.00	73
+569	166	20	2027-01-01	0.00	22
+570	166	6	2027-01-18	0.00	39
+571	189	9	2027-01-24	0.00	45
+572	189	12	2027-02-10	0.00	62
+573	161	15	2026-12-27	0.00	17
+574	161	18	2027-01-13	0.00	34
+575	188	8	2027-01-23	0.00	44
+576	188	11	2027-02-09	0.00	61
+577	152	6	2027-03-13	0.00	93
+578	152	9	2027-01-04	0.00	25
+579	206	9	2027-02-10	0.00	62
+580	206	12	2027-02-27	0.00	79
+581	153	7	2026-12-19	0.00	9
+582	153	10	2027-01-05	0.00	26
+583	157	11	2026-12-23	0.00	13
+584	157	14	2027-01-09	0.00	30
+585	147	18	2027-03-08	0.00	88
+586	147	4	2026-12-30	0.00	20
+587	214	17	2027-02-18	0.00	70
+588	214	20	2027-03-07	0.00	87
+589	202	5	2027-02-06	0.00	58
+590	202	8	2027-02-23	0.00	75
+591	196	16	2027-01-31	0.00	52
+592	196	19	2027-02-17	0.00	69
+593	183	20	2027-01-18	0.00	39
+594	183	6	2027-02-04	0.00	56
+595	150	4	2027-03-11	0.00	91
+596	150	7	2027-01-02	0.00	23
+597	210	13	2027-02-14	0.00	66
+598	210	16	2027-03-03	0.00	83
+599	193	13	2027-01-28	0.00	49
+600	193	16	2027-02-14	0.00	66
+601	187	7	2027-01-22	0.00	43
+602	187	10	2027-02-08	0.00	60
+603	164	18	2026-12-30	0.00	20
+604	164	4	2027-01-16	0.00	37
+605	208	11	2027-02-12	0.00	64
+606	208	14	2027-03-01	0.00	81
+607	191	11	2027-01-26	0.00	47
+608	191	14	2027-02-12	0.00	64
+609	160	14	2026-12-26	0.00	16
+610	160	17	2027-01-12	0.00	33
+611	159	13	2026-12-25	0.00	15
+612	159	16	2027-01-11	0.00	32
+613	172	9	2027-01-07	0.00	28
+614	172	12	2027-01-24	0.00	45
+615	186	6	2027-01-21	0.00	42
+616	186	9	2027-02-07	0.00	59
+617	154	8	2026-12-20	0.00	10
+618	154	11	2027-01-06	0.00	27
+619	211	14	2027-02-15	0.00	67
+620	211	17	2027-03-04	0.00	84
+621	198	18	2027-02-02	0.00	54
+622	198	4	2027-02-19	0.00	71
+623	212	15	2027-02-16	0.00	68
+624	212	18	2027-03-05	0.00	85
+625	177	14	2027-01-12	0.00	33
+626	177	17	2027-01-29	0.00	50
+627	182	19	2027-01-17	0.00	38
+628	182	5	2027-02-03	0.00	55
+629	204	7	2027-02-08	0.00	60
+630	204	10	2027-02-25	0.00	77
+631	185	5	2027-01-20	0.00	41
+632	185	8	2027-02-06	0.00	58
+633	215	18	2027-02-19	0.00	71
+634	215	4	2027-03-08	0.00	88
+635	171	8	2027-01-06	0.00	27
+636	171	11	2027-01-23	0.00	44
+637	178	15	2027-01-13	0.00	34
+638	178	18	2027-01-30	0.00	51
+639	145	16	2027-03-06	0.00	86
+640	145	19	2026-12-28	0.00	18
+641	148	19	2027-03-09	0.00	89
+642	148	5	2026-12-31	0.00	21
+643	165	19	2026-12-31	0.00	21
+644	165	5	2027-01-17	0.00	38
+645	203	6	2027-02-07	0.00	59
+646	203	9	2027-02-24	0.00	76
+647	151	5	2027-03-12	0.00	92
+648	151	8	2027-01-03	0.00	24
+2	7	12	2026-12-10	50.00	0
+188	94	7	2026-12-18	25.00	8
+63	68	17	2026-12-22	20.00	12
+272	136	13	2026-12-30	30.00	20
+649	251	20	2027-02-07	0.00	59
+650	285	20	2027-01-06	0.00	27
+651	264	16	2027-02-08	0.00	60
+652	452	17	2027-01-05	0.00	26
+653	455	20	2027-01-26	0.00	47
+654	276	11	2027-02-02	0.00	54
+655	384	17	2027-03-10	0.00	90
+656	253	5	2027-02-21	0.00	73
+657	399	15	2026-12-25	0.00	15
+658	270	5	2026-12-22	15.00	12
+659	437	19	2026-12-21	15.00	11
+660	268	20	2027-03-08	0.00	88
+661	310	11	2027-01-01	0.00	22
+662	397	13	2026-12-11	30.00	1
+663	339	6	2027-01-24	0.00	45
+664	330	14	2027-02-20	0.00	72
+665	359	9	2026-12-15	30.00	5
+666	265	17	2027-02-15	0.00	67
+667	405	4	2027-02-05	0.00	57
+668	379	12	2027-02-03	0.00	55
+669	292	10	2027-02-24	0.00	76
+670	218	4	2026-12-18	15.00	8
+671	373	6	2026-12-23	15.00	13
+672	238	7	2027-02-06	0.00	58
+673	230	16	2026-12-12	30.00	2
+674	414	13	2027-01-09	0.00	30
+675	449	14	2026-12-15	30.00	5
+676	307	8	2026-12-11	30.00	1
+677	382	15	2027-02-24	0.00	76
+678	335	19	2026-12-27	0.00	17
+679	295	13	2026-12-17	30.00	7
+680	228	14	2027-02-26	0.00	78
+681	252	4	2027-02-14	0.00	66
+682	255	7	2027-03-07	0.00	87
+683	357	7	2027-03-01	0.00	81
+684	241	10	2027-02-27	0.00	79
+685	325	9	2027-01-16	0.00	37
+686	284	19	2026-12-30	0.00	20
+687	442	7	2027-01-25	0.00	46
+688	239	8	2027-02-13	0.00	65
+689	288	6	2027-01-27	0.00	48
+690	296	14	2026-12-24	15.00	14
+691	282	17	2026-12-16	30.00	6
+692	428	10	2027-01-17	0.00	38
+693	321	5	2026-12-19	15.00	9
+694	324	8	2027-01-09	0.00	30
+695	424	6	2026-12-20	15.00	10
+696	381	14	2027-02-17	0.00	69
+697	408	7	2027-02-26	0.00	78
+698	243	12	2026-12-13	30.00	3
+699	250	19	2027-01-31	0.00	52
+700	458	6	2027-02-16	0.00	68
+701	413	12	2027-01-02	0.00	23
+702	315	16	2027-02-05	0.00	57
+703	343	10	2027-02-21	0.00	73
+704	234	20	2027-01-09	0.00	30
+705	346	13	2026-12-14	30.00	4
+706	337	4	2027-01-10	0.00	31
+707	280	15	2027-03-02	0.00	82
+708	297	15	2026-12-31	0.00	21
+709	459	7	2027-02-23	0.00	75
+710	419	18	2027-02-13	0.00	65
+711	314	15	2027-01-29	0.00	50
+712	444	9	2027-02-08	0.00	60
+713	391	7	2027-01-28	0.00	49
+714	400	16	2027-01-01	0.00	22
+715	274	9	2027-01-19	0.00	40
+716	320	4	2026-12-12	30.00	2
+717	426	8	2027-01-03	0.00	24
+718	412	11	2026-12-26	0.00	16
+719	304	5	2027-02-18	0.00	70
+720	361	11	2026-12-29	0.00	19
+721	355	5	2027-02-15	0.00	67
+722	277	12	2027-02-09	0.00	61
+723	261	13	2027-01-18	0.00	39
+724	348	15	2026-12-28	0.00	18
+725	332	16	2027-03-06	0.00	86
+726	333	17	2026-12-13	30.00	3
+727	404	20	2027-01-29	0.00	50
+728	233	19	2027-01-02	0.00	23
+729	376	9	2027-01-13	0.00	34
+730	226	12	2027-02-12	0.00	64
+731	433	15	2027-02-21	0.00	73
+732	303	4	2027-02-11	0.00	63
+733	293	11	2027-03-03	0.00	83
+734	365	15	2027-01-26	0.00	47
+735	287	5	2027-01-20	0.00	41
+736	401	17	2027-01-08	0.00	29
+737	281	16	2027-03-09	0.00	89
+738	301	19	2027-01-28	0.00	49
+739	340	7	2027-01-31	0.00	52
+740	367	17	2027-02-09	0.00	61
+741	392	8	2027-02-04	0.00	56
+742	298	16	2027-01-07	0.00	28
+743	429	11	2027-01-24	0.00	45
+744	432	14	2027-02-14	0.00	66
+745	254	6	2027-02-28	0.00	80
+746	396	12	2027-03-04	0.00	84
+747	319	20	2027-03-05	0.00	85
+748	221	7	2027-01-08	0.00	29
+749	435	17	2027-03-07	0.00	87
+750	258	10	2026-12-28	0.00	18
+751	398	14	2026-12-18	15.00	8
+752	366	16	2027-02-02	0.00	54
+753	317	18	2027-02-19	0.00	71
+754	440	5	2027-01-11	0.00	32
+755	421	20	2027-02-27	0.00	79
+756	358	8	2027-03-08	0.00	88
+757	326	10	2027-01-23	0.00	44
+758	278	13	2027-02-16	0.00	68
+759	289	7	2027-02-03	0.00	55
+760	279	14	2027-02-23	0.00	75
+761	443	8	2027-02-01	0.00	53
+762	416	15	2027-01-23	0.00	44
+763	232	18	2026-12-26	0.00	16
+764	427	9	2027-01-10	0.00	31
+765	377	10	2027-01-20	0.00	41
+766	403	19	2027-01-22	0.00	43
+767	374	7	2026-12-30	0.00	20
+768	244	13	2026-12-20	15.00	10
+769	456	4	2027-02-02	0.00	54
+770	300	18	2027-01-21	0.00	42
+771	353	20	2027-02-01	0.00	53
+772	256	8	2026-12-14	30.00	4
+773	266	18	2027-02-22	0.00	74
+774	305	6	2027-02-25	0.00	77
+775	318	19	2027-02-26	0.00	78
+776	312	13	2027-01-15	0.00	36
+777	370	20	2027-03-02	0.00	82
+778	313	14	2027-01-22	0.00	43
+779	262	14	2027-01-25	0.00	46
+780	362	12	2027-01-05	0.00	26
+781	356	6	2027-02-22	0.00	74
+782	299	17	2027-01-14	0.00	35
+783	329	13	2027-02-13	0.00	65
+784	454	19	2027-01-19	0.00	40
+785	390	6	2027-01-21	0.00	42
+786	439	4	2027-01-04	0.00	25
+787	438	20	2026-12-28	0.00	18
+788	309	10	2026-12-25	0.00	15
+789	349	16	2027-01-04	0.00	25
+790	363	13	2027-01-12	0.00	33
+791	341	8	2027-02-07	0.00	59
+792	286	4	2027-01-13	0.00	34
+793	409	8	2027-03-05	0.00	85
+794	446	11	2027-02-22	0.00	74
+795	434	16	2027-02-28	0.00	80
+796	417	16	2027-01-30	0.00	51
+797	389	5	2027-01-14	0.00	35
+798	447	12	2027-03-01	0.00	81
+799	351	18	2027-01-18	0.00	39
+800	386	19	2026-12-24	15.00	14
+801	302	20	2027-02-04	0.00	56
+802	269	4	2026-12-15	30.00	5
+803	249	18	2027-01-24	0.00	45
+804	430	12	2027-01-31	0.00	52
+805	316	17	2027-02-12	0.00	64
+806	336	20	2027-01-03	0.00	24
+807	378	11	2027-01-27	0.00	48
+808	369	19	2027-02-23	0.00	75
+809	457	5	2027-02-09	0.00	61
+810	352	19	2027-01-25	0.00	46
+811	395	11	2027-02-25	0.00	77
+812	224	10	2027-01-29	0.00	50
+813	406	5	2027-02-12	0.00	64
+814	334	18	2026-12-20	15.00	10
+815	441	6	2027-01-18	0.00	39
+816	385	18	2026-12-17	30.00	7
+817	393	9	2027-02-11	0.00	63
+818	219	5	2026-12-25	0.00	15
+819	273	8	2027-01-12	0.00	33
+820	450	15	2026-12-22	15.00	12
+821	338	5	2027-01-17	0.00	38
+822	271	6	2026-12-29	0.00	19
+823	350	17	2027-01-11	0.00	32
+824	235	4	2027-01-16	0.00	37
+825	394	10	2027-02-18	0.00	70
+826	387	20	2026-12-31	0.00	21
+827	248	17	2027-01-17	0.00	38
+828	418	17	2027-02-06	0.00	58
+829	246	15	2027-01-03	0.00	24
+830	354	4	2027-02-08	0.00	60
+831	267	19	2027-03-01	0.00	81
+832	402	18	2027-01-15	0.00	36
+833	227	13	2027-02-19	0.00	71
+834	380	13	2027-02-10	0.00	62
+835	247	16	2027-01-10	0.00	31
+836	347	14	2026-12-21	15.00	11
+837	311	12	2027-01-08	0.00	29
+838	410	9	2026-12-12	30.00	2
+839	242	11	2027-03-06	0.00	86
+840	342	9	2027-02-14	0.00	66
+841	236	5	2027-01-23	0.00	44
+842	323	7	2027-01-02	0.00	23
+843	322	6	2026-12-26	0.00	16
+844	368	18	2027-02-16	0.00	68
+845	294	12	2027-03-10	0.00	90
+846	451	16	2026-12-29	0.00	19
+847	407	6	2027-02-19	0.00	71
+848	257	9	2026-12-21	15.00	11
+849	222	8	2027-01-15	0.00	36
+850	275	10	2027-01-26	0.00	47
+851	371	4	2027-03-09	0.00	89
+852	290	8	2027-02-10	0.00	62
+853	364	14	2027-01-19	0.00	40
+854	237	6	2027-01-30	0.00	51
+855	372	5	2026-12-16	30.00	6
+856	360	10	2026-12-22	15.00	12
+857	225	11	2027-02-05	0.00	57
+858	422	4	2027-03-06	0.00	86
+859	327	11	2027-01-30	0.00	51
+860	229	15	2027-03-05	0.00	85
+861	245	14	2026-12-27	0.00	17
+862	425	7	2026-12-27	0.00	17
+863	415	14	2027-01-16	0.00	37
+864	220	6	2027-01-01	0.00	22
+865	259	11	2027-01-04	0.00	25
+866	291	9	2027-02-17	0.00	69
+867	423	5	2026-12-13	30.00	3
+868	431	13	2027-02-07	0.00	59
+869	388	4	2027-01-07	0.00	28
+870	344	11	2027-02-28	0.00	80
+871	375	8	2027-01-06	0.00	27
+872	448	13	2027-03-08	0.00	88
+873	306	7	2027-03-04	0.00	84
+874	345	12	2027-03-07	0.00	87
+875	436	18	2026-12-14	30.00	4
+876	308	9	2026-12-18	15.00	8
+877	420	19	2027-02-20	0.00	72
+878	331	15	2027-02-27	0.00	79
+879	445	10	2027-02-15	0.00	67
+881	260	12	2027-01-11	0.00	32
+882	272	7	2027-01-05	0.00	26
+883	240	9	2027-02-20	0.00	72
+884	223	9	2027-01-22	0.00	43
+885	283	18	2026-12-23	15.00	13
+886	231	17	2026-12-19	15.00	9
+887	217	20	2026-12-11	30.00	1
+888	383	16	2027-03-03	0.00	83
+889	328	12	2027-02-06	0.00	58
+890	263	15	2027-02-01	0.00	53
+891	453	18	2027-01-12	0.00	33
+892	251	6	2027-02-18	0.00	70
+893	285	6	2027-01-17	0.00	38
+894	264	19	2027-02-19	0.00	71
+895	452	20	2027-01-16	0.00	37
+896	455	6	2027-02-06	0.00	58
+897	276	14	2027-02-13	0.00	65
+898	384	20	2026-12-21	15.00	11
+899	253	8	2027-03-04	0.00	84
+900	399	18	2027-01-05	0.00	26
+901	270	8	2027-01-02	0.00	23
+902	437	5	2027-01-01	0.00	22
+903	268	6	2026-12-19	15.00	9
+904	310	14	2027-01-12	0.00	33
+905	397	16	2026-12-22	15.00	12
+906	339	9	2027-02-04	0.00	56
+907	330	17	2027-03-03	0.00	83
+908	359	12	2026-12-26	0.00	16
+909	265	20	2027-02-26	0.00	78
+910	405	7	2027-02-16	0.00	68
+911	379	15	2027-02-14	0.00	66
+912	292	13	2027-03-07	0.00	87
+913	218	7	2026-12-29	0.00	19
+914	373	9	2027-01-03	0.00	24
+915	238	10	2027-02-17	0.00	69
+916	230	19	2026-12-23	15.00	13
+917	414	16	2027-01-20	0.00	41
+918	449	17	2026-12-26	0.00	16
+919	307	11	2026-12-22	15.00	12
+920	382	18	2027-03-07	0.00	87
+921	335	5	2027-01-07	0.00	28
+922	295	16	2026-12-28	0.00	18
+923	228	17	2027-03-09	0.00	89
+924	252	7	2027-02-25	0.00	77
+925	255	10	2026-12-18	15.00	8
+926	357	10	2026-12-12	30.00	2
+927	241	13	2027-03-10	0.00	90
+928	325	12	2027-01-27	0.00	48
+929	284	5	2027-01-10	0.00	31
+930	442	10	2027-02-05	0.00	57
+931	239	11	2027-02-24	0.00	76
+932	288	9	2027-02-07	0.00	59
+933	296	17	2027-01-04	0.00	25
+934	282	20	2026-12-27	0.00	17
+935	428	13	2027-01-28	0.00	49
+936	321	8	2026-12-30	0.00	20
+937	324	11	2027-01-20	0.00	41
+938	424	9	2026-12-31	0.00	21
+939	381	17	2027-02-28	0.00	80
+940	408	10	2027-03-09	0.00	89
+941	243	15	2026-12-24	15.00	14
+942	250	5	2027-02-11	0.00	63
+943	458	9	2027-02-27	0.00	79
+944	413	15	2027-01-13	0.00	34
+945	315	19	2027-02-16	0.00	68
+946	343	13	2027-03-04	0.00	84
+947	234	6	2027-01-20	0.00	41
+948	346	16	2026-12-25	0.00	15
+949	337	7	2027-01-21	0.00	42
+950	280	18	2026-12-13	30.00	3
+951	297	18	2027-01-11	0.00	32
+952	459	10	2027-03-06	0.00	86
+953	419	4	2027-02-24	0.00	76
+954	314	18	2027-02-09	0.00	61
+955	444	12	2027-02-19	0.00	71
+956	391	10	2027-02-08	0.00	60
+957	400	19	2027-01-12	0.00	33
+958	274	12	2027-01-30	0.00	51
+959	320	7	2026-12-23	15.00	13
+960	426	11	2027-01-14	0.00	35
+961	412	14	2027-01-06	0.00	27
+962	304	8	2027-03-01	0.00	81
+963	361	14	2027-01-09	0.00	30
+964	355	8	2027-02-26	0.00	78
+965	277	15	2027-02-20	0.00	72
+966	261	16	2027-01-29	0.00	50
+967	348	18	2027-01-08	0.00	29
+968	332	19	2026-12-17	30.00	7
+969	333	20	2026-12-24	15.00	14
+970	404	6	2027-02-09	0.00	61
+971	233	5	2027-01-13	0.00	34
+972	376	12	2027-01-24	0.00	45
+973	226	15	2027-02-23	0.00	75
+974	433	18	2027-03-04	0.00	84
+975	303	7	2027-02-22	0.00	74
+976	293	14	2026-12-14	30.00	4
+977	365	18	2027-02-06	0.00	58
+978	287	8	2027-01-31	0.00	52
+979	401	20	2027-01-19	0.00	40
+980	281	19	2026-12-20	15.00	10
+981	301	5	2027-02-08	0.00	60
+982	340	10	2027-02-11	0.00	63
+983	367	20	2027-02-20	0.00	72
+984	392	11	2027-02-15	0.00	67
+985	298	19	2027-01-18	0.00	39
+986	429	14	2027-02-04	0.00	56
+987	432	17	2027-02-25	0.00	77
+988	254	9	2026-12-11	30.00	1
+989	396	15	2026-12-15	30.00	5
+990	319	6	2026-12-16	30.00	6
+991	221	10	2027-01-19	0.00	40
+992	435	20	2026-12-18	15.00	8
+993	258	13	2027-01-08	0.00	29
+994	398	17	2026-12-29	0.00	19
+995	366	19	2027-02-13	0.00	65
+996	317	4	2027-03-02	0.00	82
+997	440	8	2027-01-22	0.00	43
+998	421	6	2027-03-10	0.00	90
+999	358	11	2026-12-19	15.00	9
+1000	326	13	2027-02-03	0.00	55
+1001	278	16	2027-02-27	0.00	79
+1002	289	10	2027-02-14	0.00	66
+1003	279	17	2027-03-06	0.00	86
+1004	443	11	2027-02-12	0.00	64
+1005	416	18	2027-02-03	0.00	55
+1006	232	4	2027-01-06	0.00	27
+1007	427	12	2027-01-21	0.00	42
+1008	377	13	2027-01-31	0.00	52
+1009	403	5	2027-02-02	0.00	54
+1010	374	10	2027-01-10	0.00	31
+1011	244	16	2026-12-31	0.00	21
+1012	456	7	2027-02-13	0.00	65
+1013	300	4	2027-02-01	0.00	53
+1014	353	6	2027-02-12	0.00	64
+1015	256	11	2026-12-25	0.00	15
+1016	266	4	2027-03-05	0.00	85
+1017	305	9	2027-03-08	0.00	88
+1018	318	5	2027-03-09	0.00	89
+1019	312	16	2027-01-26	0.00	47
+1020	370	6	2026-12-13	30.00	3
+1021	313	17	2027-02-02	0.00	54
+1022	262	17	2027-02-05	0.00	57
+1023	362	15	2027-01-16	0.00	37
+1024	356	9	2027-03-05	0.00	85
+1025	299	20	2027-01-25	0.00	46
+1026	329	16	2027-02-24	0.00	76
+1027	454	5	2027-01-30	0.00	51
+1028	390	9	2027-02-01	0.00	53
+1029	439	7	2027-01-15	0.00	36
+1030	438	6	2027-01-08	0.00	29
+1031	309	13	2027-01-05	0.00	26
+1032	349	19	2027-01-15	0.00	36
+1033	363	16	2027-01-23	0.00	44
+1034	341	11	2027-02-18	0.00	70
+1035	286	7	2027-01-24	0.00	45
+1036	409	11	2026-12-16	30.00	6
+1037	446	14	2027-03-05	0.00	85
+1038	434	19	2026-12-11	30.00	1
+1039	417	19	2027-02-10	0.00	62
+1040	389	8	2027-01-25	0.00	46
+1041	447	15	2026-12-12	30.00	2
+1042	351	4	2027-01-29	0.00	50
+1043	386	5	2027-01-04	0.00	25
+1044	302	6	2027-02-15	0.00	67
+1045	269	7	2026-12-26	0.00	16
+1046	249	4	2027-02-04	0.00	56
+1047	430	15	2027-02-11	0.00	63
+1048	316	20	2027-02-23	0.00	75
+1049	336	6	2027-01-14	0.00	35
+1050	378	14	2027-02-07	0.00	59
+1051	369	5	2027-03-06	0.00	86
+1052	457	8	2027-02-20	0.00	72
+1053	352	5	2027-02-05	0.00	57
+1054	395	14	2027-03-08	0.00	88
+1055	224	13	2027-02-09	0.00	61
+1056	406	8	2027-02-23	0.00	75
+1057	334	4	2026-12-31	0.00	21
+1058	441	9	2027-01-29	0.00	50
+1059	385	4	2026-12-28	0.00	18
+1060	393	12	2027-02-22	0.00	74
+1061	219	8	2027-01-05	0.00	26
+1062	273	11	2027-01-23	0.00	44
+1063	450	18	2027-01-02	0.00	23
+1064	338	8	2027-01-28	0.00	49
+1065	271	9	2027-01-09	0.00	30
+1066	350	20	2027-01-22	0.00	43
+1067	235	7	2027-01-27	0.00	48
+1068	394	13	2027-03-01	0.00	81
+1069	387	6	2027-01-11	0.00	32
+1070	248	20	2027-01-28	0.00	49
+1071	418	20	2027-02-17	0.00	69
+1072	246	18	2027-01-14	0.00	35
+1073	354	7	2027-02-19	0.00	71
+1074	267	5	2026-12-12	30.00	2
+1075	402	4	2027-01-26	0.00	47
+1076	227	16	2027-03-02	0.00	82
+1077	380	16	2027-02-21	0.00	73
+1078	247	19	2027-01-21	0.00	42
+1079	347	17	2027-01-01	0.00	22
+1080	311	15	2027-01-19	0.00	40
+1081	410	12	2026-12-23	15.00	13
+1082	242	14	2026-12-17	30.00	7
+1083	342	12	2027-02-25	0.00	77
+1084	236	8	2027-02-03	0.00	55
+1085	323	10	2027-01-13	0.00	34
+1086	322	9	2027-01-06	0.00	27
+1087	368	4	2027-02-27	0.00	79
+1088	294	15	2026-12-21	15.00	11
+1089	451	19	2027-01-09	0.00	30
+1090	407	9	2027-03-02	0.00	82
+1091	257	12	2027-01-01	0.00	22
+1092	222	11	2027-01-26	0.00	47
+1093	275	13	2027-02-06	0.00	58
+1094	371	7	2026-12-20	15.00	10
+1095	290	11	2027-02-21	0.00	73
+1096	364	17	2027-01-30	0.00	51
+1097	237	9	2027-02-10	0.00	62
+1098	372	8	2026-12-27	0.00	17
+1099	360	13	2027-01-02	0.00	23
+1100	225	14	2027-02-16	0.00	68
+1101	422	7	2026-12-17	30.00	7
+1102	327	14	2027-02-10	0.00	62
+1103	229	18	2026-12-16	30.00	6
+1104	245	17	2027-01-07	0.00	28
+1105	425	10	2027-01-07	0.00	28
+1106	415	17	2027-01-27	0.00	48
+1107	220	9	2027-01-12	0.00	33
+1108	259	14	2027-01-15	0.00	36
+1109	291	12	2027-02-28	0.00	80
+1110	423	8	2026-12-24	15.00	14
+1111	431	16	2027-02-18	0.00	70
+1112	388	7	2027-01-18	0.00	39
+1113	344	14	2026-12-11	30.00	1
+1114	375	11	2027-01-17	0.00	38
+1115	448	16	2026-12-19	15.00	9
+1116	306	10	2026-12-15	30.00	5
+1117	345	15	2026-12-18	15.00	8
+1118	436	4	2026-12-25	0.00	15
+1119	308	12	2026-12-29	0.00	19
+1120	420	5	2027-03-03	0.00	83
+1121	331	18	2027-03-10	0.00	90
+1122	445	13	2027-02-26	0.00	78
+1123	411	13	2026-12-30	0.00	20
+1124	260	15	2027-01-22	0.00	43
+1125	272	10	2027-01-16	0.00	37
+1126	240	12	2027-03-03	0.00	83
+1127	223	12	2027-02-02	0.00	54
+1128	283	4	2027-01-03	0.00	24
+1129	231	20	2026-12-30	0.00	20
+1130	217	6	2026-12-22	15.00	12
+1131	383	19	2026-12-14	30.00	4
+1132	328	15	2027-02-17	0.00	69
+1133	263	18	2027-02-12	0.00	64
+1134	453	4	2027-01-23	0.00	44
+1135	251	9	2027-03-01	0.00	81
+1136	285	9	2027-01-28	0.00	49
+1137	264	5	2027-03-02	0.00	82
+1138	452	6	2027-01-27	0.00	48
+1139	455	9	2027-02-17	0.00	69
+1140	276	17	2027-02-24	0.00	76
+1141	384	6	2027-01-01	0.00	22
+1142	253	11	2026-12-15	30.00	5
+1143	399	4	2027-01-16	0.00	37
+1144	270	11	2027-01-13	0.00	34
+1145	437	8	2027-01-12	0.00	33
+1146	268	9	2026-12-30	0.00	20
+1147	310	17	2027-01-23	0.00	44
+1148	397	19	2027-01-02	0.00	23
+1149	339	12	2027-02-15	0.00	67
+1150	330	20	2026-12-14	30.00	4
+1151	359	15	2027-01-06	0.00	27
+1152	265	6	2027-03-09	0.00	89
+1153	405	10	2027-02-27	0.00	79
+1154	379	18	2027-02-25	0.00	77
+1155	292	16	2026-12-18	15.00	8
+1156	218	10	2027-01-09	0.00	30
+1157	373	12	2027-01-14	0.00	35
+1158	238	13	2027-02-28	0.00	80
+1159	230	5	2027-01-03	0.00	24
+1160	414	19	2027-01-31	0.00	52
+1161	449	20	2027-01-06	0.00	27
+1162	307	14	2027-01-02	0.00	23
+1163	382	4	2026-12-18	15.00	8
+1164	335	8	2027-01-18	0.00	39
+1165	295	19	2027-01-08	0.00	29
+1166	228	20	2026-12-20	15.00	10
+1167	252	10	2027-03-08	0.00	88
+1168	255	13	2026-12-29	0.00	19
+1169	357	13	2026-12-23	15.00	13
+1170	241	16	2026-12-21	15.00	11
+1171	325	15	2027-02-07	0.00	59
+1172	284	8	2027-01-21	0.00	42
+1173	442	13	2027-02-16	0.00	68
+1174	239	14	2027-03-07	0.00	87
+1175	288	12	2027-02-18	0.00	70
+1176	296	20	2027-01-15	0.00	36
+1177	282	6	2027-01-07	0.00	28
+1178	428	16	2027-02-08	0.00	60
+1179	321	11	2027-01-10	0.00	31
+1180	324	14	2027-01-31	0.00	52
+1181	424	12	2027-01-11	0.00	32
+1182	381	20	2026-12-11	30.00	1
+1183	408	13	2026-12-20	15.00	10
+1184	243	18	2027-01-04	0.00	25
+1185	250	8	2027-02-22	0.00	74
+1186	458	12	2027-03-10	0.00	90
+1187	413	18	2027-01-24	0.00	45
+1188	315	5	2027-02-27	0.00	79
+1189	343	16	2026-12-15	30.00	5
+1190	234	9	2027-01-31	0.00	52
+1191	346	19	2027-01-05	0.00	26
+1192	337	10	2027-02-01	0.00	53
+1193	280	4	2026-12-24	15.00	14
+1194	297	4	2027-01-22	0.00	43
+1195	459	13	2026-12-17	30.00	7
+1196	419	7	2027-03-07	0.00	87
+1197	314	4	2027-02-20	0.00	72
+1198	444	15	2027-03-02	0.00	82
+1199	391	13	2027-02-19	0.00	71
+1200	400	5	2027-01-23	0.00	44
+1201	274	15	2027-02-10	0.00	62
+1202	320	10	2027-01-03	0.00	24
+1203	426	14	2027-01-25	0.00	46
+1204	412	17	2027-01-17	0.00	38
+1205	304	11	2026-12-12	30.00	2
+1206	361	17	2027-01-20	0.00	41
+1207	355	11	2027-03-09	0.00	89
+1208	277	18	2027-03-03	0.00	83
+1209	261	19	2027-02-09	0.00	61
+1210	348	4	2027-01-19	0.00	40
+1211	332	5	2026-12-28	0.00	18
+1212	333	6	2027-01-04	0.00	25
+1213	404	9	2027-02-20	0.00	72
+1214	233	8	2027-01-24	0.00	45
+1215	376	15	2027-02-04	0.00	56
+1216	226	18	2027-03-06	0.00	86
+1217	433	4	2026-12-15	30.00	5
+1218	303	10	2027-03-05	0.00	85
+1219	293	17	2026-12-25	0.00	15
+1220	365	4	2027-02-17	0.00	69
+1221	287	11	2027-02-11	0.00	63
+1222	401	6	2027-01-30	0.00	51
+1223	281	5	2026-12-31	0.00	21
+1224	301	8	2027-02-19	0.00	71
+1225	340	13	2027-02-22	0.00	74
+1226	367	6	2027-03-03	0.00	83
+1227	392	14	2027-02-26	0.00	78
+1228	298	5	2027-01-29	0.00	50
+1229	429	17	2027-02-15	0.00	67
+1230	432	20	2027-03-08	0.00	88
+1231	254	12	2026-12-22	15.00	12
+1232	396	18	2026-12-26	0.00	16
+1233	319	9	2026-12-27	0.00	17
+1234	221	13	2027-01-30	0.00	51
+1235	435	6	2026-12-29	0.00	19
+1236	258	16	2027-01-19	0.00	40
+1237	398	20	2027-01-09	0.00	30
+1238	366	5	2027-02-24	0.00	76
+1239	317	7	2026-12-13	30.00	3
+1240	440	11	2027-02-02	0.00	54
+1241	421	9	2026-12-21	15.00	11
+1242	358	14	2026-12-30	0.00	20
+1243	326	16	2027-02-14	0.00	66
+1244	278	19	2027-03-10	0.00	90
+1245	289	13	2027-02-25	0.00	77
+1246	279	20	2026-12-17	30.00	7
+1247	443	14	2027-02-23	0.00	75
+1248	416	4	2027-02-14	0.00	66
+1249	232	7	2027-01-17	0.00	38
+1250	427	15	2027-02-01	0.00	53
+1251	377	16	2027-02-11	0.00	63
+1252	403	8	2027-02-13	0.00	65
+1253	374	13	2027-01-21	0.00	42
+1254	244	19	2027-01-11	0.00	32
+1255	456	10	2027-02-24	0.00	76
+1256	300	7	2027-02-12	0.00	64
+1257	353	9	2027-02-23	0.00	75
+1258	256	14	2027-01-05	0.00	26
+1259	266	7	2026-12-16	30.00	6
+1260	305	12	2026-12-19	15.00	9
+1261	318	8	2026-12-20	15.00	10
+1262	312	19	2027-02-06	0.00	58
+1263	370	9	2026-12-24	15.00	14
+1264	313	20	2027-02-13	0.00	65
+1265	262	20	2027-02-16	0.00	68
+1266	362	18	2027-01-27	0.00	48
+1267	356	12	2026-12-16	30.00	6
+1268	299	6	2027-02-05	0.00	57
+1269	329	19	2027-03-07	0.00	87
+1270	454	8	2027-02-10	0.00	62
+1271	390	12	2027-02-12	0.00	64
+1272	439	10	2027-01-26	0.00	47
+1273	438	9	2027-01-19	0.00	40
+1274	309	16	2027-01-16	0.00	37
+1275	349	5	2027-01-26	0.00	47
+1276	363	19	2027-02-03	0.00	55
+1277	341	14	2027-03-01	0.00	81
+1278	286	10	2027-02-04	0.00	56
+1279	409	14	2026-12-27	0.00	17
+1280	446	17	2026-12-16	30.00	6
+1281	434	5	2026-12-22	15.00	12
+1282	417	5	2027-02-21	0.00	73
+1283	389	11	2027-02-05	0.00	57
+1284	447	18	2026-12-23	15.00	13
+1285	351	7	2027-02-09	0.00	61
+1286	386	8	2027-01-15	0.00	36
+1287	302	9	2027-02-26	0.00	78
+1288	269	10	2027-01-06	0.00	27
+1289	249	7	2027-02-15	0.00	67
+1290	430	18	2027-02-22	0.00	74
+1291	316	6	2027-03-06	0.00	86
+1292	336	9	2027-01-25	0.00	46
+1293	378	17	2027-02-18	0.00	70
+1294	369	8	2026-12-17	30.00	7
+1295	457	11	2027-03-03	0.00	83
+1296	352	8	2027-02-16	0.00	68
+1297	395	17	2026-12-19	15.00	9
+1298	224	16	2027-02-20	0.00	72
+1299	406	11	2027-03-06	0.00	86
+1300	334	7	2027-01-11	0.00	32
+1301	441	12	2027-02-09	0.00	61
+1302	385	7	2027-01-08	0.00	29
+1303	393	15	2027-03-05	0.00	85
+1304	219	11	2027-01-16	0.00	37
+1305	273	14	2027-02-03	0.00	55
+1306	450	4	2027-01-13	0.00	34
+1307	338	11	2027-02-08	0.00	60
+1308	271	12	2027-01-20	0.00	41
+1309	350	6	2027-02-02	0.00	54
+1310	235	10	2027-02-07	0.00	59
+1311	394	16	2026-12-12	30.00	2
+1312	387	9	2027-01-22	0.00	43
+1313	248	6	2027-02-08	0.00	60
+1314	418	6	2027-02-28	0.00	80
+1315	246	4	2027-01-25	0.00	46
+1316	354	10	2027-03-02	0.00	82
+1317	267	8	2026-12-23	15.00	13
+1318	402	7	2027-02-06	0.00	58
+1319	227	19	2026-12-13	30.00	3
+1320	380	19	2027-03-04	0.00	84
+1321	247	5	2027-02-01	0.00	53
+1322	347	20	2027-01-12	0.00	33
+1323	311	18	2027-01-30	0.00	51
+1324	410	15	2027-01-03	0.00	24
+1325	242	17	2026-12-28	0.00	18
+1326	342	15	2027-03-08	0.00	88
+1327	236	11	2027-02-14	0.00	66
+1328	323	13	2027-01-24	0.00	45
+1329	322	12	2027-01-17	0.00	38
+1330	368	7	2027-03-10	0.00	90
+1331	294	18	2027-01-01	0.00	22
+1332	451	5	2027-01-20	0.00	41
+1333	407	12	2026-12-13	30.00	3
+1334	257	15	2027-01-12	0.00	33
+1335	222	14	2027-02-06	0.00	58
+1336	275	16	2027-02-17	0.00	69
+1337	371	10	2026-12-31	0.00	21
+1338	290	14	2027-03-04	0.00	84
+1339	364	20	2027-02-10	0.00	62
+1340	237	12	2027-02-21	0.00	73
+1341	372	11	2027-01-07	0.00	28
+1342	360	16	2027-01-13	0.00	34
+1343	225	17	2027-02-27	0.00	79
+1344	422	10	2026-12-28	0.00	18
+1345	327	17	2027-02-21	0.00	73
+1346	229	4	2026-12-27	0.00	17
+1347	245	20	2027-01-18	0.00	39
+1348	425	13	2027-01-18	0.00	39
+1349	415	20	2027-02-07	0.00	59
+1350	220	12	2027-01-23	0.00	44
+1351	259	17	2027-01-26	0.00	47
+1352	291	15	2026-12-11	30.00	1
+1353	423	11	2027-01-04	0.00	25
+1354	431	19	2027-03-01	0.00	81
+1355	388	10	2027-01-29	0.00	50
+1356	344	17	2026-12-22	15.00	12
+1357	375	14	2027-01-28	0.00	49
+1358	448	19	2026-12-30	0.00	20
+1359	306	13	2026-12-26	0.00	16
+1360	345	18	2026-12-29	0.00	19
+1361	436	7	2027-01-05	0.00	26
+1362	308	15	2027-01-09	0.00	30
+1363	420	8	2026-12-14	30.00	4
+1364	331	4	2026-12-21	15.00	11
+1365	445	16	2027-03-09	0.00	89
+1366	411	16	2027-01-10	0.00	31
+1367	260	18	2027-02-02	0.00	54
+1368	272	13	2027-01-27	0.00	48
+1369	240	15	2026-12-14	30.00	4
+1370	223	15	2027-02-13	0.00	65
+1371	283	7	2027-01-14	0.00	35
+1372	231	6	2027-01-10	0.00	31
+1373	217	9	2027-01-02	0.00	23
+1374	383	5	2026-12-25	0.00	15
+1375	328	18	2027-02-28	0.00	80
+1376	263	4	2027-02-23	0.00	75
+1377	453	7	2027-02-03	0.00	55
+\.
+
+
+--
+-- Name: branches_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.branches_id_seq', 9, true);
 
 
 --
--- Name: inventory_batches_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: inventory_batches_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.inventory_batches_id_seq', 1377, true);
 
 
 --
--- Name: products_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: products_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.products_id_seq', 104, true);
+SELECT pg_catalog.setval('public.products_id_seq', 105, true);
 
 
 --
--- Name: store_listings_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: store_listings_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.store_listings_id_seq', 459, true);
@@ -1860,5 +1869,5 @@ SELECT pg_catalog.setval('public.store_listings_id_seq', 459, true);
 -- PostgreSQL database dump complete
 --
 
-\unrestrict FB4bcyO1wbC5w8Mj42cIKN1RjIPMZ53IfPcvTPFqQnyJaMuWYxEn4hBHtEXHPRG
+\unrestrict OjfFDtof3Jgj4GZDe7bOZaS6hhmp7sytOUxyQyZPhPgrPDmqf1TVUvK0zaHmfFm
 

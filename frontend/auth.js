@@ -6,74 +6,80 @@ function updateNavigation() {
     const token = localStorage.getItem("access_token");
     const userData = localStorage.getItem("user");
 
+    authButtons.replaceChildren();
+
     // If nobody is logged in
     if (!token || !userData) {
-        authButtons.innerHTML = `
-            <a href="register.html" class="auth-btn">Register</a>
-            <a href="login-role.html" class="auth-btn">Login</a>
-        `;
+        addLink("Register", "register.html");
+        addLink("Login", "login-role.html");
         return;
     }
 
-    const user = JSON.parse(userData);
+    let user;
+
+    try {
+        user = JSON.parse(userData);
+    } catch (error) {
+        localStorage.removeItem("access_token");
+        localStorage.removeItem("user");
+
+        window.location.href = "index.html";
+        return;
+    }
 
     // Customer navigation
     if (user.role === "customer") {
 
-        authButtons.innerHTML = `
-            <a href="report.html" class="auth-btn">
-                Submit Product Report
-            </a>
+        addLink("Submit Product Report", "report.html");
+        addLink("My Favourites", "favorites.html");
+        addLink("Change Password", "change-password.html");
 
-            <a href="favorites.html" class="auth-btn">
-                My Favourites
-            </a>
-
-            <a href="change-password.html" class="auth-btn">
-                Change Password
-            </a>
-
-            <button id="logoutButton" class="auth-btn">
-                Logout
-            </button>
-        `;
     }
 
     // Employee navigation
     else if (user.role === "employee") {
 
-        authButtons.innerHTML = `
-            <a href="inventory.html" class="auth-btn">
-                Update Inventory
-            </a>
+        addLink("Update Inventory", "inventory.html");
+        addLink("Review Product Reports", "review-reports.html");
+        addLink("Change Password", "change-password.html");
 
-            <a href="review-reports.html" class="auth-btn">
-                Review Product Reports
-            </a>
+    } else {
 
-            <a href="change-password.html" class="auth-btn">
-                Change Password
-            </a>
+        localStorage.removeItem("access_token");
+        localStorage.removeItem("user");
 
-            <button id="logoutButton" class="auth-btn">
-                Logout
-            </button>
-        `;
+        window.location.href = "index.html";
+        return;
     }
 
     // Logout button
-    const logoutButton = document.getElementById("logoutButton");
+    const logoutButton = document.createElement("button");
 
-    if (logoutButton) {
-        logoutButton.addEventListener("click", function() {
+    logoutButton.textContent = "Logout";
+    logoutButton.className = "auth-btn";
 
-            localStorage.removeItem("access_token");
-            localStorage.removeItem("user");
+    logoutButton.addEventListener("click", function() {
 
-            window.location.href = "index.html";
+        localStorage.removeItem("access_token");
+        localStorage.removeItem("user");
 
-        });
-    }
+        window.location.href = "index.html";
+
+    });
+
+    authButtons.appendChild(logoutButton);
+}
+
+// Safely create navigation links
+function addLink(text, href) {
+
+    const link = document.createElement("a");
+
+    link.textContent = text;
+    link.href = href;
+    link.className = "auth-btn";
+
+    authButtons.appendChild(link);
 }
 
 updateNavigation();

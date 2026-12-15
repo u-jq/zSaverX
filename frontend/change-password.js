@@ -29,12 +29,16 @@ form.addEventListener("submit", async function(event) {
         return;
     }
 
+    if (newPassword.length < 8) {
+    message.textContent = "Password must be at least 8 characters.";
+    return;
+    }
     try {
 
         const response = await fetch(
             `${API_URL}/auth/change-password`,
             {
-                method: "POST",
+                method: "PUT",
 
                 headers: {
                     "Content-Type": "application/json",

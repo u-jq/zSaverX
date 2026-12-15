@@ -14,7 +14,16 @@ async function loadMyReports() {
     }
 
     // Check customer role
-    const user = JSON.parse(userData);
+    let user;
+
+try {
+    user = JSON.parse(userData);
+} catch (error) {
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("user");
+    window.location.href = "login-role.html";
+    return;
+}
 
     if (user.role !== "customer") {
         reportsList.textContent = "This page is for customers only.";
@@ -60,7 +69,7 @@ async function loadMyReports() {
 
 function displayReports(reports) {
 
-    reportsList.innerHTML = "";
+    reportsList.replaceChildren();
 
     if (reports.length === 0) {
 

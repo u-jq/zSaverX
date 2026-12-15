@@ -12,7 +12,7 @@
 
     <style>
         .inventory-container {
-            max-width: 1000px;
+            max-width: 1100px;
             margin: 35px auto;
             padding: 0 20px;
         }
@@ -41,6 +41,12 @@
             font-size: 14px;
         }
 
+        /* Dashboard summary */
+        .inventory-summary {
+            margin-top: 25px;
+        }
+
+        /* Inventory cards */
         .inventory-card {
             background: white;
             border: 1px solid #DCE5ED;
@@ -63,7 +69,7 @@
 
         .inventory-fields {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 15px;
         }
 
@@ -89,12 +95,7 @@
             border-color: #668FB5;
         }
 
-        .inventory-discount {
-            margin-top: 14px;
-            color: #718096;
-            font-size: 14px;
-        }
-
+        /* Save button */
         .inventory-save-btn {
             margin-top: 18px;
             padding: 10px 20px;
@@ -115,6 +116,36 @@
             cursor: not-allowed;
         }
 
+        /* Search and filter controls */
+        .inventory-controls {
+            display: grid;
+            grid-template-columns: 2fr 1.3fr 1fr;
+            gap: 12px;
+            margin-bottom: 22px;
+            align-items: center;
+        }
+
+        .inventory-controls input,
+        .inventory-controls select {
+            width: 100%;
+            min-width: 0;
+            height: 45px;
+            padding: 10px 12px;
+            border: 1px solid #DCE5ED;
+            border-radius: 9px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background: white;
+            color: #263747;
+        }
+
+        .inventory-controls input:focus,
+        .inventory-controls select:focus {
+            outline: none;
+            border-color: #668FB5;
+        }
+
+        /* Messages */
         .inventory-message {
             margin-bottom: 18px;
             padding: 12px;
@@ -142,7 +173,8 @@
             border-radius: 12px;
         }
 
-        @media (max-width: 600px) {
+        /* Mobile layout */
+        @media (max-width: 650px) {
             .inventory-container {
                 margin-top: 20px;
                 padding: 0 14px;
@@ -158,6 +190,11 @@
 
             .inventory-save-btn {
                 width: 100%;
+            }
+
+            .inventory-controls {
+                grid-template-columns: 1fr;
+                gap: 10px;
             }
         }
     </style>
@@ -186,7 +223,6 @@
                 Loading branch...
             </div>
 
-            <!-- Inventory Dashboard Summary -->
             <div class="inventory-summary">
 
                 <div class="summary-card">
@@ -211,9 +247,9 @@
                 </div>
 
             </div>
-
         </div>
 
+        <!-- Search and filters -->
         <div class="inventory-controls">
 
             <input
@@ -223,19 +259,24 @@
             >
 
             <select id="expiryFilter">
-                <option value="all">All Inventory</option>
-                <option value="expiring">Expiring within 7 days</option>
-                <option value="expired">Expired</option>
-            </select>
-
-            <select id="expirySort">
-                <option value="none">Default Order</option>
+                <option value="all">All Expiry Dates</option>
+                <option value="7">Expiring Within 7 Days</option>
+                <option value="14">Expiring Within 14 Days</option>
+                <option value="21">Expiring Within 21 Days</option>
+                <option value="30">Expiring Within 1 Month</option>
+                <option value="expired">Expired Products</option>
                 <option value="earliest">Earliest Expiry First</option>
                 <option value="latest">Latest Expiry First</option>
             </select>
 
-        </div>
+            <select id="stockFilter">
+                <option value="all">All Stock Levels</option>
+                <option value="10">10 or Less</option>
+                <option value="20">20 or Less</option>
+                <option value="30">30 or Less</option>
+            </select>
 
+        </div>
 
         <div id="inventoryMessage" class="inventory-message"></div>
 

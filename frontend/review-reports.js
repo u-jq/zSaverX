@@ -14,7 +14,17 @@ async function loadEmployeeReports() {
         return;
     }
 
-    const user = JSON.parse(userData);
+    let user;
+
+    try {
+        user = JSON.parse(userData);
+    } catch (error) {
+        localStorage.removeItem("access_token");
+        localStorage.removeItem("user");
+
+        window.location.href = "login-role.html";
+        return;
+    }
 
     if (user.role !== "employee") {
         reportsList.textContent = "Employees only.";
@@ -47,7 +57,7 @@ async function loadEmployeeReports() {
 
 function displayReports(reports) {
 
-    reportsList.innerHTML = "";
+    reportsList.replaceChildren();
 
     if (!Array.isArray(reports) || reports.length === 0) {
         reportsList.textContent = "No pending reports for your branch.";

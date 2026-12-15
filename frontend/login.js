@@ -47,10 +47,20 @@ loginForm.addEventListener("submit", async function(event) {
 
         });
 
-        const result = await response.json();
+        let result = {};
+
+        try {
+            result = await response.json();
+        } catch (error) {
+            throw new Error("The server returned an invalid response.");
+        }
 
         if (!response.ok) {
-            throw new Error(result.detail || "Login failed.");
+            throw new Error(
+                typeof result.detail === "string"
+                    ? result.detail
+                    : "Unable to submit report."
+            );
         }
 
         // Check the actual role returned by the backend

@@ -1,32 +1,31 @@
-let searchBox = document.getElementById("productSearch");
 
-let searchButton = document.getElementById("searchButton");
+const API_URL = "http://127.0.0.1:8000";
 
-let searchMessage = document.getElementById("searchMessage");
-
-let productList = document.getElementById("productList");
-
-let locationSelect = document.getElementById("locationSelect"); 
-
-let sortSelect = document.getElementById("sortSelect");
-
-let categorySelect = document.getElementById("categorySelect");
+const searchBox = document.getElementById("productSearch");
+const searchButton = document.getElementById("searchButton");
+const searchMessage = document.getElementById("searchMessage");
+const productList = document.getElementById("productList");
+const locationSelect = document.getElementById("locationSelect");
+const sortSelect = document.getElementById("sortSelect");
+const categorySelect = document.getElementById("categorySelect");
 
 console.log("JavaScript is connected!");
 
-locationSelect.addEventListener("change", function() {
-    searchMessage.textContent = "";
-    performSearch();
-});
+let allProducts = [];
 
-categorySelect.addEventListener("change", function() {
-    searchMessage.textContent = "";
-    performSearch();
-});
+function getCurrentUser() {
+    const userData = localStorage.getItem("user");
 
-sortSelect.addEventListener("change", function() {
-    performSearch();
-});
+    if (!userData) return null;
+
+    try {
+        return JSON.parse(userData);
+    } catch (error) {
+        localStorage.removeItem("access_token");
+        localStorage.removeItem("user");
+        return null;
+    }
+}
 
 async function getCustomerFavorites() {
     const token = localStorage.getItem("access_token");
@@ -34,591 +33,435 @@ async function getCustomerFavorites() {
     if (!token) return [];
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/favorites", {
+        const response = await fetch(`${API_URL}/favorites`, {
             headers: {
-                "Authorization": `Bearer ${token}`
+                Authorization: `Bearer ${token}`
             }
         });
 
         if (!response.ok) return [];
 
-        return await response.json();
+        const favorites = await response.json();
+        return Array.isArray(favorites) ? favorites : [];
 
     } catch (error) {
         console.error("Unable to load favourites:", error);
         return [];
     }
 }
-// Store all products retrieved from PostgreSQL
-let allProducts = [];
+
+function createFavoriteButton(productId, currentUser, favoritesPromise) {
+    if (currentUser && currentUser.role !== "customer") {
+        return null;
+    }
+
+    const token = localStorage.getItem("access_token");
+    const button = document.createElement("button");
+
+    button.classList.add("favorite-btn");
+    button.textContent = "Add to Favourites";
+
+    if (token && currentUser) {
+        button.disabled = true;
+        button.textContent = "Checking...";
+
+        favoritesPromise.then(favorites => {
+            const alreadySaved = favorites.some(favorite =>
+                Number(favorite.product_id) === Number(productId)
+            );
+
+            if (alreadySaved) {
+                button.textContent = "Already in Favourites";
+                button.classList.add("saved");
+            } else {
+                button.textContent = "Add to Favourites";
+                button.disabled = false;
+            }
+        });
+    }
+
+    button.addEventListener("click", async function(event) {
+        event.stopPropagation();
+
+        if (!token || !currentUser) {
+            window.location.href = "login-role.html";
+            return;
+        }
+
+        if (currentUser.role !== "customer") {
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        try {
+            const response = await fetch(`${API_URL}/favorites`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    product_id: productId
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.detail || "Unable to save favourite."
+                );
+            }
+
+            if (
+                result.message &&
+                result.message.toLowerCase().includes("already")
+            ) {
+                button.textContent = "Already in Favourites";
+            } else {
+                button.textContent = "Saved";
+            }
+
+            button.classList.add("saved");
+
+        } catch (error) {
+            button.textContent = "Add to Favourites";
+            button.disabled = false;
+            alert(error.message);
+        }
+    });
+
+    return button;
+}
 
 function displayProducts(products) {
+    productList.replaceChildren();
 
-    productList.innerHTML = "";
+    const currentUser = getCurrentUser();
+    const favoritesPromise = getCustomerFavorites();
 
-    // Get current user
-    let userData = localStorage.getItem("user");
-    let currentUser = userData ? JSON.parse(userData) : null;
-    let token = localStorage.getItem("access_token");
-    let favoritesPromise = getCustomerFavorites();
-
-    // Check whether this product is already saved
-
-    for (let product of products) {
-
-        let productCard = document.createElement("div");
-
+    products.forEach(product => {
+        const productCard = document.createElement("div");
         productCard.classList.add("product-card");
 
         productCard.addEventListener("click", function() {
-            window.location.href = `product.html?id=${product[0]}`;
+            window.location.href =
+                `product.html?id=${encodeURIComponent(product[0])}`;
         });
 
-        productCard.innerHTML = `
-            <h3>${product[1]}</h3>
-            <p>Category: ${product[2]}</p>
-        `;
+        const productName = document.createElement("h3");
+        productName.textContent = product[1];
 
-        // Add favourite button
-        if (!currentUser || currentUser.role === "customer") {
+        const category = document.createElement("p");
+        category.textContent = `Category: ${product[2]}`;
 
-            let favoriteButton = document.createElement("button");
+        productCard.appendChild(productName);
+        productCard.appendChild(category);
 
-            favoriteButton.classList.add("favorite-btn");
-            favoriteButton.textContent = "Add to Favourites";
-
-            // Check whether this product is already saved
-if (token && currentUser && currentUser.role === "customer") {
-
-    favoriteButton.disabled = true;
-    favoriteButton.textContent = "Checking...";
-
-    favoritesPromise.then(favorites => {
-
-        const alreadySaved = favorites.some(favorite =>
-            Number(favorite.product_id) === Number(product[0])
+        const favoriteButton = createFavoriteButton(
+            product[0],
+            currentUser,
+            favoritesPromise
         );
 
-        if (alreadySaved) {
-            favoriteButton.textContent = "Already in Favourites";
-            favoriteButton.classList.add("saved");
-        } else {
-            favoriteButton.textContent = "Add to Favourites";
-            favoriteButton.disabled = false;
-        }
-
-    });
-}
-
-            favoriteButton.addEventListener("click", async function(event) {
-
-                event.stopPropagation();
-
-                if (!token || !currentUser) {
-                    window.location.href = "login-role.html";
-                    return;
-                }
-
-                favoriteButton.disabled = true;
-                favoriteButton.textContent = "Saving...";
-
-                try {
-
-                    const response = await fetch(
-                        "http://127.0.0.1:8000/favorites",
-                        {
-                            method: "POST",
-                            headers: {
-                                "Content-Type": "application/json",
-                                "Authorization": `Bearer ${token}`
-                            },
-                            body: JSON.stringify({
-                                product_id: product[0]
-                            })
-                        }
-                    );
-
-                    const result = await response.json();
-
-                    if (!response.ok) {
-                        throw new Error(
-                            result.detail || "Unable to save favourite."
-                        );
-                    }
-
-                    if (result.message && result.message.toLowerCase().includes("already")) {
-                        favoriteButton.textContent = "Already in Favourites";
-                        favoriteButton.classList.add("saved");
-                    } else {
-                        favoriteButton.textContent = "Saved";
-                        favoriteButton.classList.add("saved");
-                    }
-                } catch (error) {
-
-                    favoriteButton.textContent = "Add to Favourites";
-                    favoriteButton.disabled = false;
-
-                    alert(error.message);
-
-                }
-
-            });
-
+        if (favoriteButton) {
             productCard.appendChild(favoriteButton);
-
         }
 
         productList.appendChild(productCard);
-
-    }
-
+    });
 }
 
-function displayListings(listings, discounts = []) {
+function displayListings(listings) {
+    productList.replaceChildren();
 
-    productList.innerHTML = "";
+    const currentUser = getCurrentUser();
+    const favoritesPromise = getCustomerFavorites();
 
-    // Group all batches by product name
-    let productGroups = {};
+    // Group batches by product name.
+    const productGroups = new Map();
 
     listings.forEach(listing => {
+        const productName = listing.product_name;
 
-        let productName = listing.product_name;
-
-        if (!productGroups[productName]) {
-            productGroups[productName] = [];
+        if (!productGroups.has(productName)) {
+            productGroups.set(productName, []);
         }
 
-        productGroups[productName].push(listing);
-
+        productGroups.get(productName).push(listing);
     });
 
-    // Get current user
-    let userData = localStorage.getItem("user");
-    let currentUser = userData ? JSON.parse(userData) : null;
-    let token = localStorage.getItem("access_token");
-
-    // Check saved favourites
-    let favoritesPromise = Promise.resolve([]);
-
-    if (token && currentUser && currentUser.role === "customer") {
-        favoritesPromise = fetch("http://127.0.0.1:8000/favorites", {
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
-        })
-        .then(response => response.ok ? response.json() : [])
-        .catch(error => {
-            console.error("Unable to load favourites:", error);
-            return [];
-        });
-    }
-
-    // Create one card for each product
-    Object.entries(productGroups).forEach(([productName, batches]) => {
-
-        let productCard = document.createElement("div");
+    productGroups.forEach((batches, productName) => {
+        const productCard = document.createElement("div");
         productCard.classList.add("product-card");
 
-        // Find the product's database ID
-        let product = allProducts.find(function(item) {
-            return item[1] === productName;
-        });
-
-        // Open product details when card is clicked
-        productCard.addEventListener("click", function() {
-
-            if (product) {
-                window.location.href = `product.html?id=${product[0]}`;
-            }
-
-        });
-
-        let batchHTML = batches.map(batch => {
-
-            let price = Number(batch.price);
-            let discountPercent = Number(batch.discount_percent || 0);
-
-            let actualPrice = price * (1 - discountPercent / 100);
-
-            let expiryDate = new Date(
-                batch.expiry_date + "T00:00:00"
-            ).toLocaleDateString("en-GB");
-
-            return `
-                <div class="batch-info">
-
-                    <p>
-                        Supermarket:
-                        <span class="supermarket-name ${batch.supermarket.toLowerCase().replace(" ", "-")}">
-                            ${batch.supermarket}
-                        </span>
-                    </p>
-
-                    <p>Expiry: ${expiryDate}</p>
-
-                    <p>Quantity: ${batch.quantity} packs</p>
-
-                    ${discountPercent > 0 ? `
-                        <p>
-                            <s>$${price.toFixed(2)}</s>
-                            <strong>$${actualPrice.toFixed(2)}</strong>
-                        </p>
-
-                        <span class="discount-badge">
-                            ${discountPercent}% OFF
-                        </span>
-                    ` : `
-                        <p>Price: $${price.toFixed(2)}</p>
-                    `}
-
-                </div>
-            `;
-
-        }).join("");
-
-        productCard.innerHTML = `
-            <h3>${productName}</h3>
-
-            <p>Location: ${batches[0].location}</p>
-
-            ${batchHTML}
-        `;
-
-        // Add favourite button for customers and logged-out visitors
-        if (!currentUser || currentUser.role === "customer") {
-
-            let favoriteButton = document.createElement("button");
-
-            favoriteButton.classList.add("favorite-btn");
-            favoriteButton.textContent = "Add to Favourites";
-
-            // Check whether this product is already saved
-if (token && currentUser && currentUser.role === "customer") {
-
-    favoriteButton.disabled = true;
-    favoriteButton.textContent = "Checking...";
-
-    favoritesPromise.then(favorites => {
-
-        const alreadySaved = favorites.some(favorite =>
-            Number(favorite.product_id) === Number(product[0])
+        const product = allProducts.find(item =>
+            item[1] === productName
         );
 
-        if (alreadySaved) {
-            favoriteButton.textContent = "Already in Favourites";
-            favoriteButton.classList.add("saved");
-        } else {
-            favoriteButton.textContent = "Add to Favourites";
-            favoriteButton.disabled = false;
+        if (product) {
+            productCard.addEventListener("click", function() {
+                window.location.href =
+                    `product.html?id=${encodeURIComponent(product[0])}`;
+            });
         }
 
+        const heading = document.createElement("h3");
+        heading.textContent = productName;
+        productCard.appendChild(heading);
+
+        const location = document.createElement("p");
+        location.textContent = `Location: ${batches[0].location}`;
+        productCard.appendChild(location);
+
+        batches.forEach(batch => {
+            const batchInfo = document.createElement("div");
+            batchInfo.classList.add("batch-info");
+
+            const supermarketParagraph = document.createElement("p");
+            supermarketParagraph.append("Supermarket: ");
+
+            const supermarketName = document.createElement("span");
+            supermarketName.classList.add("supermarket-name");
+
+            const supermarketClasses = {
+                "FairPrice": "fairprice",
+                "Cold Storage": "cold-storage",
+                "Giant": "giant"
+            };
+
+            const supermarketClass =
+                supermarketClasses[batch.supermarket];
+
+            if (supermarketClass) {
+                supermarketName.classList.add(supermarketClass);
+            }
+
+            supermarketName.textContent = batch.supermarket;
+            supermarketParagraph.appendChild(supermarketName);
+
+            const expiryParagraph = document.createElement("p");
+            const expiryDate = new Date(
+                batch.expiry_date + "T00:00:00"
+            );
+
+            expiryParagraph.textContent =
+                `Expiry: ${Number.isNaN(expiryDate.getTime()) ? "Unknown" : expiryDate.toLocaleDateString("en-GB")}`;
+
+            const quantityParagraph = document.createElement("p");
+            quantityParagraph.textContent =
+                `Quantity: ${batch.quantity} packs`;
+
+            const price = Number(batch.price);
+            const discountPercent = Number(batch.discount_percent || 0);
+
+            const priceParagraph = document.createElement("p");
+
+            if (discountPercent > 0) {
+                const actualPrice =
+                    price * (1 - discountPercent / 100);
+
+                const originalPrice = document.createElement("s");
+                originalPrice.textContent = `$${price.toFixed(2)}`;
+
+                const discountedPrice = document.createElement("strong");
+                discountedPrice.textContent =
+                    `$${actualPrice.toFixed(2)}`;
+
+                priceParagraph.append(
+                    originalPrice,
+                    document.createTextNode(" "),
+                    discountedPrice
+                );
+
+                const discountBadge = document.createElement("span");
+                discountBadge.classList.add("discount-badge");
+                discountBadge.textContent =
+                    `${discountPercent}% OFF`;
+
+                batchInfo.appendChild(discountBadge);
+
+            } else {
+                priceParagraph.textContent = `Price: $${price.toFixed(2)}`;
+            }
+
+            batchInfo.append(
+                supermarketParagraph,
+                expiryParagraph,
+                quantityParagraph,
+                priceParagraph
+            );
+
+            productCard.appendChild(batchInfo);
         });
-    }
 
-            favoriteButton.addEventListener("click", async function(event) {
+        if (product) {
+            const favoriteButton = createFavoriteButton(
+                product[0],
+                currentUser,
+                favoritesPromise
+            );
 
-                // Don't open the product detail page
-                event.stopPropagation();
-
-                // Ask visitors to log in first
-                if (!token || !currentUser) {
-                    window.location.href = "login-role.html";
-                    return;
-                }
-
-                if (!product) {
-                    alert("Unable to find this product.");
-                    return;
-                }
-
-                favoriteButton.disabled = true;
-                favoriteButton.textContent = "Saving...";
-
-                try {
-
-                    const response = await fetch(
-                        "http://127.0.0.1:8000/favorites",
-                        {
-                            method: "POST",
-
-                            headers: {
-                                "Content-Type": "application/json",
-                                "Authorization": `Bearer ${token}`
-                            },
-
-                            body: JSON.stringify({
-                                product_id: product[0]
-                            })
-                        }
-                    );
-
-                    const result = await response.json();
-
-                    if (!response.ok) {
-                        throw new Error(
-                            result.detail || "Unable to save favourite."
-                        );
-                    }
-
-                    if (result.message && result.message.toLowerCase().includes("already")) {
-                        favoriteButton.textContent = "Already in Favourites";
-                        favoriteButton.classList.add("saved");
-                    } else {
-                        favoriteButton.textContent = "Saved";
-                        favoriteButton.classList.add("saved");
-                    }
-                } catch (error) {
-
-                    favoriteButton.textContent = "Add to Favourites";
-                    favoriteButton.disabled = false;
-
-                    alert(error.message);
-
-                }
-
-            });
-
-            productCard.appendChild(favoriteButton);
-
+            if (favoriteButton) {
+                productCard.appendChild(favoriteButton);
+            }
         }
 
         productList.appendChild(productCard);
-
     });
-
 }
 
-function getActualPrice(listing, discounts) {
-
-    let discount = discounts.find(function(deal) {
-
-        return (
-            deal.product_name === listing.product_name &&
-            deal.supermarket === listing.supermarket
-        );
-
-    });
-
-    if (discount) {
-        return discount.discounted_price;
-    }
-
-    return listing.price;
-}
-
-
-// Retrieve products from FastAPI
 async function getProducts() {
+    try {
+        const response = await fetch(`${API_URL}/products?limit=100`);
 
-    let response = await fetch("http://127.0.0.1:8000/products?limit=100");
+        if (!response.ok) {
+            throw new Error("Unable to retrieve products.");
+        }
 
-    allProducts = await response.json();
+        allProducts = await response.json();
 
-    displayProducts(allProducts);
+        if (!Array.isArray(allProducts)) {
+            throw new Error("Invalid product data received.");
+        }
 
-}
-
-async function getListingsByLocation() {
-
-    let selectedLocation = locationSelect.value;
-
-    if (selectedLocation === "") {
         displayProducts(allProducts);
-        return;
+
+    } catch (error) {
+        console.error("Unable to load products:", error);
+        searchMessage.textContent = error.message;
+        searchMessage.className = "search-error";
     }
-    let selectedSupermarket = sortSelect.value;
-
-if (
-    ["FairPrice", "Cold Storage", "Giant"].includes(selectedSupermarket)
-) {
-    productList.innerHTML = "";
-    searchMessage.textContent = "Please select a location before filtering by supermarket.";
-    searchMessage.className = "search-error";
-    return;
 }
-
-    // Get normal listings
-    let response = await fetch(
-        `http://127.0.0.1:8000/listings/${selectedLocation}`
-    );
-
-    let listings = await response.json();
-    console.log("First listing:", listings[0]);
-
-    // Get discounted listings
-    let discountResponse = await fetch(
-        `http://127.0.0.1:8000/discounted-listings/${selectedLocation}`
-    );
-
-    let discounts = await discountResponse.json();
-
-    console.log("Normal listings:", listings);
-    console.log("Discounted listings:", discounts);
-
-    displayListings(listings, discounts);
-}
-
-// Search for products
-
 
 async function performSearch() {
+    try {
+        const searchTerm = searchBox.value.toLowerCase().trim();
+        const selectedLocation = locationSelect.value;
+        const selectedCategory = categorySelect.value;
+        const selectedSupermarket = sortSelect.value;
 
-    let searchTerm = searchBox.value.toLowerCase().trim();
+        const supermarkets = [
+            "FairPrice",
+            "Cold Storage",
+            "Giant"
+        ];
 
-    let selectedLocation = locationSelect.value;
+        const isSupermarketSelected =
+            supermarkets.includes(selectedSupermarket);
 
-    let selectedCategory = categorySelect.value;
+        const isPriceSort =
+            selectedSupermarket === "price-low" ||
+            selectedSupermarket === "price-high";
 
-    let selectedSupermarket = sortSelect.value;
+        if (
+            selectedLocation === "" &&
+            !isSupermarketSelected &&
+            !isPriceSort &&
+            searchTerm === ""
+        ) {
+            const matchingProducts = allProducts.filter(product =>
+                selectedCategory === "" ||
+                product[2] === selectedCategory
+            );
 
-    // Check whether a supermarket has been selected
-    let supermarkets = ["FairPrice", "Cold Storage", "Giant"];
+            displayProducts(matchingProducts);
+            searchMessage.textContent = "";
+            return;
+        }
 
-    let isSupermarketSelected = supermarkets.includes(selectedSupermarket);
+        let listingsURL = selectedLocation === ""
+            ? `${API_URL}/listings`
+            : `${API_URL}/listings/${encodeURIComponent(selectedLocation)}`;
 
-    // If no location, supermarket or search term is selected,
-    // show the normal product catalogue.
-    if (
-        selectedLocation === "" &&
-        !isSupermarketSelected &&
-        searchTerm === ""
-    ) {
+        const response = await fetch(listingsURL);
 
-        let matchingProducts = allProducts.filter(function(product) {
+        if (!response.ok) {
+            throw new Error("Unable to retrieve inventory listings.");
+        }
 
-            return selectedCategory === "" || product[2] === selectedCategory;
+        const listings = await response.json();
 
+        let matchingListings = listings.filter(listing => {
+            const matchesName =
+                listing.product_name.toLowerCase().includes(searchTerm);
+
+            const matchesCategory =
+                selectedCategory === "" ||
+                listing.category === selectedCategory;
+
+            const matchesSupermarket =
+                !isSupermarketSelected ||
+                listing.supermarket === selectedSupermarket;
+
+            return (
+                matchesName &&
+                matchesCategory &&
+                matchesSupermarket
+            );
         });
 
-        displayProducts(matchingProducts);
+        if (selectedSupermarket === "price-low") {
+            matchingListings.sort((a, b) => {
+                const priceA = Number(a.price) *
+                    (1 - Number(a.discount_percent || 0) / 100);
 
-        searchMessage.textContent = "";
+                const priceB = Number(b.price) *
+                    (1 - Number(b.discount_percent || 0) / 100);
 
-        return;
-    }
+                return priceA - priceB;
+            });
+        }
 
-    // Choose the correct API depending on location selection
-    let listingsURL;
-    let discountsURL;
+        if (selectedSupermarket === "price-high") {
+            matchingListings.sort((a, b) => {
+                const priceA = Number(a.price) *
+                    (1 - Number(a.discount_percent || 0) / 100);
 
-    if (selectedLocation === "") {
+                const priceB = Number(b.price) *
+                    (1 - Number(b.discount_percent || 0) / 100);
 
-        listingsURL = "http://127.0.0.1:8000/listings";
+                return priceB - priceA;
+            });
+        }
 
-        discountsURL = "http://127.0.0.1:8000/discounted-listings";
+        if (matchingListings.length === 0) {
+            productList.replaceChildren();
+            searchMessage.textContent = "No matching products found.";
+            searchMessage.className = "search-error";
+        } else {
+            displayListings(matchingListings);
+            searchMessage.textContent =
+                `Found ${matchingListings.length} listings.`;
+            searchMessage.className = "search-success";
+        }
 
-    } else {
-
-        listingsURL = `http://127.0.0.1:8000/listings/${selectedLocation}`;
-
-        discountsURL = `http://127.0.0.1:8000/discounted-listings/${selectedLocation}`;
-
-    }
-
-    // Get inventory listings
-    let response = await fetch(listingsURL);
-
-    let listings = await response.json();
-
-    // Get discounted listings
-    let discountResponse = await fetch(discountsURL);
-
-    let discounts = await discountResponse.json();
-
-    // Filter the inventory
-    let matchingListings = listings.filter(function(listing) {
-
-        let matchesName =
-            listing.product_name.toLowerCase().includes(searchTerm);
-
-        let matchesCategory =
-            selectedCategory === "" ||
-            listing.category === selectedCategory;
-
-        let matchesSupermarket =
-            !isSupermarketSelected ||
-            listing.supermarket === selectedSupermarket;
-
-        return matchesName && matchesCategory && matchesSupermarket;
-
-    });
-
-    // Sort by actual price after discount
-    if (selectedSupermarket === "price-low") {
-
-        matchingListings.sort(function(a, b) {
-
-            let priceA = Number(a.price) *
-                (1 - Number(a.discount_percent) / 100);
-
-            let priceB = Number(b.price) *
-                (1 - Number(b.discount_percent) / 100);
-
-            return priceA - priceB;
-
-        });
-
-    }
-
-    if (selectedSupermarket === "price-high") {
-
-        matchingListings.sort(function(a, b) {
-
-            let priceA = Number(a.price) *
-                (1 - Number(a.discount_percent) / 100);
-
-            let priceB = Number(b.price) *
-                (1 - Number(b.discount_percent) / 100);
-
-            return priceB - priceA;
-
-        });
-
-    }
-
-    // Display results
-    if (matchingListings.length === 0) {
-
-        productList.innerHTML = "";
-
+    } catch (error) {
+        console.error("Search failed:", error);
+        productList.replaceChildren();
         searchMessage.textContent =
-            "No matching products found.";
-
+            "Something went wrong while searching. Please try again.";
         searchMessage.className = "search-error";
-
-    } else {
-
-        displayListings(matchingListings, discounts);
-
-        searchMessage.textContent =
-            "Found " + matchingListings.length + " listings.";
-
-        searchMessage.className = "search-success";
-
     }
-
 }
 
-
-// Search button click
-searchButton.addEventListener("click", performSearch);
-
-
-// Enter key
-searchBox.addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter") {
-
-        performSearch();
-
-    }
-
+locationSelect.addEventListener("change", function() {
+    searchMessage.textContent = "";
+    performSearch();
 });
 
+categorySelect.addEventListener("change", performSearch);
+sortSelect.addEventListener("change", performSearch);
+searchButton.addEventListener("click", performSearch);
 
-// Live search while typing
+searchBox.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        performSearch();
+    }
+});
+
 searchBox.addEventListener("input", performSearch);
 
-// Load products when website opens
 getProducts();

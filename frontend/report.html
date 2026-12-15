@@ -11,14 +11,14 @@
 <body>
 
     <header class="report-header">
-    <div class="report-brand">
-        <a href="index.html" class="logo">zSaverX</a>
-        <p>Find smarter. Shop fresher.</p>
-    </div>
+        <div class="report-brand">
+            <a href="index.html" class="logo">zSaverX</a>
+            <p>Find smarter. Shop fresher.</p>
+        </div>
 
-    <a href="my-reports.html" class="auth-btn">
-        My Reports
-    </a>
+        <a href="my-reports.html" class="auth-btn">
+            My Reports
+        </a>
     </header>
 
     <main class="report-container">
@@ -41,20 +41,17 @@
             >
 
             <label for="supermarket">Supermarket</label>
-            <input
-                type="text"
-                id="supermarket"
-                placeholder="e.g. Cold Storage"
-                required
-            >
+            <select id="supermarket" required>
+                <option value="">Select supermarket</option>
+                <option value="FairPrice">FairPrice</option>
+                <option value="Cold Storage">Cold Storage</option>
+                <option value="Giant">Giant</option>
+            </select>
 
             <label for="branchName">Branch Name</label>
-            <input
-                type="text"
-                id="branchName"
-                placeholder="e.g. Hougang Sample Outlet"
-                required
-            >
+            <select id="branchName" required disabled>
+                <option value="">Select a supermarket first</option>
+            </select>
 
             <label for="expiryDate">Expiry Date on Product (DD/MM/YYYY)</label>
             <input

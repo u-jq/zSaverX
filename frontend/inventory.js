@@ -6,72 +6,73 @@ const inventoryMessage = document.getElementById("inventoryMessage");
 const inventoryBranch = document.getElementById("inventoryBranch");
 const inventorySearch = document.getElementById("inventorySearch");
 const expiryFilter = document.getElementById("expiryFilter");
-const expirySort = document.getElementById("expirySort");
+const stockFilter = document.getElementById("stockFilter");
 
 let allInventory = [];
 
+const token = localStorage.getItem("access_token");
+const storedUser = localStorage.getItem("user");
 
-// Update employee inventory dashboard
+
+function checkEmployeeLogin() {
+    if (!token || !storedUser) {
+        window.location.href = "login-role.html";
+        return false;
+    }
+
+    let currentUser;
+
+    try {
+        currentUser = JSON.parse(storedUser);
+    } catch (error) {
+        localStorage.removeItem("access_token");
+        localStorage.removeItem("user");
+        window.location.href = "login-role.html";
+        return false;
+    }
+
+    if (!currentUser || currentUser.role !== "employee") {
+        window.location.href = "index.html";
+        return false;
+    }
+
+    return true;
+}
+
+
+// Update dashboard using currently filtered inventory
 function updateInventorySummary(inventory) {
-
-    // Total number of inventory batches
     document.getElementById("totalBatches").textContent =
         inventory.length;
 
-    // Count batches with 5 or fewer items
-    const lowStockCount = inventory.filter(item =>
-        item.quantity <= 5
-    ).length;
-
     document.getElementById("lowStock").textContent =
-        lowStockCount;
+        inventory.filter(item => Number(item.quantity) <= 5).length;
 
-    // Calculate today's date
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
     const sevenDaysLater = new Date(today);
     sevenDaysLater.setDate(today.getDate() + 7);
 
-    // Count batches expiring within the next 7 days
     const expiringSoonCount = inventory.filter(item => {
-
-        const expiryDate = new Date(
-            item.expiry_date + "T00:00:00"
-        );
+        const expiryDate = new Date(item.expiry_date + "T00:00:00");
 
         return expiryDate >= today &&
                expiryDate <= sevenDaysLater;
-
     }).length;
 
     document.getElementById("expiringSoon").textContent =
         expiringSoonCount;
 }
 
-const token = localStorage.getItem("access_token");
-const storedUser = localStorage.getItem("user");
 
-// Check employee login
-if (!token || !storedUser) {
-    window.location.href = "login-role.html";
-} else {
-    const currentUser = JSON.parse(storedUser);
-
-    if (currentUser.role !== "employee") {
-        window.location.href = "index.html";
-    } else {
-        loadInventory();
-    }
-}
-
-
-// Display success or error messages
 function showInventoryMessage(message, type) {
     inventoryMessage.textContent = message;
     inventoryMessage.className = "inventory-message " + type;
 }
-// Listen for search and filter changes
+
+
+// Filter listeners
 inventorySearch.addEventListener("input", () => {
     displayInventory(allInventory);
 });
@@ -80,14 +81,18 @@ expiryFilter.addEventListener("change", () => {
     displayInventory(allInventory);
 });
 
-expirySort.addEventListener("change", () => {
+stockFilter.addEventListener("change", () => {
     displayInventory(allInventory);
 });
 
-// Load employee inventory
-async function loadInventory() {
 
-    inventoryList.innerHTML = "<p>Loading inventory...</p>";
+// Load inventory
+async function loadInventory() {
+    inventoryList.replaceChildren();
+
+    const loadingMessage = document.createElement("p");
+    loadingMessage.textContent = "Loading inventory...";
+    inventoryList.appendChild(loadingMessage);
 
     try {
         const response = await fetch(
@@ -103,95 +108,116 @@ async function loadInventory() {
         const result = await response.json();
 
         if (!response.ok) {
-            throw new Error(result.detail || "Unable to load inventory.");
+            throw new Error(
+                result.detail || "Unable to load inventory."
+            );
+        }
+
+        if (!Array.isArray(result.inventory)) {
+            throw new Error("Invalid inventory data received.");
         }
 
         allInventory = result.inventory;
-        const inventory = allInventory;
 
-        if (inventory.length > 0) {
+        if (allInventory.length > 0) {
             inventoryBranch.textContent =
-                inventory[0].supermarket + " - " + inventory[0].branch_name;
+                allInventory[0].supermarket + " - " +
+                allInventory[0].branch_name;
         } else {
             inventoryBranch.textContent = "No inventory found";
         }
 
-        displayInventory(inventory);
+        displayInventory(allInventory);
 
     } catch (error) {
-        inventoryList.innerHTML = "";
+        inventoryList.replaceChildren();
         inventoryList.textContent = error.message;
     }
 }
 
-    function displayInventory(inventory) {
 
-    inventoryList.innerHTML = "";
+// Display inventory
+function displayInventory(inventory) {
+    inventoryList.replaceChildren();
 
-    // Get search and filter values
     const searchText = inventorySearch.value.toLowerCase().trim();
-    const selectedFilter = expiryFilter.value;
-    const selectedSort = expirySort.value;
+    const selectedExpiry = expiryFilter.value;
+    const selectedStock = stockFilter.value;
 
-    // Get today's date at midnight
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    const sevenDaysLater = new Date(today);
-    sevenDaysLater.setDate(today.getDate() + 7);
-
-    // Search by product name or batch ID
     let filteredInventory = inventory.filter(item => {
 
+        // Search
         const matchesSearch =
-            item.product_name.toLowerCase().includes(searchText) ||
+            String(item.product_name || "")
+                .toLowerCase()
+                .includes(searchText) ||
             String(item.batch_id).includes(searchText);
 
-        if (!matchesSearch) {
+        if (!matchesSearch) return false;
+
+        const expiryDate = new Date(
+            item.expiry_date + "T00:00:00"
+        );
+
+        // Expiry filtering
+        if (selectedExpiry === "expired") {
+            if (expiryDate >= today) return false;
+        }
+
+        if (["7", "14", "21", "30"].includes(selectedExpiry)) {
+            const deadline = new Date(today);
+            deadline.setDate(today.getDate() + Number(selectedExpiry));
+
+            if (expiryDate < today || expiryDate > deadline) {
+                return false;
+            }
+        }
+
+        // Stock filtering
+        if (
+            ["10", "20", "30"].includes(selectedStock) &&
+            Number(item.quantity) > Number(selectedStock)
+        ) {
             return false;
-        }
-
-        const expiryDate = new Date(item.expiry_date + "T00:00:00");
-
-        // Expired products
-        if (selectedFilter === "expired") {
-            return expiryDate < today;
-        }
-
-        // Products expiring within 7 days
-        if (selectedFilter === "expiring") {
-            return expiryDate >= today && expiryDate <= sevenDaysLater;
         }
 
         return true;
     });
 
-    // Sort by expiry date
-    if (selectedSort === "earliest") {
+
+    // Update dashboard based on filtered results
+    updateInventorySummary(filteredInventory);
+
+
+    // Sorting
+    if (selectedExpiry === "earliest") {
         filteredInventory.sort((a, b) =>
             new Date(a.expiry_date) - new Date(b.expiry_date)
         );
     }
 
-    if (selectedSort === "latest") {
+    if (selectedExpiry === "latest") {
         filteredInventory.sort((a, b) =>
             new Date(b.expiry_date) - new Date(a.expiry_date)
         );
     }
 
-    // Update dashboard based on currently filtered inventory
-    updateInventorySummary(filteredInventory);
 
-    // No matching results
+    // Empty results
     if (filteredInventory.length === 0) {
-        inventoryList.innerHTML =
-            '<div class="inventory-empty">No matching inventory found.</div>';
+        const emptyMessage = document.createElement("div");
+        emptyMessage.className = "inventory-empty";
+        emptyMessage.textContent = "No matching inventory found.";
+        inventoryList.appendChild(emptyMessage);
         return;
     }
 
-    // Display inventory cards
-    filteredInventory.forEach(item => {
 
+    // Inventory cards
+    filteredInventory.forEach(item => {
         const card = document.createElement("div");
         card.className = "inventory-card";
 
@@ -205,7 +231,8 @@ async function loadInventory() {
         const fields = document.createElement("div");
         fields.className = "inventory-fields";
 
-        // Quantity field
+
+        // Quantity
         const quantityField = document.createElement("div");
         quantityField.className = "inventory-field";
 
@@ -221,12 +248,13 @@ async function loadInventory() {
 
         quantityField.append(quantityLabel, quantityInput);
 
-        // Expiry date field
+
+        // Expiry date
         const expiryField = document.createElement("div");
         expiryField.className = "inventory-field";
 
         const expiryLabel = document.createElement("label");
-        expiryLabel.textContent = "Expiry Date (DD/MM/YYYY)";
+        expiryLabel.textContent = "Expiry Date";
 
         const expiryInput = document.createElement("input");
         expiryInput.type = "date";
@@ -235,13 +263,26 @@ async function loadInventory() {
 
         expiryField.append(expiryLabel, expiryInput);
 
-        fields.append(quantityField, expiryField);
 
-        // Discount (read-only)
-        const discount = document.createElement("div");
-        discount.className = "inventory-discount";
-        discount.textContent =
-            `Current discount: ${item.discount_percent}%`;
+        // Discount
+        const discountField = document.createElement("div");
+        discountField.className = "inventory-field";
+
+        const discountLabel = document.createElement("label");
+        discountLabel.textContent = "Discount (%)";
+
+        const discountInput = document.createElement("input");
+        discountInput.type = "number";
+        discountInput.min = "0";
+        discountInput.max = "100";
+        discountInput.step = "0.01";
+        discountInput.value = item.discount_percent ?? 0;
+        discountInput.required = true;
+
+        discountField.append(discountLabel, discountInput);
+
+        fields.append(quantityField, expiryField, discountField);
+
 
         // Save button
         const saveButton = document.createElement("button");
@@ -250,13 +291,13 @@ async function loadInventory() {
         saveButton.textContent = "Save Changes";
 
         saveButton.addEventListener("click", async () => {
-
             const quantity = quantityInput.value;
             const expiryDate = expiryInput.value;
+            const discountPercent = discountInput.value;
 
             if (
                 quantity === "" ||
-                !Number.isInteger(Number(quantity)) ||
+                !Number.isSafeInteger(Number(quantity)) ||
                 Number(quantity) < 0
             ) {
                 showInventoryMessage(
@@ -274,12 +315,25 @@ async function loadInventory() {
                 return;
             }
 
+            if (
+                discountPercent === "" ||
+                !Number.isFinite(Number(discountPercent)) ||
+                Number(discountPercent) < 0 ||
+                Number(discountPercent) > 100
+            ) {
+                showInventoryMessage(
+                    "Discount must be between 0 and 100%.",
+                    "error"
+                );
+                return;
+            }
+
             saveButton.disabled = true;
             saveButton.textContent = "Saving...";
 
             try {
                 const response = await fetch(
-                    `${INVENTORY_API_URL}/employee/inventory/${item.batch_id}`,
+                    `${INVENTORY_API_URL}/employee/inventory/${encodeURIComponent(item.batch_id)}`,
                     {
                         method: "PUT",
                         headers: {
@@ -288,7 +342,8 @@ async function loadInventory() {
                         },
                         body: JSON.stringify({
                             quantity: Number(quantity),
-                            expiry_date: expiryDate
+                            expiry_date: expiryDate,
+                            discount_percent: Number(discountPercent)
                         })
                     }
                 );
@@ -310,21 +365,18 @@ async function loadInventory() {
 
             } catch (error) {
                 showInventoryMessage(error.message, "error");
-
                 saveButton.disabled = false;
                 saveButton.textContent = "Save Changes";
             }
         });
 
-        card.append(
-            heading,
-            meta,
-            fields,
-            discount,
-            saveButton
-        );
-
+        card.append(heading, meta, fields, saveButton);
         inventoryList.appendChild(card);
     });
 }
 
+
+// Start dashboard
+if (checkEmployeeLogin()) {
+    loadInventory();
+}

@@ -1,3 +1,4 @@
+
 import os
 import jwt
 
@@ -11,6 +12,12 @@ from pydantic import BaseModel, Field, EmailStr
 from psycopg.errors import UniqueViolation
 
 from fastapi import FastAPI, Query, HTTPException
+from fastapi import Request
+
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
+
 from database import (
     get_connection,
     get_discounted_deals,
@@ -29,8 +36,10 @@ from database import (
     review_expiry_report,
     get_employee_inventory,
     update_employee_inventory,
-    get_employee_audit_logs
+    get_employee_audit_logs,
+    get_report_branch_options
 )
+
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -39,6 +48,13 @@ from fastapi.middleware.cors import CORSMiddleware
 # =========================
 
 JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+
+if not JWT_SECRET_KEY or len(JWT_SECRET_KEY) < 32:
+    raise RuntimeError(
+        "JWT_SECRET_KEY is missing or too short. "
+        "Please configure a secure secret in your environment."
+    )
+
 JWT_ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
@@ -54,19 +70,23 @@ security = HTTPBearer(auto_error=False)
 class RegisterRequest(BaseModel):
     username: str = Field(min_length=3, max_length=100)
     email: EmailStr
-    password: str = Field(min_length=8)
+    password: str = Field(min_length=8, max_length=120)
+
 
 class LoginRequest(BaseModel):
     email: EmailStr
-    password: str = Field(min_length=8)
-    
+    password: str = Field(min_length=8, max_length=120)
+
+
 class FavoriteRequest(BaseModel):
     product_id: int = Field(gt=0)
 
+
 class ChangePasswordRequest(BaseModel):
-    current_password: str
-    new_password: str = Field(min_length=8)
-    confirm_password: str = Field(min_length=8)
+    current_password: str = Field(max_length=128)
+    new_password: str = Field(min_length=8, max_length=128)
+    confirm_password: str = Field(min_length=8, max_length=128)
+
 
 class ExpiryReportRequest(BaseModel):
     product_name: str = Field(min_length=1, max_length=255)
@@ -74,24 +94,54 @@ class ExpiryReportRequest(BaseModel):
     branch_name: str = Field(min_length=1, max_length=255)
     reported_expiry_date: date
 
+
 class ExpiryReportReviewRequest(BaseModel):
     action: str = Field(min_length=1)
     selected_batch_id: int | None = Field(default=None, gt=0)
     review_notes: str | None = None
 
+
 class InventoryUpdateRequest(BaseModel):
     quantity: int = Field(ge=0)
     expiry_date: date
+    discount_percent: float = Field(ge=0, le=100)
+
+
+# =========================
+# RATE LIMITING
+# =========================
+
+limiter = Limiter(key_func=get_remote_address)
 
 app = FastAPI()
 
+app.state.limiter = limiter
+
+app.add_exception_handler(
+    RateLimitExceeded,
+    _rate_limit_exceeded_handler
+)
+
+
+# =========================
+# CORS SETTINGS
+# =========================
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# =========================
+# PRODUCT MODELS
+# =========================
 
 class Product(BaseModel):
     name: str
@@ -109,6 +159,11 @@ class Deal(BaseModel):
     discount_percent: float
     discounted_price: float
 
+
+# =========================
+# PRODUCTS API
+# =========================
+
 @app.get("/products")
 def get_products(
     category: str = None,
@@ -116,12 +171,11 @@ def get_products(
     sort_order: str = "asc",
     limit: int = Query(default=10, ge=1, le=100),
     page: int = Query(default=1, ge=1)
-    ):
+):
 
     offset = (page - 1) * limit
 
     connection = get_connection()
-
     cursor = connection.cursor()
 
     query = "SELECT * FROM products WHERE 1=1"
@@ -131,19 +185,18 @@ def get_products(
         query += " AND category ILIKE %s"
         parameters.append(category)
 
-    if search: 
+    if search:
         query += " AND name ILIKE %s"
         parameters.append(f"%{search}%")
-
-    print(query)
-    print(parameters)
 
     if sort_order.lower() == "desc":
         query += " ORDER BY price DESC, id ASC"
     else:
         query += " ORDER BY price ASC, id ASC"
+
     query += " LIMIT %s"
     parameters.append(limit)
+
     query += " OFFSET %s"
     parameters.append(offset)
 
@@ -154,7 +207,12 @@ def get_products(
     cursor.close()
     connection.close()
 
-    return products 
+    return products
+
+
+# =========================
+# AUTHENTICATION
+# =========================
 
 def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security)
@@ -198,9 +256,12 @@ def get_current_user(
         "role": current_user[3],
         "branch_id": current_user[4]
     }
+
+
 def require_customer(
     current_user: dict = Depends(get_current_user)
 ):
+
     if current_user["role"] != "customer":
         raise HTTPException(
             status_code=403,
@@ -213,6 +274,7 @@ def require_customer(
 def require_employee(
     current_user: dict = Depends(get_current_user)
 ):
+
     if current_user["role"] != "employee":
         raise HTTPException(
             status_code=403,
@@ -220,6 +282,11 @@ def require_employee(
         )
 
     return current_user
+
+
+# =========================
+# ADD PRODUCT
+# =========================
 
 @app.post("/products")
 def add_product(
@@ -236,7 +303,11 @@ def add_product(
         VALUES (%s, %s, %s)
         RETURNING id;
         """,
-        (new_product.name, new_product.category, new_product.price)
+        (
+            new_product.name,
+            new_product.category,
+            new_product.price
+        )
     )
 
     new_id = cursor.fetchone()[0]
@@ -253,6 +324,10 @@ def add_product(
         "added_by": current_user["username"]
     }
 
+
+# =========================
+# UPDATE PRODUCT
+# =========================
 
 @app.put("/products/{product_id}")
 def update_product(
@@ -300,47 +375,18 @@ def update_product(
     }
 
 
-@app.delete("/products/{product_id}")
-def delete_product(
-    product_id: int,
-    current_user: dict = Depends(require_employee)
-):
-
-    connection = get_connection()
-    cursor = connection.cursor()
-
-    cursor.execute(
-        """
-        DELETE FROM products
-        WHERE id = %s
-        RETURNING id;
-        """,
-        (product_id,)
-    )
-
-    result = cursor.fetchone()
-
-    connection.commit()
-
-    cursor.close()
-    connection.close()
-
-    if result is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Product not found."
-        )
-
-    return {
-        "message": "Product deleted successfully!",
-        "id": product_id,
-        "deleted_by": current_user["username"]
-    }
+# =========================
+# DEALS API
+# =========================
 
 @app.get("/deals/{location}", response_model=list[Deal])
 def get_deals(location: str):
 
-    valid_locations = ["Hougang", "Sengkang", "Serangoon"]
+    valid_locations = [
+        "Hougang",
+        "Sengkang",
+        "Serangoon"
+    ]
 
     if location not in valid_locations:
         raise HTTPException(
@@ -366,6 +412,11 @@ def get_deals(location: str):
 
     return results
 
+
+# =========================
+# ALL LISTINGS API
+# =========================
+
 @app.get("/listings")
 def get_all_listings():
 
@@ -374,7 +425,6 @@ def get_all_listings():
     results = []
 
     for listing in listings:
-
         results.append({
             "product_name": listing[0],
             "supermarket": listing[1],
@@ -389,10 +439,19 @@ def get_all_listings():
 
     return results
 
+
+# =========================
+# LOCATION LISTINGS API
+# =========================
+
 @app.get("/listings/{location}")
 def get_listings(location: str):
 
-    valid_locations = ["Hougang", "Sengkang", "Serangoon"]
+    valid_locations = [
+        "Hougang",
+        "Sengkang",
+        "Serangoon"
+    ]
 
     if location not in valid_locations:
         raise HTTPException(
@@ -405,7 +464,6 @@ def get_listings(location: str):
     results = []
 
     for listing in listings:
-
         results.append({
             "product_name": listing[0],
             "supermarket": listing[1],
@@ -420,6 +478,11 @@ def get_listings(location: str):
 
     return results
 
+
+# =========================
+# ALL DISCOUNTED LISTINGS API
+# =========================
+
 @app.get("/discounted-listings")
 def get_all_discounted_listings():
 
@@ -428,7 +491,6 @@ def get_all_discounted_listings():
     results = []
 
     for deal in deals:
-
         results.append({
             "product_name": deal[0],
             "supermarket": deal[1],
@@ -442,10 +504,19 @@ def get_all_discounted_listings():
 
     return results
 
+
+# =========================
+# LOCATION DISCOUNTED LISTINGS API
+# =========================
+
 @app.get("/discounted-listings/{location}")
 def get_discounted_listings(location: str):
 
-    valid_locations = ["Hougang", "Sengkang", "Serangoon"]
+    valid_locations = [
+        "Hougang",
+        "Sengkang",
+        "Serangoon"
+    ]
 
     if location not in valid_locations:
         raise HTTPException(
@@ -471,12 +542,14 @@ def get_discounted_listings(location: str):
 
     return results
 
+
 # =========================
 # CUSTOMER REGISTRATION
 # =========================
 
 @app.post("/auth/register")
-def register_customer(user: RegisterRequest):
+@limiter.limit("5/hour")
+def register_user(request: Request, user: RegisterRequest):
 
     username = user.username.strip()
     email = user.email.strip().lower()
@@ -512,18 +585,18 @@ def register_customer(user: RegisterRequest):
         }
     }
 
+
 # =========================
 # USER LOGIN
 # =========================
 
 @app.post("/auth/login")
-def login_user(user: LoginRequest):
+@limiter.limit("5/minute")
+def login_user(request: Request, user: LoginRequest):
 
     email = user.email.strip().lower()
 
     existing_user = get_user_by_email(email)
-
-    print("LOGIN EMAIL FOUND:", existing_user is not None)
 
     if existing_user is None:
         raise HTTPException(
@@ -535,7 +608,6 @@ def login_user(user: LoginRequest):
         user.password,
         existing_user[3]
     )
-    print("PASSWORD VALID:", password_valid)
 
     if not password_valid:
         raise HTTPException(
@@ -566,6 +638,18 @@ def login_user(user: LoginRequest):
     }
 
 # =========================
+# CUSTOMER REPORT BRANCH OPTIONS API
+# =========================
+
+@app.get("/report-branch-options")
+def report_branch_options():
+
+    options = get_report_branch_options()
+
+    return {
+        "branches": options
+    }
+# =========================
 # CUSTOMER EXPIRY REPORT API
 # =========================
 
@@ -575,7 +659,6 @@ def submit_expiry_report(
     current_user: dict = Depends(require_customer)
 ):
 
-    # Clean up customer input
     product_name = request.product_name.strip()
     supermarket = request.supermarket.strip()
     branch_name = request.branch_name.strip()
@@ -597,13 +680,17 @@ def submit_expiry_report(
     if result.get("error") == "branch_not_found":
         raise HTTPException(
             status_code=404,
-            detail="We couldn't find this branch. Please check the supermarket and branch names."
+            detail=(
+                "We couldn't find this branch. Please check "
+                "the supermarket and branch names."
+            )
         )
 
     return {
         "message": "Expiry report submitted successfully!",
         "report": result
     }
+
 
 # =========================
 # CUSTOMER EXPIRY REPORT HISTORY API
@@ -613,6 +700,7 @@ def submit_expiry_report(
 def get_my_expiry_reports(
     current_user: dict = Depends(require_customer)
 ):
+
     reports = get_user_expiry_reports(
         user_id=current_user["id"]
     )
@@ -620,6 +708,7 @@ def get_my_expiry_reports(
     return {
         "reports": reports
     }
+
 
 # =========================
 # EMPLOYEE EXPIRY REPORT QUEUE API
@@ -629,6 +718,7 @@ def get_my_expiry_reports(
 def get_employee_reports(
     current_user: dict = Depends(require_employee)
 ):
+
     reports = get_employee_expiry_reports(
         branch_id=current_user["branch_id"]
     )
@@ -648,6 +738,7 @@ def review_employee_expiry_report(
     request: ExpiryReportReviewRequest,
     current_user: dict = Depends(require_employee)
 ):
+
     result = review_expiry_report(
         report_id=report_id,
         employee_id=current_user["id"],
@@ -682,10 +773,16 @@ def review_employee_expiry_report(
 
     return result
 
+
+# =========================
+# EMPLOYEE INVENTORY API
+# =========================
+
 @app.get("/employee/inventory")
 def employee_inventory(
     current_user: dict = Depends(require_employee)
 ):
+
     inventory = get_employee_inventory(
         current_user["branch_id"]
     )
@@ -694,18 +791,25 @@ def employee_inventory(
         "inventory": inventory
     }
 
+
+# =========================
+# UPDATE EMPLOYEE INVENTORY
+# =========================
+
 @app.put("/employee/inventory/{batch_id}")
 def update_inventory(
     batch_id: int,
     request: InventoryUpdateRequest,
     current_user: dict = Depends(require_employee)
 ):
+
     result = update_employee_inventory(
         batch_id=batch_id,
         branch_id=current_user["branch_id"],
         user_id=current_user["id"],
         quantity=request.quantity,
-        expiry_date=request.expiry_date
+        expiry_date=request.expiry_date,
+        discount_percent=request.discount_percent
     )
 
     if result is None:
@@ -728,6 +832,7 @@ def update_inventory(
 def employee_audit_logs(
     current_user: dict = Depends(require_employee)
 ):
+
     logs = get_employee_audit_logs(
         current_user["branch_id"]
     )
@@ -735,6 +840,7 @@ def employee_audit_logs(
     return {
         "audit_logs": logs
     }
+
 
 # =========================
 # CUSTOMER FAVOURITES API
@@ -759,13 +865,14 @@ def save_favorite(
         )
 
     if result is None:
-        # Check whether the product exists
+
         with get_connection() as connection:
             with connection.cursor() as cursor:
                 cursor.execute(
                     "SELECT id FROM products WHERE id = %s",
                     (favorite.product_id,)
                 )
+
                 product = cursor.fetchone()
 
         if product is None:
@@ -774,9 +881,13 @@ def save_favorite(
                 detail="Product not found."
             )
 
-        return {"message": "Product already in favourites."}
+        return {
+            "message": "Product already in favourites."
+        }
 
-    return {"message": "Product added to favourites!"}
+    return {
+        "message": "Product added to favourites!"
+    }
 
 
 @app.get("/favorites")
@@ -815,40 +926,44 @@ def delete_favorite(
             detail="Favourite not found."
         )
 
-    return {"message": "Product removed from favourites!"}
+    return {
+        "message": "Product removed from favourites!"
+    }
+
 
 # =========================
 # CHANGE PASSWORD API
 # =========================
 
-@app.post("/auth/change-password")
+@app.put("/auth/change-password")
+@limiter.limit("5/hour")
 def change_password(
-    request: ChangePasswordRequest,
+    request: Request,
+    user: ChangePasswordRequest,
     current_user: dict = Depends(get_current_user)
 ):
 
     # 1. Check that the new passwords match
-    if request.new_password != request.confirm_password:
+    if user.new_password != user.confirm_password:
         raise HTTPException(
             status_code=400,
             detail="New passwords do not match."
         )
 
-    # 2. Prevent reusing the current password
-    if password_hasher.verify(
-        request.new_password,
-        get_user_by_email(current_user["email"])[3]
-    ):
+    # 2. Get the existing account
+    existing_user = get_user_by_email(
+        current_user["email"]
+    )
+
+    if existing_user is None:
         raise HTTPException(
-            status_code=400,
-            detail="New password must be different from current password."
+            status_code=404,
+            detail="User account not found."
         )
 
     # 3. Verify the current password
-    existing_user = get_user_by_email(current_user["email"])
-
     if not password_hasher.verify(
-        request.current_password,
+        user.current_password,
         existing_user[3]
     ):
         raise HTTPException(
@@ -856,12 +971,22 @@ def change_password(
             detail="Current password is incorrect."
         )
 
-    # 4. Hash the new password
+    # 4. Prevent reusing the current password
+    if password_hasher.verify(
+        user.new_password,
+        existing_user[3]
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="New password must be different from current password."
+        )
+
+    # 5. Hash the new password
     new_password_hash = password_hasher.hash(
-        request.new_password
+        user.new_password
     )
 
-    # 5. Update the database
+    # 6. Update the database
     update_user_password(
         current_user["id"],
         new_password_hash
@@ -870,5 +995,3 @@ def change_password(
     return {
         "message": "Password changed successfully!"
     }
-
-

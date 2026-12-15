@@ -1,8 +1,15 @@
+
 import psycopg
 import os
 from dotenv import load_dotenv
+from datetime import date
 
 load_dotenv()
+
+
+# =========================
+# DATABASE CONNECTION
+# =========================
 
 def get_connection():
     connection = psycopg.connect(
@@ -15,10 +22,14 @@ def get_connection():
 
     return connection
 
+
+# =========================
+# DISCOUNTED DEALS
+# =========================
+
 def get_discounted_deals(selected_location):
 
     connection = get_connection()
-
     cursor = connection.cursor()
 
     cursor.execute(
@@ -34,6 +45,9 @@ def get_discounted_deals(selected_location):
     return deals
 
 
+# =========================
+# PRODUCT LISTINGS
+# =========================
 
 def get_listings_by_location(selected_location):
 
@@ -73,7 +87,7 @@ def get_listings_by_location(selected_location):
             b.supermarket,
             ib.days_until_expiry
         """,
-        (selected_location,selected_location)
+        (selected_location, selected_location)
     )
 
     listings = cursor.fetchall()
@@ -84,10 +98,13 @@ def get_listings_by_location(selected_location):
     return listings
 
 
+# =========================
+# DISCOUNTED LISTINGS
+# =========================
+
 def get_discounted_listings_by_location(selected_location):
 
     connection = get_connection()
-
     cursor = connection.cursor()
 
     cursor.execute(
@@ -124,7 +141,7 @@ def get_discounted_listings_by_location(selected_location):
 
         ORDER BY ib.discount_percent DESC
         """,
-        (selected_location,selected_location)
+        (selected_location, selected_location)
     )
 
     deals = cursor.fetchall()
@@ -133,6 +150,11 @@ def get_discounted_listings_by_location(selected_location):
     connection.close()
 
     return deals
+
+
+# =========================
+# USER MANAGEMENT
+# =========================
 
 def create_user(username, email, password_hash):
 
@@ -191,6 +213,30 @@ def get_user_by_id(user_id):
     return user
 
 
+def update_user_password(user_id, new_password_hash):
+
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+
+            cursor.execute(
+                """
+                UPDATE users
+                SET password_hash = %s
+                WHERE id = %s
+                RETURNING id;
+                """,
+                (new_password_hash, user_id)
+            )
+
+            result = cursor.fetchone()
+
+    return result
+
+
+# =========================
+# EXPIRY REPORT SUBMISSION
+# =========================
+
 def create_expiry_report(
     user_id,
     product_name,
@@ -198,10 +244,11 @@ def create_expiry_report(
     branch_name,
     reported_expiry_date
 ):
+
     with get_connection() as connection:
         with connection.cursor() as cursor:
 
-            # 1. Find the branch using the customer's entered details
+            # 1. Find the branch
             cursor.execute("""
                 SELECT id
                 FROM branches
@@ -211,13 +258,12 @@ def create_expiry_report(
 
             branch = cursor.fetchone()
 
-            # Branch must exist so the report can reach the right employee
             if not branch:
                 return {"error": "branch_not_found"}
 
             branch_id = branch[0]
 
-            # 2. Find the product by its name
+            # 2. Find the product
             cursor.execute("""
                 SELECT id
                 FROM products
@@ -253,7 +299,7 @@ def create_expiry_report(
                 elif len(batches) > 1:
                     match_status = "ambiguous"
 
-            # 4. Save the report (do not update inventory yet)
+            # 4. Save report without changing inventory
             cursor.execute("""
                 INSERT INTO expiry_reports (
                     user_id,
@@ -282,7 +328,7 @@ def create_expiry_report(
 
             report = cursor.fetchone()
 
-            # 5. Check for repeated reports in the last 10 minutes
+            # 5. Check repeated reports
             cursor.execute("""
                 SELECT COUNT(*)
                 FROM expiry_reports
@@ -293,7 +339,6 @@ def create_expiry_report(
 
             report_count = cursor.fetchone()[0]
 
-            # Record a security flag, but do not automatically reject
             if report_count >= 5:
                 cursor.execute("""
                     INSERT INTO audit_logs (
@@ -315,6 +360,33 @@ def create_expiry_report(
         "match_status": match_status
     }
 
+
+# =========================
+# SUPERMARKET AND BRANCH OPTIONS
+# =========================
+
+def get_report_branch_options():
+
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+
+            cursor.execute("""
+                SELECT DISTINCT
+                    supermarket,
+                    branch_name
+                FROM branches
+                ORDER BY supermarket, branch_name;
+            """)
+
+            rows = cursor.fetchall()
+
+    return [
+        {
+            "supermarket": row[0],
+            "branch_name": row[1]
+        }
+        for row in rows
+    ]
 # =========================
 # CUSTOMER FAVOURITES
 # =========================
@@ -323,6 +395,7 @@ def add_favorite(user_id, product_id):
 
     with get_connection() as connection:
         with connection.cursor() as cursor:
+
             cursor.execute(
                 """
                 INSERT INTO favorites (user_id, product_id)
@@ -342,6 +415,7 @@ def remove_favorite(user_id, product_id):
 
     with get_connection() as connection:
         with connection.cursor() as cursor:
+
             cursor.execute(
                 """
                 DELETE FROM favorites
@@ -361,6 +435,7 @@ def get_user_favorites(user_id):
 
     with get_connection() as connection:
         with connection.cursor() as cursor:
+
             cursor.execute(
                 """
                 SELECT
@@ -381,27 +456,16 @@ def get_user_favorites(user_id):
 
     return favorites
 
-def update_user_password(user_id, new_password_hash):
 
-    with get_connection() as connection:
-        with connection.cursor() as cursor:
+# =========================
+# CUSTOMER EXPIRY REPORT HISTORY
+# =========================
 
-            cursor.execute(
-                """
-                UPDATE users
-                SET password_hash = %s
-                WHERE id = %s
-                RETURNING id;
-                """,
-                (new_password_hash, user_id)
-            )
-
-            result = cursor.fetchone()
-
-    return result
 def get_user_expiry_reports(user_id):
+
     with get_connection() as connection:
         with connection.cursor() as cursor:
+
             cursor.execute("""
                 SELECT
                     er.id,
@@ -435,9 +499,16 @@ def get_user_expiry_reports(user_id):
         for row in reports
     ]
 
+
+# =========================
+# EMPLOYEE EXPIRY REPORT QUEUE
+# =========================
+
 def get_employee_expiry_reports(branch_id):
+
     with get_connection() as connection:
         with connection.cursor() as cursor:
+
             cursor.execute("""
                 SELECT
                     er.id,
@@ -496,8 +567,11 @@ def get_employee_expiry_reports(branch_id):
             })
 
     return list(reports_by_id.values())
-from datetime import date
 
+
+# =========================
+# EMPLOYEE REVIEW EXPIRY REPORT
+# =========================
 
 def review_expiry_report(
     report_id,
@@ -507,13 +581,14 @@ def review_expiry_report(
     selected_batch_id=None,
     review_notes=None
 ):
+
     if action not in ("approve", "reject"):
         return {"error": "invalid_action"}
 
     with get_connection() as connection:
         with connection.cursor() as cursor:
 
-            # 1. Lock the pending report and verify branch ownership
+            # 1. Lock report and verify branch ownership
             cursor.execute("""
                 SELECT
                     id,
@@ -539,7 +614,7 @@ def review_expiry_report(
             batch_id = report[2]
             reported_expiry_date = report[1]
 
-            # 2. Approval requires a valid inventory batch
+            # 2. Approval requires a valid existing batch
             if action == "approve":
 
                 if batch_id is None:
@@ -548,7 +623,6 @@ def review_expiry_report(
                 if batch_id is None:
                     return {"error": "batch_required"}
 
-                # Verify the batch belongs to the report's product and branch
                 cursor.execute("""
                     SELECT
                         ib.expiry_date,
@@ -563,6 +637,7 @@ def review_expiry_report(
                         FROM expiry_reports
                         WHERE id = %s
                     )
+                    AND ib.quantity > 0
                     FOR UPDATE OF ib;
                 """, (batch_id, employee_branch_id, report_id))
 
@@ -573,7 +648,7 @@ def review_expiry_report(
 
                 old_expiry_date = batch[0]
 
-                # 3. Update the inventory expiry date
+                # 3. Update existing batch expiry date
                 cursor.execute("""
                     UPDATE inventory_batches
                     SET
@@ -586,7 +661,7 @@ def review_expiry_report(
                     batch_id
                 ))
 
-                # 4. Record the inventory change
+                # 4. Record inventory change
                 cursor.execute("""
                     INSERT INTO audit_logs (
                         user_id,
@@ -605,11 +680,11 @@ def review_expiry_report(
                 ))
 
             else:
-                # Rejection must have an explanation
+
                 if not review_notes or not review_notes.strip():
                     return {"error": "rejection_reason_required"}
 
-            # 5. Mark the report as reviewed
+            # 5. Mark report reviewed
             cursor.execute("""
                 UPDATE expiry_reports
                 SET
@@ -634,9 +709,16 @@ def review_expiry_report(
         "inventory_batch_id": batch_id
     }
 
+
+# =========================
+# EMPLOYEE INVENTORY
+# =========================
+
 def get_employee_inventory(branch_id):
+
     with get_connection() as connection:
         with connection.cursor() as cursor:
+
             cursor.execute("""
                 SELECT
                     ib.id,
@@ -672,12 +754,24 @@ def get_employee_inventory(branch_id):
         for row in rows
     ]
 
-def update_employee_inventory(batch_id, branch_id, user_id, quantity, expiry_date):
+
+# =========================
+# UPDATE EMPLOYEE INVENTORY
+# =========================
+
+def update_employee_inventory(
+    batch_id,
+    branch_id,
+    user_id,
+    quantity,
+    expiry_date,
+    discount_percent
+):
 
     with get_connection() as connection:
         with connection.cursor() as cursor:
 
-            # Find the batch and confirm it belongs to this employee's branch
+            # 1. Find batch and confirm branch ownership
             cursor.execute("""
                 SELECT
                     ib.quantity,
@@ -694,24 +788,30 @@ def update_employee_inventory(batch_id, branch_id, user_id, quantity, expiry_dat
 
             old_record = cursor.fetchone()
 
-            # Batch doesn't exist or belongs to another branch
             if old_record is None:
                 return None
 
             old_quantity = old_record[0]
             old_expiry_date = old_record[1]
 
-            # Update the inventory batch
+            # 2. Update quantity, expiry date and discount
             cursor.execute("""
                 UPDATE inventory_batches
                 SET
                     quantity = %s,
                     expiry_date = %s,
-                    days_until_expiry = %s - CURRENT_DATE
+                    days_until_expiry = %s - CURRENT_DATE,
+                    discount_percent = %s
                 WHERE id = %s;
-            """, (quantity, expiry_date, expiry_date, batch_id))
+            """, (
+                quantity,
+                expiry_date,
+                expiry_date,
+                discount_percent,
+                batch_id
+            ))
 
-            # Record the change in the audit log
+            # 3. Record quantity and expiry changes in audit log
             cursor.execute("""
                 INSERT INTO audit_logs (
                     user_id,
@@ -736,8 +836,14 @@ def update_employee_inventory(batch_id, branch_id, user_id, quantity, expiry_dat
     return {
         "batch_id": batch_id,
         "quantity": quantity,
-        "expiry_date": expiry_date
+        "expiry_date": expiry_date,
+        "discount_percent": discount_percent
     }
+
+
+# =========================
+# EMPLOYEE AUDIT LOGS
+# =========================
 
 def get_employee_audit_logs(branch_id):
 

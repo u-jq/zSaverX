@@ -8,17 +8,33 @@ const token = localStorage.getItem("access_token");
 const userData = localStorage.getItem("user");
 
 // Check customer login
-if (!token || !userData) {
-    window.location.href = "login-role.html";
-} else {
-    const user = JSON.parse(userData);
+function checkCustomerLogin() {
 
-    if (user.role !== "customer") {
-        window.location.href = "index.html";
-    } else {
-        loadFavorites();
+    if (!token || !userData) {
+        window.location.href = "login-role.html";
+        return;
     }
+
+    let user;
+
+    try {
+        user = JSON.parse(userData);
+    } catch (error) {
+        localStorage.removeItem("access_token");
+        localStorage.removeItem("user");
+        window.location.href = "login-role.html";
+        return;
+    }
+
+    if (!user || user.role !== "customer") {
+        window.location.href = "index.html";
+        return;
+    }
+
+    loadFavorites();
 }
+
+checkCustomerLogin();
 
 
 // Load customer's favourites
@@ -41,6 +57,10 @@ async function loadFavorites() {
             throw new Error(result.detail || "Unable to load favourites.");
         }
 
+        if (!Array.isArray(result)) {
+            throw new Error("Invalid favourites data received.");
+        }
+
         displayFavorites(result);
 
     } catch (error) {
@@ -54,7 +74,7 @@ async function loadFavorites() {
 // Display favourites
 function displayFavorites(favorites) {
 
-    favoritesList.innerHTML = "";
+    favoritesList.replaceChildren();
 
     if (favorites.length === 0) {
         favoritesList.textContent = "You haven't saved any favourites yet.";
@@ -102,7 +122,7 @@ async function removeFavorite(productId) {
     try {
 
         const response = await fetch(
-            `${API_URL}/favorites/${productId}`,
+            `${API_URL}/favorites/${encodeURIComponent(productId)}`,
             {
                 method: "DELETE",
                 headers: {
@@ -119,7 +139,7 @@ async function removeFavorite(productId) {
 
         favoritesMessage.textContent = result.message;
 
-        loadFavorites();
+        await loadFavorites();
 
     } catch (error) {
 
