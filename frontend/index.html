@@ -4,11 +4,11 @@
 
 <head>
     <title>zSaverX</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
 
 <header>
     <div class="header-top">
@@ -25,77 +25,94 @@
     <p>Find smarter. Shop fresher.</p>
 </header>
 
+<main>
 
-    <main>
-
-        
     <section>
-    <h2>Find the best deals near you</h2>
-    <p>Compare prices, expiry dates and discounts before heading out.</p>
+        <h2>Find the best deals near you</h2>
+        <p>Compare prices, expiry dates and discounts before heading out.</p>
 
-    <div class="search-container">
+        <div class="search-container">
 
-        <input
-            type="text"
-            id ="productSearch"
-            placeholder="Search for products..."
-        >
+            <input
+                type="text"
+                id="productSearch"
+                placeholder="Search for products..."
+            >
 
-        <select id="locationSelect">
-            <option value="">Select location</option>
-            <option value="Hougang">Hougang</option>
-            <option value="Sengkang">Sengkang</option>
-            <option value="Serangoon">Serangoon</option>
-        </select>
+            <select id="locationSelect">
+                <option value="">All Locations & Supermarkets</option>
+                <option value="Hougang">Hougang</option>
+                <option value="Sengkang">Sengkang</option>
+                <option value="Serangoon">Serangoon</option>
+                <option value="FairPrice">FairPrice</option>
+                <option value="Cold Storage">Cold Storage</option>
+                <option value="Giant">Giant</option>
+            </select>
 
-        <select id="categorySelect">
-            <option value="">All Categories</option>
-            <option value="Bakery">Bakery</option>
-            <option value="Beauty Masks">Beauty Masks</option>
-            <option value="Dairy">Dairy</option>
-            <option value="Drinks">Drinks</option>
-            <option value="Eggs">Eggs</option>
-            <option value="Skincare">Skincare</option>
-            <option value="Supplements">Supplements</option>
-        </select>
+            <select id="categorySelect">
+                <option value="">All Categories</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Beauty Masks">Beauty Masks</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Drinks">Drinks</option>
+                <option value="Eggs">Eggs</option>
+                <option value="Skincare">Skincare</option>
+                <option value="Supplements">Supplements</option>
+            </select>
 
-        <select id="sortSelect">
-            <option value="">Sort by</option>
-            <option value="price-low">Lowest price</option>
-            <option value="price-high">Highest price</option>
-            <option value="FairPrice">FairPrice</option>
-            <option value="Cold Storage">Cold Storage</option>
-            <option value="Giant">Giant</option>
-        </select>
-        <button id="searchButton">Search</button>
+            <select id="sortSelect">
+                <option value="">Sort by</option>
+                <option value="price-low">Lowest price</option>
+                <option value="price-high">Highest price</option>
+                <option value="expiry-early">Earliest expiry</option>
+                <option value="expiry-late">Latest expiry</option>
+            </select>
 
+            <button id="searchButton">Search</button>
+
+        </div>
+
+        <p id="searchMessage"></p>
+    </section>
+
+
+
+<section>
+    <h2>Near Expiry Deals</h2>
+    <p>Discover products that are approaching their expiry dates.</p>
+
+    <div class="deals-controls">
+        <select id="dealsExpiryFilter">
+        <option value="0">Expiring today</option>
+        <option value="3">Within 3 days</option>
+        <option value="5">Within 5 days</option>
+        <option value="7" selected>Within 7 days</option>
+    </select>
     </div>
-    
-    <p id="searchMessage"></p>
 
-    </section>
+    <div id="dealsList"></div>
 
+    <button id="toggleDealsButton" type="button">
+        View All Deals
+    </button>
+</section>
 
-       
-    <section>
-    <h2>Today's Deals</h2>
-    <p>Discover products with special discounts near expiry.</p>
 
     <section>
-    <h2>All Products</h2>
-    <p>Browse products available in our database.</p>
+        <h2>All Products</h2>
+        <p>Browse products available in our database.</p>
 
-    <div id="productList"></div>
+        <div id="productList"></div>
     </section>
 
-    </main>
+</main>
 
-    <footer>
-        <p>zSaverX - Shop smarter, waste less.</p>
-    </footer>
+<footer>
+    <p>zSaverX - Shop smarter, waste less.</p>
+</footer>
 
-    <script src="script.js"></script>
-    <script src="auth.js"></script> 
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
 </body>
-
 </html>

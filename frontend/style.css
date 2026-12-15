@@ -1297,3 +1297,72 @@ footer {
     color: #77847A !important;
     cursor: not-allowed !important;
 }
+
+/* =========================
+   NEAR EXPIRY DEALS
+========================= */
+
+#dealsList {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.deal-card {
+    cursor: pointer;
+    min-width: 0;
+}
+
+.deal-card:hover {
+    transform: translateY(-3px);
+    transition: 0.2s ease;
+}
+
+.deals-controls {
+    margin-top: 15px;
+    max-width: 220px;
+}
+
+#dealsExpiryFilter {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DCE5ED;
+    border-radius: 10px;
+    background-color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#toggleDealsButton {
+    display: block;
+    margin: 20px auto 0;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background-color: #426F99;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#toggleDealsButton:hover {
+    background-color: #315879;
+}
+
+.expiry-warning {
+    color: #C45A35;
+    font-weight: bold;
+}
+
+@media (max-width: 900px) {
+    #dealsList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #dealsList {
+        grid-template-columns: 1fr;
+    }
+}
