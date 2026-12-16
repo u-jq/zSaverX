@@ -649,19 +649,22 @@ def report_branch_options():
     return {
         "branches": options
     }
+
 # =========================
 # CUSTOMER EXPIRY REPORT API
 # =========================
 
 @app.post("/expiry-reports")
+@limiter.limit("5/hour")
 def submit_expiry_report(
-    request: ExpiryReportRequest,
+    request: Request,
+    report_request: ExpiryReportRequest,
     current_user: dict = Depends(require_customer)
 ):
 
-    product_name = request.product_name.strip()
-    supermarket = request.supermarket.strip()
-    branch_name = request.branch_name.strip()
+    product_name = report_request.product_name.strip()
+    supermarket = report_request.supermarket.strip()
+    branch_name = report_request.branch_name.strip()
 
     if not product_name or not supermarket or not branch_name:
         raise HTTPException(
@@ -674,7 +677,7 @@ def submit_expiry_report(
         product_name=product_name,
         supermarket=supermarket,
         branch_name=branch_name,
-        reported_expiry_date=request.reported_expiry_date
+        reported_expiry_date=report_request.reported_expiry_date
     )
 
     if result.get("error") == "branch_not_found":
