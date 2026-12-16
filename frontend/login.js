@@ -1,6 +1,4 @@
 
-const API_URL = "http://127.0.0.1:8000";
-
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 const loginTitle = document.getElementById("loginTitle");
@@ -32,7 +30,7 @@ loginForm.addEventListener("submit", async function(event) {
 
     try {
 
-        const response = await fetch(`${API_URL}/auth/login`, {
+        const response = await fetch(`${API_BASE_URL}/auth/login`, {
 
             method: "POST",
 

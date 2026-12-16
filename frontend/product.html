@@ -4,512 +4,797 @@
 
 <head>
     <meta charset="UTF-8">
-
     <title>Product Details | zSaverX</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <a href="index.html" class="logo">
-    zSaverX
-</a>
-        <p>Find smarter. Shop fresher.</p>
-    </header>
+<header>
+    <a href="index.html" class="logo">zSaverX</a>
+    <p>Find smarter. Shop fresher.</p>
+</header>
 
-    <main>
+<main>
 
-        <a href="index.html">← Back to products</a>
+    <a href="index.html">← Back to products</a>
 
-<div class="product-container">
+    <div class="product-container">
 
-    <section id="productDetails">
-    </section>
+        <section id="productDetails"></section>
 
-    <section id="storeComparison">
+        <section id="storeComparison">
 
-<div class="comparison-header">
+            <div class="comparison-header">
 
-    <h2>Compare Supermarkets</h2>
+                <h2>Compare Supermarkets</h2>
 
-    <div class="sorting-container">
+                <div class="sorting-container">
 
-          <label for="locationSelect">Choose location:</label>
+                    <label for="locationSelect">Choose location:</label>
 
-        <select id="locationSelect">
-            <option value="Hougang">Hougang</option>
-            <option value="Sengkang">Sengkang</option>
-            <option value="Serangoon">Serangoon</option>
-        </select>
+                    <select id="locationSelect">
+                        <option value="All">All Locations</option>
+                        <option value="Hougang">Hougang</option>
+                        <option value="Sengkang">Sengkang</option>
+                        <option value="Serangoon">Serangoon</option>
+                    </select>
 
-        <label for="sortSelect">Sort batches by:</label>
+                    <label for="sortSelect">Sort batches by:</label>
 
-        <select id="sortSelect">
-            <option value="default">Compare by supermarket</option>
-            <option value="expiry-asc">Expiry: Soonest first</option>
-            <option value="expiry-desc">Expiry: Latest first</option>
-            <option value="price-asc">Price: Lowest first</option>
-        </select>
+                    <select id="sortSelect">
+                        <option value="default">Compare by supermarket</option>
+                        <option value="expiry-asc">Expiry: Soonest first</option>
+                        <option value="expiry-desc">Expiry: Latest first</option>
+                        <option value="price-asc">Price: Lowest first</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div id="listingResults"></div>
+
+        </section>
 
     </div>
 
-</div>
+</main>
 
-        <div id="listingResults">
+<script src="config.js"></script>
 
-        </div>
-
-    </section>
-
-</div>
-    </main>
-   
 <script>
 
-    let params = new URLSearchParams(window.location.search);
-    let productId = params.get("id");
+const params = new URLSearchParams(window.location.search);
+const productId = params.get("id");
 
-    console.log("Selected Product ID:", productId);
+const productDetails = document.getElementById("productDetails");
+const listingResults = document.getElementById("listingResults");
+const locationSelect = document.getElementById("locationSelect");
+const sortSelect = document.getElementById("sortSelect");
 
-    fetch("http://127.0.0.1:8000/products?limit=100")
+let selectedProduct = null;
 
-        .then(response => response.json())
 
-        .then(products => {
+// Create elements safely using textContent
+function createTextElement(tag, text, className = "") {
 
-            let selectedProduct = products.find(product =>
-                product[0] === Number(productId)
-            );
+    const element = document.createElement(tag);
+    element.textContent = String(text ?? "");
 
-            // Check that the selected product exists
-            if (!selectedProduct) {
-                document.getElementById("productDetails").innerHTML =
-                    "<p>Product not found.</p>";
-                return;
-            }
+    if (className) {
+        element.className = className;
+    }
 
-            let productDetails = document.getElementById("productDetails");
-
-            productDetails.innerHTML = `
-                <div class="product-info-content">
-                    <div>
-                        <h2>${selectedProduct[1]}</h2>
-                        <p>Category: ${selectedProduct[2]}</p>
-                    </div>
-                    <button id="productFavoriteButton" class="favorite-btn">
-                        Add to Favourites
-                    </button>
-                </div>
-            `;
-
-            let favoriteButton = document.getElementById("productFavoriteButton");
-
-            let userData = localStorage.getItem("user");
-            let currentUser = userData ? JSON.parse(userData) : null;
-            let token = localStorage.getItem("access_token");
-
-            // Check whether this product is already in the customer's favourites
-            if (token && currentUser && currentUser.role === "customer") {
-
-                fetch("http://127.0.0.1:8000/favorites", {
-                    headers: {
-                        "Authorization": `Bearer ${token}`
-                    }
-                })
-                .then(response => response.json())
-                .then(favorites => {
-
-                    const alreadySaved = favorites.some(favorite =>
-                        Number(favorite.product_id) === Number(selectedProduct[0])
-                    );
-
-                    if (alreadySaved) {
-                        favoriteButton.textContent = "Already in Favourites";
-                        favoriteButton.classList.add("saved");
-                        favoriteButton.disabled = true;
-                    }
-
-                })
-                .catch(error => {
-                    console.error("Unable to check favourites:", error);
-                });
+    return element;
 }
-            if (currentUser && currentUser.role !== "customer") {
-                favoriteButton.style.display = "none";
-            }
 
-            favoriteButton.addEventListener("click", async function(event) {
-                event.stopPropagation();
 
-                if (!token || !currentUser) {
-                    window.location.href = "login-role.html";
-                    return;
-                }
+// Display product information
+function displayProductDetails(product) {
 
-                favoriteButton.disabled = true;
-                favoriteButton.textContent = "Saving...";
+    const productInfo = document.createElement("div");
+    productInfo.className = "product-info-content";
 
-                try {
-                    const response = await fetch("http://127.0.0.1:8000/favorites", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                            "Authorization": `Bearer ${token}`
-                        },
-                        body: JSON.stringify({
-                            product_id: selectedProduct[0]
-                        })
-                    });
+    const productText = document.createElement("div");
 
-                    const result = await response.json();
+    const productName = createTextElement("h2", product[1]);
 
-                    if (!response.ok) {
-                        throw new Error(result.detail || "Unable to save favourite.");
-                    }
+    const productCategory = createTextElement(
+        "p",
+        "Category: " + product[2]
+    );
 
-                    if (result.message && result.message.toLowerCase().includes("already")) {
-                        favoriteButton.textContent = "Already in Favourites";
-                    } else {
-                        favoriteButton.textContent = "Saved";
-                    }
+    const favoriteButton = createTextElement(
+        "button",
+        "Add to Favourites",
+        "favorite-btn"
+    );
 
-                    favoriteButton.classList.add("saved");
+    favoriteButton.id = "productFavoriteButton";
 
-                } catch (error) {
-                    favoriteButton.textContent = "Add to Favourites";
-                    favoriteButton.disabled = false;
-                    alert(error.message);
-                }
-            });
-            let locationSelect = document.getElementById("locationSelect");
-            let listingResults = document.getElementById("listingResults");
-            let sortSelect = document.getElementById("sortSelect");
+    productText.appendChild(productName);
+    productText.appendChild(productCategory);
 
-            function formatExpiryDate(dateString) {
-    let date = new Date(dateString + "T00:00:00");
+    productInfo.appendChild(productText);
+    productInfo.appendChild(favoriteButton);
 
-    let day = String(date.getDate()).padStart(2, "0");
-    let month = String(date.getMonth() + 1).padStart(2, "0");
-    let year = date.getFullYear();
+    productDetails.replaceChildren(productInfo);
+
+    return favoriteButton;
+}
+
+
+// Format expiry date
+function formatExpiryDate(dateString) {
+
+    const date = new Date(dateString + "T00:00:00");
+
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const year = date.getFullYear();
 
     return `${day}-${month}-${year}`;
 }
+
+
+// Calculate expiry status
 function getExpiryMessage(dateString) {
 
-    let expiryDate = new Date(dateString + "T00:00:00");
+    const expiryDate = new Date(dateString + "T00:00:00");
 
-    let today = new Date();
+    const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    let difference = expiryDate - today;
+    const difference = expiryDate - today;
 
-    let daysLeft = Math.round(
+    const daysLeft = Math.round(
         difference / (1000 * 60 * 60 * 24)
     );
 
     if (daysLeft <= 1) {
+
         return {
             message: daysLeft === 0
                 ? "Expires today"
                 : "Expires tomorrow",
             colour: "expiry-red"
         };
+
     }
 
     if (daysLeft <= 7) {
+
         return {
             message: `Expires in ${daysLeft} days`,
             colour: "expiry-yellow"
         };
+
     }
 
     return {
         message: `Expires in ${daysLeft} days`,
         colour: "expiry-green"
     };
-}
-            // Load supermarket listings
-            function loadListings(location) {
 
-                fetch(`http://127.0.0.1:8000/listings/${location}`)
-
-                    .then(response => response.json())
-
-                    .then(listings => {
-
-                        // 1. Filter by selected product
-                        let matchingListings = listings.filter(listing =>
-                            listing.product_name === selectedProduct[1]
-                        );
-
-                        // 2. Calculate actual price
-                        matchingListings.forEach(listing => {
-
-                            listing.actualPrice =
-                                Number(listing.price) *
-                                (1 - Number(listing.discount_percent) / 100);
-
-                        });
-
-                        // 3. Group batches by supermarket
-                        let supermarketGroups = {};
-
-                        matchingListings.forEach(listing => {
-
-                            let supermarket = listing.supermarket;
-
-                            if (!supermarketGroups[supermarket]) {
-                                supermarketGroups[supermarket] = [];
-                            }
-
-                            supermarketGroups[supermarket].push(listing);
-
-                        });
-                        // Calculate total available quantity for each supermarket
-let supermarketTotals = {};
-
-Object.entries(supermarketGroups).forEach(([supermarket, batches]) => {
-
-    let totalQuantity = batches.reduce((total, batch) => {
-        return total + Number(batch.quantity);
-    }, 0);
-
-    supermarketTotals[supermarket] = totalQuantity;
-
-});
-
-
-                        // 4. Clear previous results
-                        listingResults.innerHTML = "";
-
-                        if (matchingListings.length === 0) {
-
-    listingResults.innerHTML = `
-        <p class="empty-state">
-            No available stock at this location.
-            Try another location to compare available batches.
-        </p>
-    `;
-
-    return;
 }
 
-                        // 5. Find cheapest price overall
-                        let allPrices = matchingListings.map(listing =>
-                            listing.actualPrice
-                        );
 
-                        let cheapestPrice = allPrices.length > 0
-                            ? Math.min(...allPrices)
-                            : null;
+// Set up customer favourites
+async function setupFavouriteButton(favoriteButton) {
 
-                        // 6. Sort supermarkets by cheapest batch
-                        let sortedSupermarkets =
-                            Object.entries(supermarketGroups).sort((a, b) => {
+    const userData = localStorage.getItem("user");
+    const currentUser = userData ? JSON.parse(userData) : null;
+    const token = localStorage.getItem("access_token");
 
-                                let cheapestA = Math.min(
-                                    ...a[1].map(batch => batch.actualPrice)
-                                );
+    if (currentUser && currentUser.role !== "customer") {
 
-                                let cheapestB = Math.min(
-                                    ...b[1].map(batch => batch.actualPrice)
-                                );
+        favoriteButton.style.display = "none";
+        return;
 
-                                return cheapestA - cheapestB;
+    }
 
-                            });
-// 7. Display results based on selected sorting option
+    if (token && currentUser && currentUser.role === "customer") {
 
-let sortOption = sortSelect.value;
+        try {
 
+            const response = await fetch(`${API_BASE_URL}/favorites`, {
 
-// DEFAULT VIEW: Show separate supermarket cards
-if (sortOption === "default") {
-
-    sortedSupermarkets.forEach(([supermarket, batches]) => {
-
-        let cheapestBatch = batches.reduce((cheapest, current) =>
-            current.actualPrice < cheapest.actualPrice
-                ? current
-                : cheapest
-        );
-
-        let isCheapestSupermarket =
-            cheapestBatch.actualPrice === cheapestPrice;
-
-        // Sort batches by expiry date (soonest first)
-        batches.sort((a, b) =>
-            new Date(a.expiry_date) - new Date(b.expiry_date)
-        );
-
-        listingResults.innerHTML += `
-
-            <div class="listing-card">
-
-                <h3>${supermarket}</h3>
-                <p class="total-quantity">
-    Available stock: ${supermarketTotals[supermarket]} packs
-</p>
-                <p>
-                    Best available price:
-                    <strong>
-                        $${cheapestBatch.actualPrice.toFixed(2)}
-                    </strong>
-                </p>
-
-                ${isCheapestSupermarket
-                    ? "<span class='cheapest-label'>CHEAPEST</span>"
-                    : ""
+                headers: {
+                    "Authorization": `Bearer ${token}`
                 }
 
-                <hr>
+            });
 
-                <h4>Available expiry dates</h4>
+            if (response.ok) {
 
-                ${batches.map(batch => `
+                const favorites = await response.json();
 
-                    <div class="batch-info">
+                const alreadySaved = favorites.some(favorite =>
+                    Number(favorite.product_id) === Number(selectedProduct[0])
+                );
 
-                        <p>
-    <strong>${formatExpiryDate(batch.expiry_date)}</strong>
-</p>
+                if (alreadySaved) {
 
-<p class="expiry-message ${getExpiryMessage(batch.expiry_date).colour}">
-    ${getExpiryMessage(batch.expiry_date).message}
-</p>
+                    favoriteButton.textContent = "Already in Favourites";
+                    favoriteButton.classList.add("saved");
+                    favoriteButton.disabled = true;
 
-                        <p>Quantity: ${batch.quantity} packs</p>
+                }
 
-                        ${batch.discount_percent > 0 ? `
-                            <p>
-                                <s>$${Number(batch.price).toFixed(2)}</s>
-                                <strong>$${batch.actualPrice.toFixed(2)}</strong>
-                            </p>
-                            <p>${batch.discount_percent}% OFF</p>
-                        ` : `
-                            <p>Regular price: $${Number(batch.price).toFixed(2)}</p>
-                        `}
+            }
 
-                    </div>
+        } catch (error) {
 
-                `).join("")}
+            console.error("Unable to check favourites:", error);
 
-            </div>
-
-        `;
-
-    });
-
-}
-
-
-// SORTED VIEW: Combine batches from all supermarkets
-else {
-
-    // Make a separate copy so we don't change the original array
-    let sortedBatches = [...matchingListings];
-
-    // Sort all batches together
-    sortedBatches.sort((a, b) => {
-
-        if (sortOption === "expiry-asc") {
-            return new Date(a.expiry_date) - new Date(b.expiry_date);
         }
 
-        if (sortOption === "expiry-desc") {
-            return new Date(b.expiry_date) - new Date(a.expiry_date);
+    }
+
+
+    favoriteButton.addEventListener("click", async function(event) {
+
+        event.stopPropagation();
+
+        if (!token || !currentUser) {
+
+            window.location.href = "login-role.html";
+            return;
+
         }
 
-        if (sortOption === "price-asc") {
-            return a.actualPrice - b.actualPrice;
-        }
+        favoriteButton.disabled = true;
+        favoriteButton.textContent = "Saving...";
 
-        return 0;
+        try {
 
-    });
-    // Display one combined list
-    listingResults.innerHTML = `
+            const response = await fetch(`${API_BASE_URL}/favorites`, {
 
-        <div class="listing-card">
+                method: "POST",
 
-            <h3>All Available Batches</h3>
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
 
-            <p>Results across all supermarkets</p>
-
-            ${sortedBatches.map(batch => `
-                <div class="batch-info">
-                    <h4>${batch.supermarket}</h4>     
-                    <p>
-                        <strong>${formatExpiryDate(batch.expiry_date)}</strong>
-                    </p>
-
-<p class="expiry-message ${getExpiryMessage(batch.expiry_date).colour}">
-    ${getExpiryMessage(batch.expiry_date).message}
-</p>
-
-                    <p>Quantity: ${batch.quantity} packs</p>
-
-                    ${batch.discount_percent > 0 ? `
-                        <p>
-                            <s>$${Number(batch.price).toFixed(2)}</s>
-                            <strong>$${batch.actualPrice.toFixed(2)}</strong>
-                        </p>
-                        <p>${batch.discount_percent}% OFF</p>
-                    ` : `
-                        <p>Price: $${Number(batch.price).toFixed(2)}</p>
-                    `}
-
-                    ${batch.actualPrice === cheapestPrice
-                        ? "<span class='cheapest-label'>LOWEST PRICE</span>"
-                        : ""
-                    }
-
-                </div>
-
-            `).join("")}
-
-        </div>
-
-    `;
-
-}
-
-                        // 8. Show message if no stock is available
-                        if (matchingListings.length === 0) {
-
-                            listingResults.innerHTML =
-                                "<p>No available stock at this location.</p>";
-
-                        }
-
-                    });
-
-            } // End of loadListings()
-
-
-            // Load listings when page opens
-            loadListings(locationSelect.value);
-
-
-            // Reload listings when location changes
-            locationSelect.addEventListener("change", function() {
-
-                loadListings(locationSelect.value);
+                body: JSON.stringify({
+                    product_id: selectedProduct[0]
+                })
 
             });
-            // Reload listings when sorting changes
-sortSelect.addEventListener("change", function() {
 
-    loadListings(locationSelect.value);
+            const result = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.detail || "Unable to save favourite."
+                );
+
+            }
+
+            if (
+                result.message &&
+                result.message.toLowerCase().includes("already")
+            ) {
+
+                favoriteButton.textContent = "Already in Favourites";
+
+            } else {
+
+                favoriteButton.textContent = "Saved";
+
+            }
+
+            favoriteButton.classList.add("saved");
+
+        } catch (error) {
+
+            favoriteButton.textContent = "Add to Favourites";
+            favoriteButton.disabled = false;
+
+            alert(error.message);
+
+        }
+
+    });
+
+}
+
+
+// Safely display one inventory batch
+function createBatchInfo(batch, showLocation) {
+
+    const container = document.createElement("div");
+    container.className = "batch-info";
+
+    if (showLocation) {
+
+        container.appendChild(
+            createTextElement(
+                "p",
+                "Location: " + batch.location
+            )
+        );
+
+    }
+
+    const expiryParagraph = document.createElement("p");
+
+    expiryParagraph.appendChild(
+        createTextElement(
+            "strong",
+            formatExpiryDate(batch.expiry_date)
+        )
+    );
+
+    container.appendChild(expiryParagraph);
+
+    const expiryStatus = getExpiryMessage(batch.expiry_date);
+
+    container.appendChild(
+        createTextElement(
+            "p",
+            expiryStatus.message,
+            `expiry-message ${expiryStatus.colour}`
+        )
+    );
+
+    container.appendChild(
+        createTextElement(
+            "p",
+            `Quantity: ${batch.quantity} packs`
+        )
+    );
+
+
+    const price = Number(batch.price);
+    const actualPrice = Number(batch.actualPrice);
+    const discount = Number(batch.discount_percent);
+
+    if (discount > 0) {
+
+        const priceParagraph = document.createElement("p");
+
+        const originalPrice = createTextElement(
+            "s",
+            `$${price.toFixed(2)}`
+        );
+
+        const discountedPrice = createTextElement(
+            "strong",
+            `$${actualPrice.toFixed(2)}`
+        );
+
+        priceParagraph.appendChild(originalPrice);
+        priceParagraph.appendChild(
+            document.createTextNode(" ")
+        );
+        priceParagraph.appendChild(discountedPrice);
+
+        container.appendChild(priceParagraph);
+
+        container.appendChild(
+            createTextElement("p", `${discount}% OFF`)
+        );
+
+    } else {
+
+        container.appendChild(
+            createTextElement(
+                "p",
+                `Regular price: $${price.toFixed(2)}`
+            )
+        );
+
+    }
+
+    return container;
+
+}
+
+
+// Load supermarket listings
+async function loadListings(location) {
+
+    try {
+
+        let endpoint;
+
+        if (location === "All") {
+
+            endpoint = `${API_BASE_URL}/listings`;
+
+        } else {
+
+            endpoint =
+                `${API_BASE_URL}/listings/${encodeURIComponent(location)}`;
+
+        }
+
+        const response = await fetch(endpoint);
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Listings API returned HTTP ${response.status}`
+            );
+
+        }
+
+        const listings = await response.json();
+
+
+        // Find batches belonging to the selected product
+        const matchingListings = listings.filter(listing =>
+            listing.product_name === selectedProduct[1]
+        );
+
+
+        // Calculate actual prices after discounts
+        matchingListings.forEach(listing => {
+
+            listing.actualPrice =
+                Number(listing.price) *
+                (1 - Number(listing.discount_percent) / 100);
+
+        });
+
+
+        // Group batches by supermarket
+        const supermarketGroups = {};
+
+        matchingListings.forEach(listing => {
+
+            const supermarket = listing.supermarket;
+
+            if (!supermarketGroups[supermarket]) {
+
+                supermarketGroups[supermarket] = [];
+
+            }
+
+            supermarketGroups[supermarket].push(listing);
+
+        });
+
+
+        // Calculate available quantity per supermarket
+        const supermarketTotals = {};
+
+        Object.entries(supermarketGroups).forEach(
+            ([supermarket, batches]) => {
+
+                supermarketTotals[supermarket] = batches.reduce(
+                    (total, batch) =>
+                        total + Number(batch.quantity),
+                    0
+                );
+
+            }
+        );
+
+
+        listingResults.replaceChildren();
+
+
+        if (matchingListings.length === 0) {
+
+            listingResults.appendChild(
+                createTextElement(
+                    "p",
+                    "No available stock at this location. Try another location to compare available batches.",
+                    "empty-state"
+                )
+            );
+
+            return;
+
+        }
+
+
+        // Find cheapest available price
+        const cheapestPrice = Math.min(
+            ...matchingListings.map(listing => listing.actualPrice)
+        );
+
+
+        // Sort supermarkets by their cheapest batch
+        const sortedSupermarkets =
+            Object.entries(supermarketGroups).sort((a, b) => {
+
+                const cheapestA = Math.min(
+                    ...a[1].map(batch => batch.actualPrice)
+                );
+
+                const cheapestB = Math.min(
+                    ...b[1].map(batch => batch.actualPrice)
+                );
+
+                return cheapestA - cheapestB;
+
+            });
+
+
+        const sortOption = sortSelect.value;
+        const showLocation = location === "All";
+
+
+        // DEFAULT VIEW: Separate supermarket cards
+        if (sortOption === "default") {
+
+            sortedSupermarkets.forEach(([supermarket, batches]) => {
+
+                const cheapestBatch = batches.reduce(
+                    (cheapest, current) =>
+                        current.actualPrice < cheapest.actualPrice
+                            ? current
+                            : cheapest
+                );
+
+                const isCheapestSupermarket =
+                    cheapestBatch.actualPrice === cheapestPrice;
+
+
+                // Sort batches by earliest expiry first
+                batches.sort((a, b) =>
+                    new Date(a.expiry_date) -
+                    new Date(b.expiry_date)
+                );
+
+
+                const card = document.createElement("div");
+                card.className = "listing-card";
+
+                card.appendChild(
+                    createTextElement("h3", supermarket)
+                );
+
+                card.appendChild(
+                    createTextElement(
+                        "p",
+                        `Available stock: ${supermarketTotals[supermarket]} packs`,
+                        "total-quantity"
+                    )
+                );
+
+
+                const bestPrice = document.createElement("p");
+
+                bestPrice.appendChild(
+                    document.createTextNode("Best available price: ")
+                );
+
+                bestPrice.appendChild(
+                    createTextElement(
+                        "strong",
+                        `$${cheapestBatch.actualPrice.toFixed(2)}`
+                    )
+                );
+
+                card.appendChild(bestPrice);
+
+
+                if (isCheapestSupermarket) {
+
+                    card.appendChild(
+                        createTextElement(
+                            "span",
+                            "CHEAPEST",
+                            "cheapest-label"
+                        )
+                    );
+
+                }
+
+
+                card.appendChild(document.createElement("hr"));
+
+                card.appendChild(
+                    createTextElement("h4", "Available expiry dates")
+                );
+
+
+                batches.forEach(batch => {
+
+                    card.appendChild(
+                        createBatchInfo(batch, showLocation)
+                    );
+
+                });
+
+                listingResults.appendChild(card);
+
+            });
+
+        }
+
+
+        // SORTED VIEW: Combine all supermarket batches
+        else {
+
+            const sortedBatches = [...matchingListings];
+
+            sortedBatches.sort((a, b) => {
+
+                if (sortOption === "expiry-asc") {
+
+                    return new Date(a.expiry_date) -
+                        new Date(b.expiry_date);
+
+                }
+
+                if (sortOption === "expiry-desc") {
+
+                    return new Date(b.expiry_date) -
+                        new Date(a.expiry_date);
+
+                }
+
+                if (sortOption === "price-asc") {
+
+                    return a.actualPrice - b.actualPrice;
+
+                }
+
+                return 0;
+
+            });
+
+
+            const card = document.createElement("div");
+            card.className = "listing-card";
+
+            card.appendChild(
+                createTextElement("h3", "All Available Batches")
+            );
+
+            card.appendChild(
+                createTextElement(
+                    "p",
+                    showLocation
+                        ? "Results across Hougang, Sengkang and Serangoon"
+                        : "Results at " + location
+                )
+            );
+
+
+            sortedBatches.forEach(batch => {
+
+                card.appendChild(
+                    createTextElement("h4", batch.supermarket)
+                );
+
+                const batchInfo = createBatchInfo(
+                    batch,
+                    showLocation
+                );
+
+                card.appendChild(batchInfo);
+
+
+                if (batch.actualPrice === cheapestPrice) {
+
+                    card.appendChild(
+                        createTextElement(
+                            "span",
+                            "LOWEST PRICE",
+                            "cheapest-label"
+                        )
+                    );
+
+                }
+
+            });
+
+            listingResults.appendChild(card);
+
+        }
+
+    } catch (error) {
+
+        console.error("Unable to load listings:", error);
+
+        listingResults.replaceChildren(
+            createTextElement(
+                "p",
+                "Unable to load supermarket listings. Please try again.",
+                "empty-state"
+            )
+        );
+
+    }
+
+}
+
+
+// Load product information
+async function loadProduct() {
+
+    try {
+
+        if (!productId || !Number.isInteger(Number(productId))) {
+
+            productDetails.textContent = "Invalid product ID.";
+            return;
+
+        }
+
+        const response = await fetch(
+            `${API_BASE_URL}/products?limit=100`
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Products API returned HTTP ${response.status}`
+            );
+
+        }
+
+        const products = await response.json();
+
+        selectedProduct = products.find(product =>
+            Number(product[0]) === Number(productId)
+        );
+
+
+        if (!selectedProduct) {
+
+            productDetails.textContent = "Product not found.";
+            return;
+
+        }
+
+
+        const favoriteButton =
+            displayProductDetails(selectedProduct);
+
+        await setupFavouriteButton(favoriteButton);
+
+        await loadListings(locationSelect.value);
+
+    } catch (error) {
+
+        console.error("Unable to load product:", error);
+
+        productDetails.textContent =
+            "Unable to load product details. Please try again.";
+
+    }
+
+}
+
+
+// Reload when location changes
+locationSelect.addEventListener("change", function() {
+
+    if (selectedProduct) {
+
+        loadListings(locationSelect.value);
+
+    }
 
 });
 
-        }); // End of products fetch
+
+// Reload when sorting changes
+sortSelect.addEventListener("change", function() {
+
+    if (selectedProduct) {
+
+        loadListings(locationSelect.value);
+
+    }
+
+});
+
+
+// Start page
+loadProduct();
 
 </script>
 
 </body>
-
 </html>

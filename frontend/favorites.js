@@ -1,6 +1,4 @@
 
-const API_URL = "http://127.0.0.1:8000";
-
 const favoritesList = document.getElementById("favoritesList");
 const favoritesMessage = document.getElementById("favoritesMessage");
 
@@ -45,7 +43,7 @@ async function loadFavorites() {
 
     try {
 
-        const response = await fetch(`${API_URL}/favorites`, {
+        const response = await fetch(`${API_BASE_URL}/favorites`, {
             headers: {
                 "Authorization": `Bearer ${token}`
             }
@@ -122,7 +120,7 @@ async function removeFavorite(productId) {
     try {
 
         const response = await fetch(
-            `${API_URL}/favorites/${encodeURIComponent(productId)}`,
+            `${API_BASE_URL}/favorites/${encodeURIComponent(productId)}`,
             {
                 method: "DELETE",
                 headers: {

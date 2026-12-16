@@ -21,6 +21,16 @@ The application allows users to compare product prices across FairPrice, Cold St
 Beyond consumer features, zSaverX includes inventory management capabilities for employees, customer-submitted expiry reports, role-based access control and audit logging.
 
 The project was developed to explore how web applications, backend APIs, relational databases and cloud infrastructure can work together to solve a practical everyday problem.
+
+### Demo Data and Expiry Dates
+
+zSaverX currently uses simulated inventory data for demonstration purposes. Expiry dates are generated dynamically using relative day offsets rather than representing verified, fixed expiry dates from actual supermarket inventory.
+
+This approach keeps the demonstration data relevant whenever the project is viewed, regardless of when it is accessed.
+
+**Important:** The expiry information is illustrative and should not be treated as verified product expiry information or used to make real purchasing decisions.
+
+For a production deployment, the inventory model would need to use actual fixed expiry dates supplied and verified by the relevant stores.
 ## Features
 
 ### Customer Features

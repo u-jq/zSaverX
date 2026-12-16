@@ -1,6 +1,4 @@
 
-const API_URL = "http://127.0.0.1:8000";
-
 const searchBox = document.getElementById("productSearch");
 const searchButton = document.getElementById("searchButton");
 const searchMessage = document.getElementById("searchMessage");
@@ -61,7 +59,7 @@ async function getCustomerFavorites() {
     if (!token) return [];
 
     try {
-        const response = await fetch(`${API_URL}/favorites`, {
+        const response = await fetch(`${API_BASE_URL}/favorites`, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -126,7 +124,7 @@ function createFavoriteButton(productId, currentUser, favoritesPromise) {
         button.textContent = "Saving...";
 
         try {
-            const response = await fetch(`${API_URL}/favorites`, {
+            const response = await fetch(`${API_BASE_URL}/favorites`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -705,7 +703,7 @@ function sortListings(listings, sortOption) {
 
 async function getProducts() {
     try {
-        const response = await fetch(`${API_URL}/products?limit=100`);
+        const response = await fetch(`${API_BASE_URL}/products?limit=100`);
 
         if (!response.ok) {
             throw new Error("Unable to retrieve products.");
@@ -721,7 +719,7 @@ async function getProducts() {
 
         // Load all inventory listings for the deals section.
         try {
-            const listingsResponse = await fetch(`${API_URL}/listings`);
+            const listingsResponse = await fetch(`${API_BASE_URL}/listings`);
 
             if (!listingsResponse.ok) {
                 throw new Error("Unable to retrieve inventory listings.");

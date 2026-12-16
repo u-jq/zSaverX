@@ -33,7 +33,7 @@ try {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:8000/expiry-reports/my-reports",
+            `${API_BASE_URL}/expiry-reports/my-reports`,
             {
                 headers: {
                     "Authorization": `Bearer ${token}`

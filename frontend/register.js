@@ -1,6 +1,4 @@
 
-const API_URL = "http://127.0.0.1:8000";
-
 const registerForm = document.getElementById("registerForm");
 const registerMessage = document.getElementById("registerMessage");
 
@@ -45,7 +43,7 @@ registerForm.addEventListener("submit", async function(event) {
     registerMessage.textContent = "Creating your account...";
 
     try {
-        const response = await fetch(`${API_URL}/auth/register`, {
+        const response = await fetch(`${API_BASE_URL}/auth/register`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

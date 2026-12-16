@@ -1,6 +1,4 @@
 
-const API_URL = "http://127.0.0.1:8000";
-
 const reportsList = document.getElementById("employeeReportsList");
 const reportsMessage = document.getElementById("reportsMessage");
 
@@ -33,7 +31,7 @@ async function loadEmployeeReports() {
 
     try {
         const response = await fetch(
-            `${API_URL}/employee/expiry-reports`,
+            `${API_BASE_URL}/employee/expiry-reports`,
             {
                 headers: {
                     "Authorization": `Bearer ${token}`
@@ -204,7 +202,7 @@ async function reviewReport(reportId, action, selectedBatchId, reviewNotes) {
     try {
 
         const response = await fetch(
-            `${API_URL}/employee/expiry-reports/${reportId}/review`,
+            `${API_BASE_URL}/employee/expiry-reports/${reportId}/review`,
             {
                 method: "POST",
 

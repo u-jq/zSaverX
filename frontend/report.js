@@ -1,6 +1,4 @@
 
-const REPORT_API_URL = "http://127.0.0.1:8000";
-
 const reportForm = document.getElementById("reportForm");
 const productName = document.getElementById("productName");
 const supermarket = document.getElementById("supermarket");
@@ -21,7 +19,7 @@ async function loadBranchOptions() {
     try {
 
         const response = await fetch(
-            `${REPORT_API_URL}/report-branch-options`
+            `${API_BASE_URL}/report-branch-options`
         );
 
         if (!response.ok) {
@@ -149,7 +147,7 @@ reportForm.addEventListener("submit", async function (event) {
     try {
 
         const response = await fetch(
-            `${REPORT_API_URL}/expiry-reports`,
+            `${API_BASE_URL}/expiry-reports`,
             {
                 method: "POST",
 

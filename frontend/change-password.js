@@ -1,6 +1,4 @@
 
-const API_URL = "http://127.0.0.1:8000";
-
 const form = document.getElementById("changePasswordForm");
 const message = document.getElementById("passwordMessage");
 
@@ -36,7 +34,7 @@ form.addEventListener("submit", async function(event) {
     try {
 
         const response = await fetch(
-            `${API_URL}/auth/change-password`,
+            `${API_BASE_URL}/auth/change-password`,
             {
                 method: "PUT",
 

@@ -1,6 +1,4 @@
 
-const INVENTORY_API_URL = "http://127.0.0.1:8000";
-
 const inventoryList = document.getElementById("inventoryList");
 const inventoryMessage = document.getElementById("inventoryMessage");
 const inventoryBranch = document.getElementById("inventoryBranch");
@@ -96,7 +94,7 @@ async function loadInventory() {
 
     try {
         const response = await fetch(
-            `${INVENTORY_API_URL}/employee/inventory`,
+            `${API_BASE_URL}/employee/inventory`,
             {
                 method: "GET",
                 headers: {
@@ -333,7 +331,7 @@ function displayInventory(inventory) {
 
             try {
                 const response = await fetch(
-                    `${INVENTORY_API_URL}/employee/inventory/${encodeURIComponent(item.batch_id)}`,
+                    `${API_BASE_URL}/employee/inventory/${encodeURIComponent(item.batch_id)}`,
                     {
                         method: "PUT",
                         headers: {
