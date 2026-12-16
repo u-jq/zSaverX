@@ -4,40 +4,31 @@ const reportsMessage = document.getElementById("reportsMessage");
 
 async function loadMyReports() {
 
-    const token = localStorage.getItem("access_token");
-    const userData = localStorage.getItem("user");
-
-    // Check login
-    if (!token || !userData) {
-        window.location.href = "login-role.html";
-        return;
-    }
-
-    // Check customer role
-    let user;
-
-try {
-    user = JSON.parse(userData);
-} catch (error) {
-    localStorage.removeItem("access_token");
-    localStorage.removeItem("user");
-    window.location.href = "login-role.html";
-    return;
-}
-
-    if (user.role !== "customer") {
-        reportsList.textContent = "This page is for customers only.";
-        return;
-    }
-
+    // Check the actual backend session
     try {
+
+        const authResponse = await fetch(`${API_BASE_URL}/auth/me`, {
+            credentials: "include"
+        });
+
+        if (!authResponse.ok) {
+            window.location.href = "login-role.html";
+            return;
+        }
+
+        const authResult = await authResponse.json();
+        const user = authResult.user;
+
+        // Check customer role
+        if (!user || user.role !== "customer") {
+            reportsList.textContent = "This page is for customers only.";
+            return;
+        }
 
         const response = await fetch(
             `${API_BASE_URL}/expiry-reports/my-reports`,
             {
-                headers: {
-                    "Authorization": `Bearer ${token}`
-                }
+                credentials: "include"
             }
         );
 
@@ -58,6 +49,7 @@ try {
         }
 
         displayReports(reports);
+
     } catch (error) {
 
         reportsList.textContent = error.message;

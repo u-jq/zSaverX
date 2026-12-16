@@ -42,7 +42,6 @@ function getCurrentUser() {
     try {
         return JSON.parse(userData);
     } catch (error) {
-        localStorage.removeItem("access_token");
         localStorage.removeItem("user");
         return null;
     }
@@ -54,15 +53,10 @@ function getCurrentUser() {
 // =========================
 
 async function getCustomerFavorites() {
-    const token = localStorage.getItem("access_token");
-
-    if (!token) return [];
 
     try {
         const response = await fetch(`${API_BASE_URL}/favorites`, {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
+            credentials: "include"
         });
 
         if (!response.ok) return [];
@@ -79,21 +73,23 @@ async function getCustomerFavorites() {
 
 
 function createFavoriteButton(productId, currentUser, favoritesPromise) {
+
     if (currentUser && currentUser.role !== "customer") {
         return null;
     }
 
-    const token = localStorage.getItem("access_token");
     const button = document.createElement("button");
 
     button.classList.add("favorite-btn");
     button.textContent = "Add to Favourites";
 
-    if (token && currentUser) {
+    if (currentUser && currentUser.role === "customer") {
+
         button.disabled = true;
         button.textContent = "Checking...";
 
         favoritesPromise.then(favorites => {
+
             const alreadySaved = favorites.some(favorite =>
                 Number(favorite.product_id) === Number(productId)
             );
@@ -105,13 +101,15 @@ function createFavoriteButton(productId, currentUser, favoritesPromise) {
                 button.textContent = "Add to Favourites";
                 button.disabled = false;
             }
+
         });
     }
 
     button.addEventListener("click", async function(event) {
+
         event.stopPropagation();
 
-        if (!token || !currentUser) {
+        if (!currentUser) {
             window.location.href = "login-role.html";
             return;
         }
@@ -123,13 +121,26 @@ function createFavoriteButton(productId, currentUser, favoritesPromise) {
         button.disabled = true;
         button.textContent = "Saving...";
 
+                const csrfToken = sessionStorage.getItem("csrf_token");
+
+        if (!csrfToken) {
+            button.disabled = false;
+            button.textContent = "Add to Favourites";
+            alert("Your security token is missing. Please log in again.");
+            return;
+        }
+
         try {
+
             const response = await fetch(`${API_BASE_URL}/favorites`, {
                 method: "POST",
+                credentials: "include",
+
                 headers: {
                     "Content-Type": "application/json",
-                    Authorization: `Bearer ${token}`
+                    "X-CSRF-Token": csrfToken
                 },
+
                 body: JSON.stringify({
                     product_id: productId
                 })
@@ -155,8 +166,10 @@ function createFavoriteButton(productId, currentUser, favoritesPromise) {
             button.classList.add("saved");
 
         } catch (error) {
+
             button.textContent = "Add to Favourites";
             button.disabled = false;
+
             alert(error.message);
         }
     });
@@ -508,44 +521,43 @@ function displayNearExpiryDeals(listings) {
             listing.daysUntilExpiry <= expiryLimit
         );
 
-        
-        // Apply the selected sorting option to Near Expiry Deals.
+    // Apply the selected sorting option to Near Expiry Deals.
 
-        if (selectedSort === "price-low") {
+    if (selectedSort === "price-low") {
 
-            nearExpiryListings.sort((a, b) =>
-                getEffectivePrice(a) - getEffectivePrice(b)
-            );
+        nearExpiryListings.sort((a, b) =>
+            getEffectivePrice(a) - getEffectivePrice(b)
+        );
 
-        } else if (selectedSort === "price-high") {
+    } else if (selectedSort === "price-high") {
 
-            nearExpiryListings.sort((a, b) =>
-                getEffectivePrice(b) - getEffectivePrice(a)
-            );
+        nearExpiryListings.sort((a, b) =>
+            getEffectivePrice(b) - getEffectivePrice(a)
+        );
 
-        } else if (selectedSort === "expiry-early") {
+    } else if (selectedSort === "expiry-early") {
 
-            nearExpiryListings.sort((a, b) =>
-                getExpiryTimestamp(a.expiry_date) -
-                getExpiryTimestamp(b.expiry_date)
-            );
+        nearExpiryListings.sort((a, b) =>
+            getExpiryTimestamp(a.expiry_date) -
+            getExpiryTimestamp(b.expiry_date)
+        );
 
-        } else if (selectedSort === "expiry-late") {
+    } else if (selectedSort === "expiry-late") {
 
-            nearExpiryListings.sort((a, b) =>
-                getExpiryTimestamp(b.expiry_date) -
-                getExpiryTimestamp(a.expiry_date)
-            );
+        nearExpiryListings.sort((a, b) =>
+            getExpiryTimestamp(b.expiry_date) -
+            getExpiryTimestamp(a.expiry_date)
+        );
 
-        } else {
+    } else {
 
-            // Default: earliest expiry first.
-            nearExpiryListings.sort((a, b) =>
-                getExpiryTimestamp(a.expiry_date) -
-                getExpiryTimestamp(b.expiry_date)
-            );
+        // Default: earliest expiry first.
+        nearExpiryListings.sort((a, b) =>
+            getExpiryTimestamp(a.expiry_date) -
+            getExpiryTimestamp(b.expiry_date)
+        );
 
-        }
+    }
 
 
     if (nearExpiryListings.length === 0) {
@@ -656,6 +668,7 @@ function displayNearExpiryDeals(listings) {
         }
     }
 }
+
 
 // =========================
 // SORT LISTINGS
@@ -847,6 +860,7 @@ searchBox.addEventListener("keydown", function(event) {
 });
 
 searchBox.addEventListener("input", performSearch);
+
 dealsExpiryFilter.addEventListener("change", function() {
     showAllDeals = false;
     performSearch();
@@ -856,6 +870,7 @@ toggleDealsButton.addEventListener("click", function() {
     showAllDeals = !showAllDeals;
     performSearch();
 });
+
 
 // =========================
 // INITIALISE HOMEPAGE

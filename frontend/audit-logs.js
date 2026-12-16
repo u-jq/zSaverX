@@ -3,43 +3,40 @@ const auditLogsContainer = document.getElementById("auditLogsContainer");
 
 async function loadAuditLogs() {
 
-    const token = localStorage.getItem("access_token");
-    const userData = localStorage.getItem("user");
-
-    if (!token || !userData) {
-        window.location.href = "login-role.html";
-        return;
-    }
-
-    let user;
-
     try {
-        user = JSON.parse(userData);
-    } catch (error) {
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("user");
-        window.location.href = "login-role.html";
-        return;
-    }
 
-    // Check employee login
-    if (!user || user.role !== "employee") {
-        window.location.href = "login-role.html";
-        return;
-    }
-
-    try {
-        const response = await fetch(`${API_BASE_URL}/employee/audit-logs`, {
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
+        // Verify the actual employee session
+        const authResponse = await fetch(`${API_BASE_URL}/auth/me`, {
+            credentials: "include"
         });
 
-        if (response.status === 401 || response.status === 403) {
-            alert("Your session has expired. Please log in again.");
-            localStorage.removeItem("access_token");
-            localStorage.removeItem("user");
+        if (!authResponse.ok) {
             window.location.href = "login-role.html";
+            return;
+        }
+
+        const authResult = await authResponse.json();
+        const user = authResult.user;
+
+        if (!user || user.role !== "employee") {
+            window.location.href = "login-role.html";
+            return;
+        }
+
+        // Load audit logs using the HttpOnly cookie
+        const response = await fetch(`${API_BASE_URL}/employee/audit-logs`, {
+            credentials: "include"
+        });
+
+        if (response.status === 401) {
+            alert("Your session has expired. Please log in again.");
+            window.location.href = "login-role.html";
+            return;
+        }
+
+        if (response.status === 403) {
+            alert("You do not have permission to view these audit logs.");
+            window.location.href = "index.html";
             return;
         }
 
@@ -52,9 +49,12 @@ async function loadAuditLogs() {
         displayAuditLogs(result.audit_logs);
 
     } catch (error) {
+
         console.error("Error loading audit logs:", error);
+
         auditLogsContainer.textContent =
             "Unable to load audit logs. Please try again.";
+
     }
 }
 
@@ -114,7 +114,6 @@ function displayAuditLogs(logs) {
                 hour12: false
             });
 
-        // Header
         const header = document.createElement("div");
         header.className = "audit-log-header";
 
@@ -127,7 +126,6 @@ function displayAuditLogs(logs) {
         header.appendChild(heading);
         header.appendChild(batch);
 
-        // Audit log details
         const product = document.createElement("p");
         product.textContent = `Product: ${log.product_name ?? "N/A"}`;
 
@@ -140,7 +138,6 @@ function displayAuditLogs(logs) {
         const employee = document.createElement("p");
         employee.textContent = `Employee: ${log.username ?? "N/A"}`;
 
-        // Changes
         const changes = document.createElement("div");
         changes.className = "audit-log-changes";
 
@@ -153,12 +150,10 @@ function displayAuditLogs(logs) {
         changes.appendChild(quantity);
         changes.appendChild(expiry);
 
-        // Timestamp
         const date = document.createElement("p");
         date.className = "audit-log-date";
         date.textContent = formattedDate;
 
-        // Assemble card
         card.appendChild(header);
         card.appendChild(product);
         card.appendChild(supermarket);

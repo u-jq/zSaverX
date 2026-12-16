@@ -1,17 +1,18 @@
 
 import os
 import jwt
+import hmac
+import secrets
 
 from datetime import date, datetime, timedelta, timezone
 from pwdlib import PasswordHash
 
 from fastapi import Depends
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel, Field, EmailStr
 
 from psycopg.errors import UniqueViolation
 
-from fastapi import FastAPI, Query, HTTPException
+from fastapi import FastAPI, Query, HTTPException, Response
 from fastapi import Request
 
 from slowapi import Limiter, _rate_limit_exceeded_handler
@@ -57,11 +58,14 @@ if not JWT_SECRET_KEY or len(JWT_SECRET_KEY) < 32:
 
 JWT_ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
+AUTH_COOKIE_NAME = "zsaverx_access_token"
+
+AUTH_COOKIE_HTTPONLY = True
+AUTH_COOKIE_SECURE = False  # Local HTTP development only
+AUTH_COOKIE_SAMESITE = "lax"
+AUTH_COOKIE_PATH = "/"
 
 password_hasher = PasswordHash.recommended()
-
-security = HTTPBearer(auto_error=False)
-
 
 # =========================
 # AUTHENTICATION MODELS
@@ -214,18 +218,69 @@ def get_products(
 # AUTHENTICATION
 # =========================
 
-def get_current_user(
-    credentials: HTTPAuthorizationCredentials = Depends(security)
-):
+# =========================
+# CSRF PROTECTION
+# =========================
 
-    if credentials is None:
+@app.middleware("http")
+async def csrf_protection(request: Request, call_next):
+
+    # Only protect requests that can change data
+    if request.method in ("POST", "PUT", "PATCH", "DELETE"):
+
+        # Login and registration do not require an existing session
+        if request.url.path not in ("/auth/login", "/auth/register"):
+
+            token = request.cookies.get(AUTH_COOKIE_NAME)
+            csrf_header = request.headers.get("X-CSRF-Token")
+
+            if not token or not csrf_header:
+                return Response(
+                    content='{"detail":"CSRF validation failed."}',
+                    status_code=403,
+                    media_type="application/json"
+                )
+
+            try:
+                payload = jwt.decode(
+                    token,
+                    JWT_SECRET_KEY,
+                    algorithms=[JWT_ALGORITHM]
+                )
+
+                csrf_claim = payload.get("csrf")
+
+                if not csrf_claim or not hmac.compare_digest(
+                    csrf_claim,
+                    csrf_header
+                ):
+                    return Response(
+                        content='{"detail":"CSRF validation failed."}',
+                        status_code=403,
+                        media_type="application/json"
+                    )
+
+            except jwt.InvalidTokenError:
+                return Response(
+                    content='{"detail":"Invalid or expired login token."}',
+                    status_code=401,
+                    media_type="application/json"
+                )
+
+    return await call_next(request)
+
+def get_current_user(request: Request):
+
+    # Get JWT from the HttpOnly cookie
+    token = request.cookies.get(AUTH_COOKIE_NAME)
+
+    if not token:
         raise HTTPException(
             status_code=401,
             detail="Please log in first."
         )
 
-    token = credentials.credentials
-
+    # Validate the JWT
     try:
         payload = jwt.decode(
             token,
@@ -241,6 +296,7 @@ def get_current_user(
             detail="Invalid or expired login token."
         )
 
+    # Check that the user account still exists
     current_user = get_user_by_id(user_id)
 
     if current_user is None:
@@ -257,6 +313,28 @@ def get_current_user(
         "branch_id": current_user[4]
     }
 
+@app.get("/auth/me")
+def get_logged_in_user(
+    current_user: dict = Depends(get_current_user)
+):
+    return {
+        "user": current_user
+    }
+
+@app.post("/auth/logout")
+def logout_user(response: Response):
+
+    response.delete_cookie(
+        key=AUTH_COOKIE_NAME,
+        path=AUTH_COOKIE_PATH,
+        secure=AUTH_COOKIE_SECURE,
+        httponly=AUTH_COOKIE_HTTPONLY,
+        samesite=AUTH_COOKIE_SAMESITE
+    )
+
+    return {
+        "message": "Logged out successfully."
+    }
 
 def require_customer(
     current_user: dict = Depends(get_current_user)
@@ -590,9 +668,19 @@ def register_user(request: Request, user: RegisterRequest):
 # USER LOGIN
 # =========================
 
+
+# =========================
+# USER LOGIN
+# =========================
+
+
+# =========================
+# USER LOGIN
+# =========================
+
 @app.post("/auth/login")
 @limiter.limit("5/minute")
-def login_user(request: Request, user: LoginRequest):
+def login_user(request: Request, user: LoginRequest, response: Response):
 
     email = user.email.strip().lower()
 
@@ -615,26 +703,42 @@ def login_user(request: Request, user: LoginRequest):
             detail="Invalid email or password."
         )
 
+    # Generate a CSRF token
+    csrf_token = secrets.token_urlsafe(32)
+
+    # Generate the JWT containing the CSRF token
     access_token = jwt.encode(
         {
             "sub": str(existing_user[0]),
             "exp": datetime.now(timezone.utc)
-                   + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+                   + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
+            "csrf": csrf_token
         },
         JWT_SECRET_KEY,
         algorithm=JWT_ALGORITHM
     )
 
+    # Store JWT in an HttpOnly cookie
+    response.set_cookie(
+        key=AUTH_COOKIE_NAME,
+        value=access_token,
+        httponly=AUTH_COOKIE_HTTPONLY,
+        secure=AUTH_COOKIE_SECURE,
+        samesite=AUTH_COOKIE_SAMESITE,
+        path=AUTH_COOKIE_PATH,
+        max_age=ACCESS_TOKEN_EXPIRE_MINUTES * 60
+    )
+
+    # Return user details and CSRF token
     return {
-        "access_token": access_token,
-        "token_type": "bearer",
         "user": {
             "id": existing_user[0],
             "username": existing_user[1],
             "email": existing_user[2],
             "role": existing_user[4],
             "branch_id": existing_user[5]
-        }
+        },
+        "csrf_token": csrf_token
     }
 
 # =========================

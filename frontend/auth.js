@@ -1,73 +1,109 @@
 
 const authButtons = document.getElementById("authButtons");
 
-function updateNavigation() {
-
-    const token = localStorage.getItem("access_token");
-    const userData = localStorage.getItem("user");
+// Check the actual backend session using the HttpOnly cookie
+async function updateNavigation() {
 
     authButtons.replaceChildren();
 
-    // If nobody is logged in
-    if (!token || !userData) {
+    try {
+        const response = await fetch(`${API_BASE_URL}/auth/me`, {
+            method: "GET",
+            credentials: "include"
+        });
+
+        // No valid login session
+        if (!response.ok) {
+            localStorage.removeItem("user");
+            sessionStorage.removeItem("csrf_token");
+
+            addLink("Register", "register.html");
+            addLink("Login", "login-role.html");
+            return;
+        }
+
+        const data = await response.json();
+        const user = data.user;
+
+        // Keep user information temporarily for existing frontend features
+        localStorage.setItem("user", JSON.stringify(user));
+
+        // Customer navigation
+        if (user.role === "customer") {
+
+            addLink("Submit Product Report", "report.html");
+            addLink("My Favourites", "favorites.html");
+            addLink("Change Password", "change-password.html");
+
+        }
+
+        // Employee navigation
+        else if (user.role === "employee") {
+
+            addLink("Update Inventory", "inventory.html");
+            addLink("Review Product Reports", "review-reports.html");
+            addLink("Change Password", "change-password.html");
+
+        } else {
+
+            localStorage.removeItem("user");
+
+            addLink("Register", "register.html");
+            addLink("Login", "login-role.html");
+            return;
+        }
+
+        // Logout button
+        const logoutButton = document.createElement("button");
+
+        logoutButton.textContent = "Logout";
+        logoutButton.className = "auth-btn";
+
+        logoutButton.addEventListener("click", async function() {
+
+            try {
+
+                const csrfToken = sessionStorage.getItem("csrf_token");
+
+                if (!csrfToken) {
+                    alert("Your session security token is missing. Please log in again.");
+                    return;
+                }
+
+                const response = await fetch(`${API_BASE_URL}/auth/logout`, {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        "X-CSRF-Token": csrfToken
+                    }
+                });
+
+                if (!response.ok) {
+                    alert("Unable to log out. Please try again.");
+                    return;
+                }
+
+                localStorage.removeItem("user");
+                sessionStorage.removeItem("csrf_token");
+
+                window.location.href = "index.html";
+
+            } catch (error) {
+                console.error("Logout error:", error);
+                alert("Unable to contact the server. Please try again.");
+            }
+
+        });
+
+        authButtons.appendChild(logoutButton);
+
+    } catch (error) {
+
+        console.error("Session check failed:", error);
+
         addLink("Register", "register.html");
         addLink("Login", "login-role.html");
-        return;
     }
-
-    let user;
-
-    try {
-        user = JSON.parse(userData);
-    } catch (error) {
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("user");
-
-        window.location.href = "index.html";
-        return;
-    }
-
-    // Customer navigation
-    if (user.role === "customer") {
-
-        addLink("Submit Product Report", "report.html");
-        addLink("My Favourites", "favorites.html");
-        addLink("Change Password", "change-password.html");
-
-    }
-
-    // Employee navigation
-    else if (user.role === "employee") {
-
-        addLink("Update Inventory", "inventory.html");
-        addLink("Review Product Reports", "review-reports.html");
-        addLink("Change Password", "change-password.html");
-
-    } else {
-
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("user");
-
-        window.location.href = "index.html";
-        return;
-    }
-
-    // Logout button
-    const logoutButton = document.createElement("button");
-
-    logoutButton.textContent = "Logout";
-    logoutButton.className = "auth-btn";
-
-    logoutButton.addEventListener("click", function() {
-
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("user");
-
-        window.location.href = "index.html";
-
-    });
-
-    authButtons.appendChild(logoutButton);
 }
 
 // Safely create navigation links

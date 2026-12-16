@@ -6,13 +6,6 @@ form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    const token = localStorage.getItem("access_token");
-
-    if (!token) {
-        message.textContent = "Please log in first.";
-        return;
-    }
-
     const currentPassword =
         document.getElementById("currentPassword").value;
 
@@ -28,9 +21,19 @@ form.addEventListener("submit", async function(event) {
     }
 
     if (newPassword.length < 8) {
-    message.textContent = "Password must be at least 8 characters.";
-    return;
+        message.textContent = "Password must be at least 8 characters.";
+        return;
     }
+
+    // Get CSRF token
+    const csrfToken = sessionStorage.getItem("csrf_token");
+
+    if (!csrfToken) {
+        message.textContent =
+            "Your security token is missing. Please log in again.";
+        return;
+    }
+
     try {
 
         const response = await fetch(
@@ -38,9 +41,11 @@ form.addEventListener("submit", async function(event) {
             {
                 method: "PUT",
 
+                credentials: "include",
+
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
+                    "X-CSRF-Token": csrfToken
                 },
 
                 body: JSON.stringify({

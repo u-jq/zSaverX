@@ -8,38 +8,44 @@ const stockFilter = document.getElementById("stockFilter");
 
 let allInventory = [];
 
-const token = localStorage.getItem("access_token");
-const storedUser = localStorage.getItem("user");
-
-
-function checkEmployeeLogin() {
-    if (!token || !storedUser) {
-        window.location.href = "login-role.html";
-        return false;
-    }
-
-    let currentUser;
+async function checkEmployeeLogin() {
 
     try {
-        currentUser = JSON.parse(storedUser);
+
+        const response = await fetch(`${API_BASE_URL}/auth/me`, {
+            credentials: "include"
+        });
+
+        if (!response.ok) {
+            window.location.href = "login-role.html";
+            return false;
+        }
+
+        const result = await response.json();
+        const currentUser = result.user;
+
+        if (!currentUser || currentUser.role !== "employee") {
+            window.location.href = "index.html";
+            return false;
+        }
+
+        return true;
+
     } catch (error) {
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("user");
-        window.location.href = "login-role.html";
+
+        console.error("Employee session check failed:", error);
+
+        inventoryList.textContent =
+            "Unable to verify your login. Please refresh the page.";
+
         return false;
     }
-
-    if (!currentUser || currentUser.role !== "employee") {
-        window.location.href = "index.html";
-        return false;
-    }
-
-    return true;
 }
 
 
 // Update dashboard using currently filtered inventory
 function updateInventorySummary(inventory) {
+
     document.getElementById("totalBatches").textContent =
         inventory.length;
 
@@ -53,10 +59,12 @@ function updateInventorySummary(inventory) {
     sevenDaysLater.setDate(today.getDate() + 7);
 
     const expiringSoonCount = inventory.filter(item => {
+
         const expiryDate = new Date(item.expiry_date + "T00:00:00");
 
         return expiryDate >= today &&
                expiryDate <= sevenDaysLater;
+
     }).length;
 
     document.getElementById("expiringSoon").textContent =
@@ -65,8 +73,10 @@ function updateInventorySummary(inventory) {
 
 
 function showInventoryMessage(message, type) {
+
     inventoryMessage.textContent = message;
     inventoryMessage.className = "inventory-message " + type;
+
 }
 
 
@@ -86,6 +96,7 @@ stockFilter.addEventListener("change", () => {
 
 // Load inventory
 async function loadInventory() {
+
     inventoryList.replaceChildren();
 
     const loadingMessage = document.createElement("p");
@@ -93,13 +104,12 @@ async function loadInventory() {
     inventoryList.appendChild(loadingMessage);
 
     try {
+
         const response = await fetch(
             `${API_BASE_URL}/employee/inventory`,
             {
                 method: "GET",
-                headers: {
-                    "Authorization": `Bearer ${token}`
-                }
+                credentials: "include"
             }
         );
 
@@ -118,24 +128,31 @@ async function loadInventory() {
         allInventory = result.inventory;
 
         if (allInventory.length > 0) {
+
             inventoryBranch.textContent =
                 allInventory[0].supermarket + " - " +
                 allInventory[0].branch_name;
+
         } else {
+
             inventoryBranch.textContent = "No inventory found";
+
         }
 
         displayInventory(allInventory);
 
     } catch (error) {
+
         inventoryList.replaceChildren();
         inventoryList.textContent = error.message;
+
     }
 }
 
 
 // Display inventory
 function displayInventory(inventory) {
+
     inventoryList.replaceChildren();
 
     const searchText = inventorySearch.value.toLowerCase().trim();
@@ -166,6 +183,7 @@ function displayInventory(inventory) {
         }
 
         if (["7", "14", "21", "30"].includes(selectedExpiry)) {
+
             const deadline = new Date(today);
             deadline.setDate(today.getDate() + Number(selectedExpiry));
 
@@ -183,6 +201,7 @@ function displayInventory(inventory) {
         }
 
         return true;
+
     });
 
 
@@ -192,30 +211,38 @@ function displayInventory(inventory) {
 
     // Sorting
     if (selectedExpiry === "earliest") {
+
         filteredInventory.sort((a, b) =>
             new Date(a.expiry_date) - new Date(b.expiry_date)
         );
+
     }
 
     if (selectedExpiry === "latest") {
+
         filteredInventory.sort((a, b) =>
             new Date(b.expiry_date) - new Date(a.expiry_date)
         );
+
     }
 
 
     // Empty results
     if (filteredInventory.length === 0) {
+
         const emptyMessage = document.createElement("div");
         emptyMessage.className = "inventory-empty";
         emptyMessage.textContent = "No matching inventory found.";
+
         inventoryList.appendChild(emptyMessage);
         return;
+
     }
 
 
     // Inventory cards
     filteredInventory.forEach(item => {
+
         const card = document.createElement("div");
         card.className = "inventory-card";
 
@@ -289,6 +316,7 @@ function displayInventory(inventory) {
         saveButton.textContent = "Save Changes";
 
         saveButton.addEventListener("click", async () => {
+
             const quantity = quantityInput.value;
             const expiryDate = expiryInput.value;
             const discountPercent = discountInput.value;
@@ -298,18 +326,22 @@ function displayInventory(inventory) {
                 !Number.isSafeInteger(Number(quantity)) ||
                 Number(quantity) < 0
             ) {
+
                 showInventoryMessage(
                     "Please enter a valid quantity (zero or higher).",
                     "error"
                 );
+
                 return;
             }
 
             if (!expiryDate) {
+
                 showInventoryMessage(
                     "Please select an expiry date.",
                     "error"
                 );
+
                 return;
             }
 
@@ -319,10 +351,25 @@ function displayInventory(inventory) {
                 Number(discountPercent) < 0 ||
                 Number(discountPercent) > 100
             ) {
+
                 showInventoryMessage(
                     "Discount must be between 0 and 100%.",
                     "error"
                 );
+
+                return;
+            }
+
+            // Get CSRF token
+            const csrfToken = sessionStorage.getItem("csrf_token");
+
+            if (!csrfToken) {
+
+                showInventoryMessage(
+                    "Your security token is missing. Please log in again.",
+                    "error"
+                );
+
                 return;
             }
 
@@ -330,14 +377,19 @@ function displayInventory(inventory) {
             saveButton.textContent = "Saving...";
 
             try {
+
                 const response = await fetch(
                     `${API_BASE_URL}/employee/inventory/${encodeURIComponent(item.batch_id)}`,
                     {
                         method: "PUT",
+
+                        credentials: "include",
+
                         headers: {
                             "Content-Type": "application/json",
-                            "Authorization": `Bearer ${token}`
+                            "X-CSRF-Token": csrfToken
                         },
+
                         body: JSON.stringify({
                             quantity: Number(quantity),
                             expiry_date: expiryDate,
@@ -349,9 +401,11 @@ function displayInventory(inventory) {
                 const result = await response.json();
 
                 if (!response.ok) {
+
                     throw new Error(
                         result.detail || "Unable to update inventory."
                     );
+
                 }
 
                 showInventoryMessage(
@@ -362,19 +416,32 @@ function displayInventory(inventory) {
                 await loadInventory();
 
             } catch (error) {
+
                 showInventoryMessage(error.message, "error");
+
                 saveButton.disabled = false;
                 saveButton.textContent = "Save Changes";
+
             }
+
         });
 
         card.append(heading, meta, fields, saveButton);
         inventoryList.appendChild(card);
+
     });
+
 }
 
 
-// Start dashboard
-if (checkEmployeeLogin()) {
-    loadInventory();
+async function startInventoryDashboard() {
+
+    const isEmployee = await checkEmployeeLogin();
+
+    if (isEmployee) {
+        loadInventory();
+    }
+
 }
+
+startInventoryDashboard();

@@ -183,10 +183,26 @@ function getExpiryMessage(dateString) {
 // Set up customer favourites
 async function setupFavouriteButton(favoriteButton) {
 
-    const userData = localStorage.getItem("user");
-    const currentUser = userData ? JSON.parse(userData) : null;
-    const token = localStorage.getItem("access_token");
+    let currentUser = null;
 
+    try {
+
+        const sessionResponse = await fetch(`${API_BASE_URL}/auth/me`, {
+            credentials: "include"
+        });
+
+        if (sessionResponse.ok) {
+            const sessionData = await sessionResponse.json();
+            currentUser = sessionData.user;
+        }
+
+    } catch (error) {
+
+        console.error("Unable to check login session:", error);
+
+    }
+
+    // Hide the button for employees
     if (currentUser && currentUser.role !== "customer") {
 
         favoriteButton.style.display = "none";
@@ -194,16 +210,13 @@ async function setupFavouriteButton(favoriteButton) {
 
     }
 
-    if (token && currentUser && currentUser.role === "customer") {
+    // Check whether the customer has already saved this product
+    if (currentUser && currentUser.role === "customer") {
 
         try {
 
             const response = await fetch(`${API_BASE_URL}/favorites`, {
-
-                headers: {
-                    "Authorization": `Bearer ${token}`
-                }
-
+                credentials: "include"
             });
 
             if (response.ok) {
@@ -233,12 +246,23 @@ async function setupFavouriteButton(favoriteButton) {
     }
 
 
+    // Add product to favourites
     favoriteButton.addEventListener("click", async function(event) {
 
         event.stopPropagation();
 
-        if (!token || !currentUser) {
+        if (!currentUser || currentUser.role !== "customer") {
 
+            window.location.href = "login-role.html";
+            return;
+
+        }
+
+        const csrfToken = sessionStorage.getItem("csrf_token");
+
+        if (!csrfToken) {
+
+            alert("Your security token is missing. Please log in again.");
             window.location.href = "login-role.html";
             return;
 
@@ -253,9 +277,11 @@ async function setupFavouriteButton(favoriteButton) {
 
                 method: "POST",
 
+                credentials: "include",
+
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
+                    "X-CSRF-Token": csrfToken
                 },
 
                 body: JSON.stringify({
@@ -425,12 +451,9 @@ async function loadListings(location) {
 
         const listings = await response.json();
 
-
-        // Find batches belonging to the selected product
         const matchingListings = listings.filter(listing =>
             listing.product_name === selectedProduct[1]
         );
-
 
         // Calculate actual prices after discounts
         matchingListings.forEach(listing => {
@@ -441,7 +464,6 @@ async function loadListings(location) {
 
         });
 
-
         // Group batches by supermarket
         const supermarketGroups = {};
 
@@ -450,15 +472,12 @@ async function loadListings(location) {
             const supermarket = listing.supermarket;
 
             if (!supermarketGroups[supermarket]) {
-
                 supermarketGroups[supermarket] = [];
-
             }
 
             supermarketGroups[supermarket].push(listing);
 
         });
-
 
         // Calculate available quantity per supermarket
         const supermarketTotals = {};
@@ -475,9 +494,7 @@ async function loadListings(location) {
             }
         );
 
-
         listingResults.replaceChildren();
-
 
         if (matchingListings.length === 0) {
 
@@ -493,12 +510,10 @@ async function loadListings(location) {
 
         }
 
-
         // Find cheapest available price
         const cheapestPrice = Math.min(
             ...matchingListings.map(listing => listing.actualPrice)
         );
-
 
         // Sort supermarkets by their cheapest batch
         const sortedSupermarkets =
@@ -516,10 +531,8 @@ async function loadListings(location) {
 
             });
 
-
         const sortOption = sortSelect.value;
         const showLocation = location === "All";
-
 
         // DEFAULT VIEW: Separate supermarket cards
         if (sortOption === "default") {
@@ -536,13 +549,10 @@ async function loadListings(location) {
                 const isCheapestSupermarket =
                     cheapestBatch.actualPrice === cheapestPrice;
 
-
-                // Sort batches by earliest expiry first
                 batches.sort((a, b) =>
                     new Date(a.expiry_date) -
                     new Date(b.expiry_date)
                 );
-
 
                 const card = document.createElement("div");
                 card.className = "listing-card";
@@ -559,7 +569,6 @@ async function loadListings(location) {
                     )
                 );
 
-
                 const bestPrice = document.createElement("p");
 
                 bestPrice.appendChild(
@@ -575,7 +584,6 @@ async function loadListings(location) {
 
                 card.appendChild(bestPrice);
 
-
                 if (isCheapestSupermarket) {
 
                     card.appendChild(
@@ -588,13 +596,11 @@ async function loadListings(location) {
 
                 }
 
-
                 card.appendChild(document.createElement("hr"));
 
                 card.appendChild(
                     createTextElement("h4", "Available expiry dates")
                 );
-
 
                 batches.forEach(batch => {
 
@@ -609,7 +615,6 @@ async function loadListings(location) {
             });
 
         }
-
 
         // SORTED VIEW: Combine all supermarket batches
         else {
@@ -642,7 +647,6 @@ async function loadListings(location) {
 
             });
 
-
             const card = document.createElement("div");
             card.className = "listing-card";
 
@@ -659,7 +663,6 @@ async function loadListings(location) {
                 )
             );
 
-
             sortedBatches.forEach(batch => {
 
                 card.appendChild(
@@ -672,7 +675,6 @@ async function loadListings(location) {
                 );
 
                 card.appendChild(batchInfo);
-
 
                 if (batch.actualPrice === cheapestPrice) {
 
@@ -739,14 +741,12 @@ async function loadProduct() {
             Number(product[0]) === Number(productId)
         );
 
-
         if (!selectedProduct) {
 
             productDetails.textContent = "Product not found.";
             return;
 
         }
-
 
         const favoriteButton =
             displayProductDetails(selectedProduct);
@@ -771,9 +771,7 @@ async function loadProduct() {
 locationSelect.addEventListener("change", function() {
 
     if (selectedProduct) {
-
         loadListings(locationSelect.value);
-
     }
 
 });
@@ -783,9 +781,7 @@ locationSelect.addEventListener("change", function() {
 sortSelect.addEventListener("change", function() {
 
     if (selectedProduct) {
-
         loadListings(locationSelect.value);
-
     }
 
 });

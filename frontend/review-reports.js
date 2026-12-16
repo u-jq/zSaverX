@@ -4,38 +4,46 @@ const reportsMessage = document.getElementById("reportsMessage");
 
 async function loadEmployeeReports() {
 
-    const token = localStorage.getItem("access_token");
-    const userData = localStorage.getItem("user");
-
-    if (!token || !userData) {
-        window.location.href = "login-role.html";
-        return;
-    }
-
-    let user;
-
+    // Check the actual backend login session
     try {
-        user = JSON.parse(userData);
+
+        const sessionResponse = await fetch(`${API_BASE_URL}/auth/me`, {
+            credentials: "include"
+        });
+
+        if (!sessionResponse.ok) {
+            window.location.href = "login-role.html";
+            return;
+        }
+
+        const sessionData = await sessionResponse.json();
+        const user = sessionData.user;
+
+        if (!user || user.role !== "employee") {
+            reportsList.textContent = "Employees only.";
+            return;
+        }
+
     } catch (error) {
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("user");
 
-        window.location.href = "login-role.html";
+        console.error("Employee session check failed:", error);
+
+        reportsList.textContent =
+            "Unable to verify your login. Please refresh the page.";
+
+        reportsList.style.color = "#B42318";
         return;
+
     }
 
-    if (user.role !== "employee") {
-        reportsList.textContent = "Employees only.";
-        return;
-    }
 
+    // Load employee expiry reports using the HttpOnly cookie
     try {
+
         const response = await fetch(
             `${API_BASE_URL}/employee/expiry-reports`,
             {
-                headers: {
-                    "Authorization": `Bearer ${token}`
-                }
+                credentials: "include"
             }
         );
 
@@ -48,18 +56,23 @@ async function loadEmployeeReports() {
         displayReports(result.reports);
 
     } catch (error) {
+
         reportsList.textContent = error.message;
         reportsList.style.color = "#B42318";
+
     }
 }
+
 
 function displayReports(reports) {
 
     reportsList.replaceChildren();
 
     if (!Array.isArray(reports) || reports.length === 0) {
+
         reportsList.textContent = "No pending reports for your branch.";
         return;
+
     }
 
     reports.forEach(report => {
@@ -156,21 +169,25 @@ function displayReports(reports) {
         }
 
         approveButton.addEventListener("click", () => {
+
             reviewReport(
                 report.id,
                 "approve",
                 batchSelect.value,
                 ""
             );
+
         });
 
         rejectButton.addEventListener("click", () => {
+
             reviewReport(
                 report.id,
                 "reject",
                 null,
                 reasonInput.value.trim()
             );
+
         });
 
         buttonContainer.appendChild(approveButton);
@@ -183,20 +200,36 @@ function displayReports(reports) {
     });
 }
 
+
 async function reviewReport(reportId, action, selectedBatchId, reviewNotes) {
 
-    const token = localStorage.getItem("access_token");
-
     if (action === "approve" && !selectedBatchId) {
+
         reportsMessage.textContent = "Please select an inventory batch.";
         reportsMessage.style.color = "#B42318";
         return;
+
     }
 
     if (action === "reject" && !reviewNotes) {
+
         reportsMessage.textContent = "Please provide a rejection reason.";
         reportsMessage.style.color = "#B42318";
         return;
+
+    }
+
+    // Get CSRF token
+    const csrfToken = sessionStorage.getItem("csrf_token");
+
+    if (!csrfToken) {
+
+        reportsMessage.textContent =
+            "Your security token is missing. Please log in again.";
+
+        reportsMessage.style.color = "#B42318";
+        return;
+
     }
 
     try {
@@ -206,9 +239,11 @@ async function reviewReport(reportId, action, selectedBatchId, reviewNotes) {
             {
                 method: "POST",
 
+                credentials: "include",
+
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
+                    "X-CSRF-Token": csrfToken
                 },
 
                 body: JSON.stringify({
@@ -242,6 +277,7 @@ async function reviewReport(reportId, action, selectedBatchId, reviewNotes) {
     }
 }
 
+
 function formatDate(dateString) {
 
     if (!dateString) return "Not available";
@@ -250,5 +286,6 @@ function formatDate(dateString) {
         .toLocaleDateString("en-GB");
 
 }
+
 
 loadEmployeeReports();

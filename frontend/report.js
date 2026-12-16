@@ -11,6 +11,44 @@ let allBranches = [];
 
 
 // =========================
+// CHECK CUSTOMER SESSION
+// =========================
+
+async function checkCustomerSession() {
+
+    try {
+
+        const response = await fetch(`${API_BASE_URL}/auth/me`, {
+            credentials: "include"
+        });
+
+        if (!response.ok) {
+            window.location.href = "login-role.html";
+            return false;
+        }
+
+        const data = await response.json();
+
+        if (!data.user || data.user.role !== "customer") {
+            window.location.href = "index.html";
+            return false;
+        }
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Session check error:", error);
+
+        reportMessage.textContent =
+            "Unable to verify your login. Please refresh the page.";
+
+        return false;
+    }
+}
+
+
+// =========================
 // LOAD BRANCH OPTIONS
 // =========================
 
@@ -50,10 +88,8 @@ function updateBranchOptions() {
 
     const selectedSupermarket = supermarket.value;
 
-    // Clear existing options
-    branchName.innerHTML = "";
+    branchName.replaceChildren();
 
-    // No supermarket selected
     if (!selectedSupermarket) {
 
         const option = document.createElement("option");
@@ -66,19 +102,16 @@ function updateBranchOptions() {
         return;
     }
 
-    // Find branches belonging to selected supermarket
     const filteredBranches = allBranches.filter(branch =>
         branch.supermarket === selectedSupermarket
     );
 
-    // Add default option
     const defaultOption = document.createElement("option");
     defaultOption.value = "";
     defaultOption.textContent = "Select a branch";
 
     branchName.appendChild(defaultOption);
 
-    // Add matching branches
     filteredBranches.forEach(branch => {
 
         const option = document.createElement("option");
@@ -112,20 +145,20 @@ reportForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-    const token = localStorage.getItem("access_token");
-
-    if (!token) {
-
-        reportMessage.textContent =
-            "Please log in before submitting an expiry report.";
-
-        return;
-    }
-
     if (!supermarket.value || !branchName.value) {
 
         reportMessage.textContent =
             "Please select a supermarket and branch.";
+
+        return;
+    }
+
+    const csrfToken = sessionStorage.getItem("csrf_token");
+
+    if (!csrfToken) {
+
+        reportMessage.textContent =
+            "Your security token is missing. Please log in again.";
 
         return;
     }
@@ -151,9 +184,11 @@ reportForm.addEventListener("submit", async function (event) {
             {
                 method: "POST",
 
+                credentials: "include",
+
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
+                    "X-CSRF-Token": csrfToken
                 },
 
                 body: JSON.stringify(reportData)
@@ -172,10 +207,8 @@ reportForm.addEventListener("submit", async function (event) {
         reportMessage.textContent =
             `Report submitted successfully! Report ID: ${data.report.id}`;
 
-        // Reset form
         reportForm.reset();
 
-        // Reset branch dropdown
         updateBranchOptions();
 
     } catch (error) {
@@ -199,6 +232,12 @@ reportForm.addEventListener("submit", async function (event) {
 // =========================
 
 async function initialiseReportPage() {
+
+    const isCustomer = await checkCustomerSession();
+
+    if (!isCustomer) {
+        return;
+    }
 
     await loadBranchOptions();
 

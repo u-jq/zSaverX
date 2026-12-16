@@ -2,34 +2,36 @@
 const favoritesList = document.getElementById("favoritesList");
 const favoritesMessage = document.getElementById("favoritesMessage");
 
-const token = localStorage.getItem("access_token");
-const userData = localStorage.getItem("user");
-
-// Check customer login
-function checkCustomerLogin() {
-
-    if (!token || !userData) {
-        window.location.href = "login-role.html";
-        return;
-    }
-
-    let user;
+// Check the actual customer session
+async function checkCustomerLogin() {
 
     try {
-        user = JSON.parse(userData);
+
+        const response = await fetch(`${API_BASE_URL}/auth/me`, {
+            credentials: "include"
+        });
+
+        if (!response.ok) {
+            window.location.href = "login-role.html";
+            return;
+        }
+
+        const result = await response.json();
+        const user = result.user;
+
+        if (!user || user.role !== "customer") {
+            window.location.href = "index.html";
+            return;
+        }
+
+        loadFavorites();
+
     } catch (error) {
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("user");
-        window.location.href = "login-role.html";
-        return;
-    }
 
-    if (!user || user.role !== "customer") {
-        window.location.href = "index.html";
-        return;
-    }
+        console.error("Session check failed:", error);
+        favoritesList.textContent = "Unable to verify your login. Please try again.";
 
-    loadFavorites();
+    }
 }
 
 checkCustomerLogin();
@@ -44,9 +46,7 @@ async function loadFavorites() {
     try {
 
         const response = await fetch(`${API_BASE_URL}/favorites`, {
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
+            credentials: "include"
         });
 
         const result = await response.json();
@@ -119,12 +119,19 @@ async function removeFavorite(productId) {
 
     try {
 
+        const csrfToken = sessionStorage.getItem("csrf_token");
+
+        if (!csrfToken) {
+            throw new Error("Your security token is missing. Please log in again.");
+        }
+
         const response = await fetch(
             `${API_BASE_URL}/favorites/${encodeURIComponent(productId)}`,
             {
                 method: "DELETE",
+                credentials: "include",
                 headers: {
-                    "Authorization": `Bearer ${token}`
+                    "X-CSRF-Token": csrfToken
                 }
             }
         );
