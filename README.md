@@ -59,6 +59,26 @@ For a production deployment, the inventory model would need to use actual fixed 
 - Audit logging for important inventory operations.
 - REST API built with FastAPI.
 - PostgreSQL database for relational data storage.
+
+## Database Setup
+
+zSaverX uses PostgreSQL for data storage.
+
+The `database` folder contains the SQL files required to initialise the demo database:
+
+- `schema.sql` – Creates the database tables, relationships, indexes and database functions.
+- `seed.sql` – Populates the database with sample supermarket branches, products, listings and inventory batches.
+
+### Setup Order
+
+1. Create an empty PostgreSQL database named `zSaverX`.
+2. Execute `database/schema.sql` against the database to create its structure.
+3. Execute `database/seed.sql` against the same database to load the sample data.
+4. Configure the database connection variables in `expiry-finder/.env`.
+5. Start the FastAPI backend.
+
+**Important:** Do not execute both `schema.sql` and `user_features.sql`. The latter was an outdated alternative schema and has been removed from the repository.
+
 ## Technology Stack
 
 | Component | Technology | Purpose |
