@@ -614,11 +614,10 @@ def review_expiry_report(
             batch_id = report[2]
             reported_expiry_date = report[1]
 
-            # 2. Approval requires a valid existing batch
+            # 2. Approval requires the employee's selected existing batch
             if action == "approve":
 
-                if batch_id is None:
-                    batch_id = selected_batch_id
+                batch_id = selected_batch_id
 
                 if batch_id is None:
                     return {"error": "batch_required"}
