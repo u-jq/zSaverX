@@ -12,6 +12,9 @@ async function checkCustomerLogin() {
         });
 
         if (!response.ok) {
+
+            handleExpiredSession(response);
+
             window.location.href = "login-role.html";
             return;
         }
@@ -20,6 +23,7 @@ async function checkCustomerLogin() {
         const user = result.user;
 
         if (!user || user.role !== "customer") {
+            clearStoredSession();
             window.location.href = "index.html";
             return;
         }
@@ -29,7 +33,8 @@ async function checkCustomerLogin() {
     } catch (error) {
 
         console.error("Session check failed:", error);
-        favoritesList.textContent = "Unable to verify your login. Please try again.";
+        favoritesList.textContent =
+            "Unable to verify your login. Please try again.";
 
     }
 }
@@ -48,6 +53,11 @@ async function loadFavorites() {
         const response = await fetch(`${API_BASE_URL}/favorites`, {
             credentials: "include"
         });
+
+        if (handleExpiredSession(response)) {
+            window.location.href = "login-role.html";
+            return;
+        }
 
         const result = await response.json();
 
@@ -75,7 +85,8 @@ function displayFavorites(favorites) {
     favoritesList.replaceChildren();
 
     if (favorites.length === 0) {
-        favoritesList.textContent = "You haven't saved any favourites yet.";
+        favoritesList.textContent =
+            "You haven't saved any favourites yet.";
         return;
     }
 
@@ -122,7 +133,9 @@ async function removeFavorite(productId) {
         const csrfToken = sessionStorage.getItem("csrf_token");
 
         if (!csrfToken) {
-            throw new Error("Your security token is missing. Please log in again.");
+            clearStoredSession();
+            window.location.href = "login-role.html";
+            return;
         }
 
         const response = await fetch(
@@ -135,6 +148,11 @@ async function removeFavorite(productId) {
                 }
             }
         );
+
+        if (handleExpiredSession(response)) {
+            window.location.href = "login-role.html";
+            return;
+        }
 
         const result = await response.json();
 

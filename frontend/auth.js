@@ -14,8 +14,7 @@ async function updateNavigation() {
 
         // No valid login session
         if (!response.ok) {
-            localStorage.removeItem("user");
-            sessionStorage.removeItem("csrf_token");
+            handleExpiredSession(response);
 
             addLink("Register", "register.html");
             addLink("Login", "login-role.html");
@@ -25,29 +24,32 @@ async function updateNavigation() {
         const data = await response.json();
         const user = data.user;
 
+        if (!user) {
+            clearStoredSession();
+            addLink("Register", "register.html");
+            addLink("Login", "login-role.html");
+            return;
+        }
+
         // Keep user information temporarily for existing frontend features
         localStorage.setItem("user", JSON.stringify(user));
 
         // Customer navigation
         if (user.role === "customer") {
-
             addLink("Submit Product Report", "report.html");
             addLink("My Favourites", "favorites.html");
             addLink("Change Password", "change-password.html");
-
         }
 
         // Employee navigation
         else if (user.role === "employee") {
-
             addLink("Update Inventory", "inventory.html");
             addLink("Review Product Reports", "review-reports.html");
             addLink("Change Password", "change-password.html");
+        }
 
-        } else {
-
-            localStorage.removeItem("user");
-
+        else {
+            clearStoredSession();
             addLink("Register", "register.html");
             addLink("Login", "login-role.html");
             return;
@@ -62,15 +64,16 @@ async function updateNavigation() {
         logoutButton.addEventListener("click", async function() {
 
             try {
-
                 const csrfToken = sessionStorage.getItem("csrf_token");
 
                 if (!csrfToken) {
-                    alert("Your session security token is missing. Please log in again.");
+                    clearStoredSession();
+                    alert("Your session has expired. Please log in again.");
+                    window.location.href = "login-role.html";
                     return;
                 }
 
-                const response = await fetch(`${API_BASE_URL}/auth/logout`, {
+                const logoutResponse = await fetch(`${API_BASE_URL}/auth/logout`, {
                     method: "POST",
                     credentials: "include",
                     headers: {
@@ -78,14 +81,17 @@ async function updateNavigation() {
                     }
                 });
 
-                if (!response.ok) {
+                if (!logoutResponse.ok) {
+                    if (handleExpiredSession(logoutResponse)) {
+                        window.location.href = "login-role.html";
+                        return;
+                    }
+
                     alert("Unable to log out. Please try again.");
                     return;
                 }
 
-                localStorage.removeItem("user");
-                sessionStorage.removeItem("csrf_token");
-
+                clearStoredSession();
                 window.location.href = "index.html";
 
             } catch (error) {
@@ -98,7 +104,6 @@ async function updateNavigation() {
         authButtons.appendChild(logoutButton);
 
     } catch (error) {
-
         console.error("Session check failed:", error);
 
         addLink("Register", "register.html");

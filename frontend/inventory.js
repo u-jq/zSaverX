@@ -17,6 +17,7 @@ async function checkEmployeeLogin() {
         });
 
         if (!response.ok) {
+            handleExpiredSession(response);
             window.location.href = "login-role.html";
             return false;
         }
@@ -25,6 +26,7 @@ async function checkEmployeeLogin() {
         const currentUser = result.user;
 
         if (!currentUser || currentUser.role !== "employee") {
+            clearStoredSession();
             window.location.href = "index.html";
             return false;
         }
@@ -112,6 +114,11 @@ async function loadInventory() {
                 credentials: "include"
             }
         );
+
+        if (handleExpiredSession(response)) {
+            window.location.href = "login-role.html";
+            return;
+        }
 
         const result = await response.json();
 
@@ -364,12 +371,8 @@ function displayInventory(inventory) {
             const csrfToken = sessionStorage.getItem("csrf_token");
 
             if (!csrfToken) {
-
-                showInventoryMessage(
-                    "Your security token is missing. Please log in again.",
-                    "error"
-                );
-
+                clearStoredSession();
+                window.location.href = "login-role.html";
                 return;
             }
 
@@ -397,6 +400,11 @@ function displayInventory(inventory) {
                         })
                     }
                 );
+
+                if (handleExpiredSession(response)) {
+                    window.location.href = "login-role.html";
+                    return;
+                }
 
                 const result = await response.json();
 

@@ -179,9 +179,6 @@ def get_products(
 
     offset = (page - 1) * limit
 
-    connection = get_connection()
-    cursor = connection.cursor()
-
     query = "SELECT * FROM products WHERE 1=1"
     parameters = []
 
@@ -204,15 +201,12 @@ def get_products(
     query += " OFFSET %s"
     parameters.append(offset)
 
-    cursor.execute(query, parameters)
-
-    products = cursor.fetchall()
-
-    cursor.close()
-    connection.close()
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(query, parameters)
+            products = cursor.fetchall()
 
     return products
-
 
 # =========================
 # AUTHENTICATION
@@ -372,28 +366,23 @@ def add_product(
     current_user: dict = Depends(require_employee)
 ):
 
-    connection = get_connection()
-    cursor = connection.cursor()
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
 
-    cursor.execute(
-        """
-        INSERT INTO products (name, category, price)
-        VALUES (%s, %s, %s)
-        RETURNING id;
-        """,
-        (
-            new_product.name,
-            new_product.category,
-            new_product.price
-        )
-    )
+            cursor.execute(
+                """
+                INSERT INTO products (name, category, price)
+                VALUES (%s, %s, %s)
+                RETURNING id;
+                """,
+                (
+                    new_product.name,
+                    new_product.category,
+                    new_product.price
+                )
+            )
 
-    new_id = cursor.fetchone()[0]
-
-    connection.commit()
-
-    cursor.close()
-    connection.close()
+            new_id = cursor.fetchone()[0]
 
     return {
         "message": "Product added successfully!",
@@ -401,7 +390,6 @@ def add_product(
         "product": new_product,
         "added_by": current_user["username"]
     }
-
 
 # =========================
 # UPDATE PRODUCT
@@ -414,30 +402,25 @@ def update_product(
     current_user: dict = Depends(require_employee)
 ):
 
-    connection = get_connection()
-    cursor = connection.cursor()
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
 
-    cursor.execute(
-        """
-        UPDATE products
-        SET name = %s, category = %s, price = %s
-        WHERE id = %s
-        RETURNING id;
-        """,
-        (
-            updated_product.name,
-            updated_product.category,
-            updated_product.price,
-            product_id
-        )
-    )
+            cursor.execute(
+                """
+                UPDATE products
+                SET name = %s, category = %s, price = %s
+                WHERE id = %s
+                RETURNING id;
+                """,
+                (
+                    updated_product.name,
+                    updated_product.category,
+                    updated_product.price,
+                    product_id
+                )
+            )
 
-    result = cursor.fetchone()
-
-    connection.commit()
-
-    cursor.close()
-    connection.close()
+            result = cursor.fetchone()
 
     if result is None:
         raise HTTPException(
@@ -451,7 +434,6 @@ def update_product(
         "product": updated_product,
         "updated_by": current_user["username"]
     }
-
 
 # =========================
 # DEALS API
