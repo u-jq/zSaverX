@@ -55,7 +55,12 @@ For a production deployment, the inventory model would need to use actual fixed 
 - User authentication and role-based access control.
 - Backend-enforced customer and employee permissions.
 - Employee branch-level access restrictions.
-- Login rate limiting.
+- Rate limiting on registration (5 requests/hour).
+- Rate limiting on login (5 requests/minute).
+- Rate limiting on password changes (5 requests/hour).
+- Rate limiting on customer expiry report submissions (5 requests/hour).
+- IP-based rate limiting using SlowAPI.
+- In-memory rate-limit storage for the local demo environment.
 - Audit logging for important inventory operations.
 - REST API built with FastAPI.
 - PostgreSQL database for relational data storage.

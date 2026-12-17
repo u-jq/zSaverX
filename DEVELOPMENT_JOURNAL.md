@@ -629,11 +629,26 @@ Repeated login attempts could increase the risk of brute-force password guessing
 
 **Solution:**
 
-I implemented login rate limiting to restrict excessive login attempts. I also tested the protection and confirmed that the sixth consecutive request was rejected with an HTTP 429 response.
+I implemented rate limiting using SlowAPI to restrict repeated requests to sensitive endpoints.
+
+The configured limits are:
+
+- Registration: 5 requests per hour.
+- Login: 5 requests per minute.
+- Password changes: 5 requests per hour.
+- Customer expiry report submissions: 5 requests per hour.
+
+The rate limiter identifies requests using the client's IP address. I tested the login protection and confirmed that the sixth consecutive request was rejected with an HTTP 429 response.
+
+**Implementation limitation:**
+
+The current demo uses SlowAPI's default in-memory storage. This is suitable for the current single-instance portfolio deployment, but rate-limit counters are not shared between multiple backend instances and may reset when the backend restarts.
+
+For a future production deployment with multiple backend instances, I would consider using Redis as shared rate-limit storage.
 
 **Lesson learned:**
 
-Authentication endpoints need protections against repeated automated requests, not just correct password verification.
+Rate limiting helps protect sensitive endpoints against excessive automated requests. However, its effectiveness also depends on how requests are identified and where rate-limit counters are stored.
 
 ---
 
