@@ -587,6 +587,62 @@ The homepage and product detail pages eventually displayed correctly on my phone
 
 A website working on a developer's computer does not automatically mean it will work correctly on other devices. Testing across devices helps identify issues that may not be obvious during desktop development. I also learned the importance of checking frontend hosting and backend connectivity when testing a locally hosted application on a mobile device.
 
+### Bug 7: Handling Expired Authentication Sessions
+
+**Problem:**
+
+The application used JWT access tokens with a limited validity period. However, an expired or invalid session could leave outdated login information in the frontend, potentially causing protected API requests to fail.
+
+**Expected Behaviour:**
+
+When an access token expires or becomes invalid, the application should recognise the unauthenticated session, clear outdated frontend session information and prevent users from continuing to access protected functions.
+
+**Investigation and Solution:**
+
+I implemented a backend authentication check through the `/auth/me` endpoint and updated the frontend to handle HTTP 401 Unauthorized responses.
+
+The access token has a configured validity period of 60 minutes. When the backend rejects an expired or invalid session, the frontend clears the stored user information and CSRF token.
+
+**Testing and Outcome:**
+
+I temporarily reduced the token expiry period to one minute for testing. After logging in and waiting for the token to expire, I verified that the application recognised the expired session and handled it correctly.
+
+I restored the configured token expiry period to 60 minutes after testing.
+
+**Lesson learned:**
+
+Authentication sessions need to be managed throughout their lifecycle. A successful login is not enough; applications must also handle expired and invalid sessions reliably.
+
+### Bug 8: Improving Database Connection Management
+
+**Problem:**
+
+During code review, I identified database functions that manually opened and closed database connections and cursors. If an error occurred during database operations, manual cleanup could be missed.
+
+**Risk:**
+
+Unclosed database connections and cursors could consume resources unnecessarily and affect application reliability.
+
+**Investigation and Solution:**
+
+I updated the relevant database functions in `api.py` and `database.py` to use Python context managers for database connections and cursors.
+
+This allows resources to be managed automatically when operations complete or encounter exceptions.
+
+**Testing and Outcome:**
+
+I ran Python syntax checks using `py_compile` and verified that the previous manual connection and cursor cleanup patterns were no longer present in the updated functions.
+
+I also restarted the backend and tested the application's existing functionality to confirm that the changes did not break normal operations.
+
+**Implementation limitation:**
+
+The application still opens individual database connections when required. Connection pooling has not been implemented.
+
+**Lesson learned:**
+
+Database resource management is important for application reliability. Context managers provide a safer and cleaner way to manage connections and cursors, particularly when database operations encounter errors.
+
 ---
 
 ## 4. Security Implementation
@@ -746,11 +802,47 @@ The files remained available in my local development environment but were no lon
 
 A public repository needs to be reviewed carefully before sharing. `.gitignore` helps prevent accidental commits, but it does not automatically remove files that were committed previously. Previously committed sensitive information may also remain accessible through Git history.
 
+#### Security Issue 7: Improving Authentication and Session Security
+
+**What happened:**
+
+Initially, the application stored JWT access tokens in the browser's localStorage. Tokens accessible to JavaScript can potentially be exposed if an attacker successfully exploits a cross-site scripting (XSS) vulnerability.
+
+**Risk:**
+
+An exposed access token could allow an attacker to impersonate an authenticated user until the token expires or is invalidated.
+
+**Solution:**
+
+I migrated authentication from localStorage-based JWT storage to HttpOnly cookies.
+
+The implementation includes:
+
+- JWT access tokens stored in HttpOnly cookies.
+- Cookie-based authentication validated by the backend.
+- CSRF protection for authenticated state-changing requests using a CSRF token and request header.
+- SameSite cookie configuration.
+- Configurable Secure cookie settings for HTTPS deployment.
+- Password hashing using Argon2.
+
+The frontend no longer needs to read the JWT access token directly.
+
+**Outcome:**
+
+I tested customer and employee login, authenticated API requests, protected functions and logout. The cookie-based authentication flow and CSRF protection worked during local testing.
+
+**Implementation limitation:**
+
+The local development environment uses HTTP, so the cookie's Secure setting is disabled locally. It must be enabled when the application is deployed over HTTPS.
+
+**Lesson learned:**
+
+Authentication security involves more than generating JWTs. Token storage, cookie settings, CSRF protection and backend authorization must work together to protect authenticated sessions.
 ---
 
 ## 5. Lessons Learned
 
-### Never Trust Frontend Validation Alone
+### 1. Never Trust Frontend Validation Alone
 
 While developing zSaverX, I learned that frontend validation should not be treated as the only layer of protection.
 
@@ -764,6 +856,152 @@ For example, an employee should not be able to update another branch's inventory
 
 ---
 
+### 2. Authentication Requires More Than a Successful Login
+
+During development, I learned that authentication involves more than checking a username and password.
+
+The application also needs to protect authentication tokens, validate user sessions, handle expired tokens and ensure that protected API endpoints reject unauthorised requests.
+
+I migrated JWT storage from localStorage to HttpOnly cookies and implemented CSRF protection for authenticated state-changing requests. I also tested how the application handles expired sessions.
+
+**Key Takeaway:** Authentication is an ongoing process throughout a user's session. Secure token storage, session management, CSRF protection and backend authorization must work together.
+
+---
+
+### 3. Database Resources Must Be Managed Properly
+
+While reviewing the backend, I learned that database connections and cursors should be managed carefully.
+
+Manually opening and closing database resources can make code harder to maintain and may leave resources unclosed when errors occur.
+
+I updated selected database functions to use Python context managers, which automatically manage the lifecycle of connections and cursors.
+
+**Key Takeaway:** Database operations should be written with proper resource management. Small improvements in how connections are handled can make an application more reliable and maintainable.
+
+---
+
+### 4. Testing Must Include Failure Scenarios
+
+Initially, I focused heavily on checking whether the application's main features worked as expected.
+
+However, debugging and security testing taught me that successful workflows are only part of the testing process.
+
+I also needed to test situations such as invalid login credentials, expired sessions, unauthorised access, excessive report submissions and rejected employee actions.
+
+For example, I temporarily shortened the JWT expiry period to verify that expired sessions were handled correctly. I also tested rate limiting by exceeding the allowed number of requests.
+
+**Key Takeaway:** Testing should cover both expected behaviour and failure scenarios. An application should not only work when users follow the intended workflow; it should also handle invalid requests and unexpected situations safely.
+
+---
+
+### 5. Application Configuration Should Be Separated from Source Code
+
+During deployment preparation, I learned that application settings should not be permanently tied to the local development environment.
+
+Database credentials, secret keys, cookie security settings and backend URLs may differ between local development and production.
+
+I used environment variables for sensitive and environment-specific settings, added an `.env.example` template and centralised the frontend API configuration.
+
+This makes it easier to prepare the application for deployment without repeatedly changing application code.
+
+**Key Takeaway:** Separating configuration from source code improves maintainability, protects sensitive information and makes applications easier to deploy across different environments.
+
+### 6. Understanding Browser and API Security
+
+While improving zSaverX's authentication system, I learned that securing a web application involves understanding how browsers communicate with backend APIs and how access to those APIs is controlled.
+
+One important concept was Cross-Origin Resource Sharing (CORS). Since the frontend and backend run on different origins during local development, I configured the backend to allow requests from the specific frontend origins used by the application.
+
+I also learned that:
+
+- **CORS:** Controls which browser origins are permitted to access responses from the backend. It is not a replacement for authentication or authorization.
+- **Credentialed Requests:** Cookie-based authentication requires the frontend to include credentials in its API requests and the backend to allow credentials through CORS.
+- **HttpOnly Cookies:** Prevent JavaScript from directly reading the authentication cookie, reducing the risk of token theft through certain XSS attacks.
+- **Secure and SameSite Cookie Settings:** Help control when cookies are transmitted and whether they are sent over secure connections.
+- **CSRF Protection:** Helps prevent unauthorised websites from making authenticated state-changing requests using a user's existing cookies.
+- **Backend Authorization:** The backend must verify the authenticated user's role and permissions rather than relying on frontend page restrictions.
+- **Secret Management:** JWT signing secrets and database credentials should be stored in environment variables instead of being hardcoded into application code.
+
+For local development, I configured CORS to allow `http://127.0.0.1:5500` and `http://localhost:5500`, with credentials enabled. I also learned that the production frontend origin and HTTPS cookie settings must be configured appropriately during deployment.
+
+**Key Takeaway:** Web application security involves multiple layers. CORS, cookies, CSRF protection, authentication, authorization and secret management solve different problems and must be configured correctly to work together.
+
+---
+
 ## 6. Future Improvements
 
-Document features and improvements that may be considered for future versions.
+Although zSaverX currently demonstrates its main features and backend functionality, there are several areas that could be improved in future versions.
+
+### 1. Website UI/UX Redesign
+
+The current website was primarily developed as a functional portfolio demo. Future improvements could focus on creating a more polished and consistent user experience.
+
+Potential improvements include:
+
+- Redesigning the homepage and product listing layout.
+- Improving visual consistency across customer and employee pages.
+- Making navigation more intuitive.
+- Improving mobile responsiveness for different screen sizes.
+- Adding clearer feedback messages and loading indicators.
+
+### 2. Audit Log Improvements
+
+The audit logging functionality could be enhanced to make inventory activities easier to monitor and investigate.
+
+Potential improvements include:
+
+- Adding search and filtering by employee, branch, action type and date.
+- Improving the readability of audit log entries.
+- Ensuring important inventory changes, including quantity, expiry date and discount updates, are recorded accurately.
+- Adding pagination to make larger audit histories easier to browse.
+
+### 3. More Realistic Grocery and Expiry Data
+
+The current application uses sample supermarket listings and simulated expiry dates for demonstration purposes.
+
+Future versions could explore obtaining verified product, pricing and expiry information from reliable data sources or supermarket partnerships.
+
+This would make product comparisons more representative of actual shopping conditions and improve the usefulness of expiry information for customers.
+
+### 4. Automated Testing
+
+The current development process involved manually testing application features and checking whether changes affected existing functionality.
+
+Future improvements could introduce automated testing, including:
+
+- Backend API tests.
+- Authentication and authorization tests.
+- Database operation tests.
+- Frontend functionality tests.
+- Automated testing as part of the deployment process.
+
+This would help identify regressions earlier and improve confidence when introducing new features.
+
+### 5. Cloud Deployment and Infrastructure Improvements
+
+The application is currently developed and tested in a local environment.
+
+A future improvement would be to deploy zSaverX on AWS and establish a more complete cloud infrastructure.
+
+Potential improvements include:
+
+- Hosting the frontend using Amazon S3 and CloudFront.
+- Deploying the FastAPI backend on a Linux-based EC2 environment using Docker.
+- Using Amazon RDS for managed PostgreSQL database hosting.
+- Configuring HTTPS, DNS and secure environment variables.
+- Implementing CloudWatch monitoring and database backups.
+- Exploring automated deployments through GitHub Actions.
+
+### 6. Performance and Scalability
+
+As the application grows, additional improvements may be needed to support more products, users and supermarket branches.
+
+Potential improvements include:
+
+- Implementing database connection pooling.
+- Improving database query performance.
+- Introducing pagination for larger product and audit log listings.
+- Exploring Redis for shared rate-limit storage when running multiple backend instances.
+- Monitoring API performance and database resource usage.
+
+These improvements would help prepare the application for a larger deployment while maintaining reliability and responsiveness.

@@ -8,6 +8,8 @@ The idea for zSaverX came from a frustrating grocery shopping experience.
 
 After visiting three different supermarkets looking for yogurt, I realised that many of the available products were already approaching their expiry dates. Despite spending time travelling between supermarkets, I still couldn't find the products I wanted with a reasonable amount of remaining shelf life.
 
+I have always been a practical person who enjoys identifying everyday problems and finding ways to solve them more efficiently. Rather than accepting this as just another frustrating shopping experience, I saw an opportunity to build something useful. I wanted to create a solution that would help people make better-informed decisions, save time and reduce unnecessary trips between supermarkets.
+
 It made me realise that grocery shopping isn't just about finding the lowest price. Knowing where products are available, how much they cost and when they expire can be just as important.
 
 That experience inspired me to build zSaverX — an application that brings supermarket price comparison and product expiry tracking together, helping shoppers make more informed decisions before leaving home.
@@ -31,6 +33,7 @@ This approach keeps the demonstration data relevant whenever the project is view
 **Important:** The expiry information is illustrative and should not be treated as verified product expiry information or used to make real purchasing decisions.
 
 For a production deployment, the inventory model would need to use actual fixed expiry dates supplied and verified by the relevant stores.
+
 ## Features
 
 ### Customer Features
@@ -54,6 +57,10 @@ For a production deployment, the inventory model would need to use actual fixed 
 ### Security & Backend
 - User authentication and role-based access control.
 - Backend-enforced customer and employee permissions.
+- JWT-based authentication using HttpOnly cookies.
+- CSRF protection for authenticated state-changing requests.
+- Password hashing using Argon2.
+- Configurable secure cookie settings for HTTPS deployment.
 - Employee branch-level access restrictions.
 - Rate limiting on registration (5 requests/hour).
 - Rate limiting on login (5 requests/minute).
@@ -82,7 +89,7 @@ The `database` folder contains the SQL files required to initialise the demo dat
 4. Configure the database connection variables in `expiry-finder/.env`.
 5. Start the FastAPI backend.
 
-**Important:** Do not execute both `schema.sql` and `user_features.sql`. The latter was an outdated alternative schema and has been removed from the repository.
+**Important:** Only execute `schema.sql` followed by `seed.sql` when setting up a fresh database. Do not execute obsolete SQL backup files such as `user_features_obsolete_backup.sql`. These files are not part of the required database setup.
 
 ## Technology Stack
 
@@ -136,25 +143,105 @@ flowchart TD
     A["User"] <--> B["Frontend<br/>HTML, CSS, JavaScript"]
     B <-->|"HTTP / JSON"| C["Backend API<br/>Python + FastAPI"]
     C <-->|"SQL via Psycopg"| D[("PostgreSQL Database")]
-The architecture diagram below illustrates the application's main components and their interactions.
+```
 
 *Deployment architecture will be documented separately after AWS deployment.*
-## Architecture
-
-Coming soon.
 
 ## Screenshots
 
-Coming soon.
+Screenshots of the main application pages will be added after the final UI review.
 
 ## Installation and Setup
 
-Coming soon.
+### Prerequisites
+
+- Python 3.14 (development environment)
+- PostgreSQL.
+- Git.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/u-jq/zSaverX.git
+cd zSaverX
+```
+
+### 2. Set Up the Backend
+
+Open a terminal in the project folder and run:
+
+```powershell
+cd expiry-finder
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+### 3. Configure Environment Variables
+
+While inside the `expiry-finder` folder, create your local `.env` file using `.env.example` as a reference.
+
+Update the database credentials and JWT secret with your own values. Do not commit your `.env` file to GitHub.
+
+### 4. Set Up the Database
+
+Create a PostgreSQL database named `zSaverX`.
+
+From your preferred PostgreSQL client, execute these files in order against that database:
+
+1. `database/schema.sql`
+2. `database/seed.sql`
+
+### 5. Start the Backend
+
+From the `expiry-finder` folder, with the virtual environment activated:
+
+```powershell
+python -m uvicorn api:app --reload --host 127.0.0.1 --port 8000
+```
+
+### 6. Start the Frontend
+
+Open a separate terminal in the project root and run:
+
+```powershell
+python -m http.server 5500 --directory .\frontend
+```
+
+Open the application at:
+
+http://127.0.0.1:5500
+
+**Important:** This is a local development setup. AWS deployment instructions will be added after deployment.
 
 ## Security
 
-Coming soon.
+zSaverX includes several security measures to protect user accounts, application data and backend operations.
+
+- JWT authentication using HttpOnly cookies.
+- CSRF protection for authenticated state-changing requests.
+- Argon2 password hashing.
+- Backend-enforced role-based access control.
+- Employee branch-level access restrictions.
+- Input validation and error handling.
+- IP-based rate limiting using SlowAPI.
+- Audit logging for important inventory operations.
+- Environment variables for sensitive configuration.
+
+### Security Limitations
+
+- The local development environment uses HTTP. Secure cookies must be enabled when deploying over HTTPS.
+- Rate limiting currently uses in-memory storage and is not shared across multiple backend instances.
+- The application is a portfolio demonstration and has not undergone a formal security audit.
 
 ## Future Improvements
 
-Coming soon.
+- **UI/UX Improvements:** Further refine the interface, navigation and mobile responsiveness.
+- **Audit Log Enhancements:** Add more search and filtering options, improve readability and introduce pagination.
+- **Realistic Inventory Data:** Replace simulated inventory and expiry dates with verified data from participating supermarkets.
+- **Automated Testing:** Introduce automated backend API tests and frontend testing.
+- **Cloud Deployment:** Deploy the frontend using AWS S3 and CloudFront, host the backend on EC2 and use Amazon RDS for PostgreSQL.
+- **Infrastructure as Code:** Use Terraform to manage and reproduce cloud infrastructure.
+- **Monitoring:** Introduce AWS CloudWatch for application and infrastructure monitoring.
+- **CI/CD:** Implement GitHub Actions to automate testing and deployment.
+- **Performance and Scalability:** Explore database connection pooling, query optimisation and Redis for shared rate-limit storage.

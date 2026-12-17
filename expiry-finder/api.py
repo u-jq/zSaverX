@@ -61,7 +61,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 60
 AUTH_COOKIE_NAME = "zsaverx_access_token"
 
 AUTH_COOKIE_HTTPONLY = True
-AUTH_COOKIE_SECURE = False  # Local HTTP development only
+AUTH_COOKIE_SECURE = os.getenv("AUTH_COOKIE_SECURE", "false").lower() == "true"
 AUTH_COOKIE_SAMESITE = "lax"
 AUTH_COOKIE_PATH = "/"
 
