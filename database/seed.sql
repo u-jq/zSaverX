@@ -89,7 +89,6 @@ COPY public.products (id, name, category, price) FROM stdin;
 102	Calcium (30 tablets)	Supplements	13.90
 103	Omega-3 (30 capsules)	Supplements	16.90
 104	Probiotics (30 capsules)	Supplements	19.90
-105	Employee Test Product	Drinks	3.50
 \.
 
 
