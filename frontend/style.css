@@ -1366,3 +1366,69 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================
+   MOBILE RESPONSIVE FIX
+   Shared customer and employee headers
+========================= */
+
+@media (max-width: 600px) {
+
+    /* Prevent header content from exceeding screen width */
+    header {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 18px 15px;
+    }
+
+    /* Homepage header */
+    .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        width: 100%;
+    }
+
+    /* Customer and employee navigation */
+    .auth-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .auth-btn {
+        box-sizing: border-box;
+        white-space: normal;
+        text-align: center;
+        max-width: 100%;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    /* Employee inventory header */
+    .inventory-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .inventory-header .auth-btn {
+        margin-left: 0;
+    }
+
+    /* Allow long content to shrink within the screen */
+    main,
+    section,
+    .inventory-container,
+    .report-container,
+    .my-reports-container,
+    .employee-reports-container {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
+
