@@ -842,7 +842,7 @@ I tested customer and employee login, authenticated API requests, protected func
 
 **Implementation limitation:**
 
-The local development environment uses HTTP, so the cookie's Secure setting is disabled locally. It must be enabled when the application is deployed over HTTPS.
+Local development may use HTTP with the Secure cookie setting disabled. The deployed website now uses HTTPS, so the production configuration should enable the Secure attribute.
 
 **Lesson learned:**
 
@@ -988,17 +988,28 @@ This would help identify regressions earlier and improve confidence when introdu
 
 ### 5. Cloud Deployment and Infrastructure Improvements
 
-The application is currently developed and tested in a local environment.
+zSaverX has now been deployed to AWS and is publicly accessible through its custom domain. The current portfolio deployment uses a single Amazon EC2 instance running Ubuntu Server 24.04 LTS.
 
-A future improvement would be to deploy zSaverX on AWS and establish a more complete cloud infrastructure.
+The deployed architecture currently includes:
 
-Potential improvements include:
+- Amazon EC2 hosting the application and PostgreSQL database.
+- Nginx serving the frontend and acting as a reverse proxy for the FastAPI backend.
+- FastAPI running under systemd with Uvicorn bound to the local server interface.
+- DNS records for `zsaverx.com` and `www.zsaverx.com` pointing to the EC2 public IPv4 address.
+- HTTPS enabled for both domain names using a Let's Encrypt certificate issued and deployed through Certbot.
+- Certbot's scheduled renewal task enabled for certificate renewal.
+- PostgreSQL kept off the public internet, with external web traffic handled through Nginx.
 
-- Hosting the frontend using Amazon S3 and CloudFront.
-- Deploying the FastAPI backend on a Linux-based EC2 environment using Docker.
-- Using Amazon RDS for managed PostgreSQL database hosting.
-- Configuring HTTPS, DNS and secure environment variables.
-- Implementing CloudWatch monitoring and database backups.
+The deployment process provided practical experience with Linux server administration, AWS security groups, DNS configuration, Nginx, systemd services, TLS certificates and troubleshooting a live application.
+
+Further cloud improvements could include:
+
+- Hosting static frontend assets using Amazon S3 and CloudFront.
+- Evaluating Amazon RDS for managed PostgreSQL hosting.
+- Introducing Docker for consistent application packaging.
+- Implementing Terraform for infrastructure as code.
+- Expanding CloudWatch metrics, dashboards, logs and alerts.
+- Implementing database backup and recovery procedures.
 - Exploring automated deployments through GitHub Actions.
 
 ### 6. Performance and Scalability
