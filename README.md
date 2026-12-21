@@ -2,181 +2,249 @@
 
 **Find smarter. Shop fresher.**
 
+A grocery price comparison and expiry tracking web application built with Python, FastAPI, PostgreSQL and JavaScript.
+
+**Live Demo:** [http://13.212.36.40](http://13.212.36.40)  
+**GitHub Repository:** [https://github.com/u-jq/zSaverX](https://github.com/u-jq/zSaverX)
+
+> **Demo notice:** zSaverX is a portfolio project using simulated supermarket inventory data. Product expiry dates and availability are illustrative and are not verified information from actual supermarkets.
+
+---
+
 ## The Story Behind zSaverX
 
 The idea for zSaverX came from a frustrating grocery shopping experience.
 
 After visiting three different supermarkets looking for yogurt, I realised that many of the available products were already approaching their expiry dates. Despite spending time travelling between supermarkets, I still couldn't find the products I wanted with a reasonable amount of remaining shelf life.
 
-I have always been a practical person who enjoys identifying everyday problems and finding ways to solve them more efficiently. Rather than accepting this as just another frustrating shopping experience, I saw an opportunity to build something useful. I wanted to create a solution that would help people make better-informed decisions, save time and reduce unnecessary trips between supermarkets.
+I have always been a practical person who enjoys identifying everyday problems and finding ways to solve them more efficiently. Rather than accepting this as just another frustrating shopping experience, I saw an opportunity to build something useful.
+
+I wanted to create a solution that would help people make better-informed decisions, save time and reduce unnecessary trips between supermarkets.
 
 It made me realise that grocery shopping isn't just about finding the lowest price. Knowing where products are available, how much they cost and when they expire can be just as important.
 
-That experience inspired me to build zSaverX — an application that brings supermarket price comparison and product expiry tracking together, helping shoppers make more informed decisions before leaving home.
+That experience inspired me to build **zSaverX** — an application that brings supermarket price comparison and product expiry tracking together, helping shoppers make more informed decisions before leaving home.
 
 ## Project Overview
 
-zSaverX is a grocery product comparison and expiry tracking web application designed to help consumers make smarter shopping decisions.
+zSaverX is a full-stack grocery product comparison and expiry tracking application.
 
-The application allows users to compare product prices across FairPrice, Cold Storage and Giant outlets in Hougang, Sengkang and Serangoon. Users can also check product expiry dates, identify near-expiry deals and compare available inventory across different supermarket locations.
+Users can compare products across FairPrice, Cold Storage and Giant outlets in Hougang, Sengkang and Serangoon. They can check product prices, view inventory availability, identify near-expiry deals and compare expiry dates across different supermarket locations.
 
-Beyond consumer features, zSaverX includes inventory management capabilities for employees, customer-submitted expiry reports, role-based access control and audit logging.
+The application also includes employee inventory management, customer-submitted expiry reports, role-based access control and audit logging.
 
-The project was developed to explore how web applications, backend APIs, relational databases and cloud infrastructure can work together to solve a practical everyday problem.
+The project demonstrates the development and deployment of a web application involving frontend development, REST API design, relational database management, application security and AWS cloud infrastructure.
 
-### Demo Data and Expiry Dates
+## Application Screenshots
 
-zSaverX currently uses simulated inventory data for demonstration purposes. Expiry dates are generated dynamically using relative day offsets rather than representing verified, fixed expiry dates from actual supermarket inventory.
+### 1. Homepage and Product Discovery
 
-This approach keeps the demonstration data relevant whenever the project is viewed, regardless of when it is accessed.
+The homepage allows users to browse products, search for items and apply filters to compare available grocery products.
 
-**Important:** The expiry information is illustrative and should not be treated as verified product expiry information or used to make real purchasing decisions.
+![zSaverX Homepage](screenshots/homepage.png)
 
-For a production deployment, the inventory model would need to use actual fixed expiry dates supplied and verified by the relevant stores.
+![zSaverX Homepage - All Products](screenshots/homepage%202.png)
+
+![zSaverX Homepage - Filters](screenshots/homepage%20with%20filters.png)
+
+![zSaverX Homepage - Filter Results](screenshots/homepage%20with%20filters%202.png)
+
+### 2. Employee Features
+
+Employees can manage inventory, monitor stock and expiry information, review customer-submitted reports and inspect audit logs.
+
+![Employee Inventory Dashboard](screenshots/employee%20-%20check%20inventory%20page.png)
+
+![Employee Audit Logs](screenshots/employee%20-%20audit%20logs%20page.png)
+
+![Employee Report Review](screenshots/employee%20-%20review%20report.png)
+
+### 3. Customer Features
+
+Customers can save favourite products, submit expiry reports and check the status of their submissions.
+
+![Customer Favourites](screenshots/customer%20-%20favourite%20page.png)
+
+![Customer Expiry Report Submission](screenshots/customer%20-%20submit%20expiry%20report.png)
+
+![Customer Submitted Reports](screenshots/customer%20-%20check%20reports.png)
+
+### 4. Account Management
+
+![Change Password](screenshots/change%20password.png)
 
 ## Features
 
 ### Customer Features
-- Search for grocery products across multiple supermarkets.
-- Compare product prices across FairPrice, Cold Storage and Giant.
-- Filter products by supermarket, location and category.
-- Sort products by lowest price, highest price, earliest expiry and latest expiry.
-- View near-expiry deals with configurable expiry filters.
-- View product availability and inventory batches across different locations.
-- Save favourite products.
-- Submit expiry reports for products with potentially incorrect expiry information.
 
-### Employee & Inventory Management
-- Manage inventory quantities and expiry dates.
+- Browse grocery products across multiple supermarkets.
+- Search for products by name.
+- Compare prices across FairPrice, Cold Storage and Giant.
+- Filter products by location, supermarket and category.
+- Sort products by price and expiry date.
+- View near-expiry deals.
+- Compare product availability and inventory batches across locations.
+- Save and manage favourite products.
+- Submit expiry reports for potentially incorrect product information.
+- View previously submitted reports and their review status.
+- Change account passwords.
+
+### Employee and Inventory Management
+
+- View inventory assigned to the employee's supermarket branch.
+- Update inventory quantities and expiry dates.
 - Update product discount percentages.
-- Monitor low-stock inventory using configurable stock thresholds.
-- Monitor near-expiry inventory using configurable expiry thresholds.
-- Review and approve customer-submitted expiry reports.
-- Maintain inventory records at the individual batch level.
+- Monitor low-stock inventory using configurable thresholds.
+- Monitor near-expiry and expired inventory.
+- Filter and sort inventory records.
+- Review customer-submitted expiry reports.
+- Approve reports against selected existing inventory batches.
+- Reject reports with review notes.
+- View audit logs for important inventory operations.
 
-### Security & Backend
-- User authentication and role-based access control.
-- Backend-enforced customer and employee permissions.
-- JWT-based authentication using HttpOnly cookies.
-- CSRF protection for authenticated state-changing requests.
+### Backend and Security
+
+- REST API developed using FastAPI.
+- User authentication using JWT stored in HttpOnly cookies.
 - Password hashing using Argon2.
-- Configurable secure cookie settings for HTTPS deployment.
-- Employee branch-level access restrictions.
-- Rate limiting on registration (5 requests/hour).
-- Rate limiting on login (5 requests/minute).
-- Rate limiting on password changes (5 requests/hour).
-- Rate limiting on customer expiry report submissions (5 requests/hour).
-- IP-based rate limiting using SlowAPI.
-- In-memory rate-limit storage for the local demo environment.
+- Backend-enforced role-based access control (RBAC).
+- Branch-level employee access restrictions.
+- CSRF protection for authenticated state-changing requests.
+- Request validation using Pydantic.
+- Rate limiting using SlowAPI.
 - Audit logging for important inventory operations.
-- REST API built with FastAPI.
-- PostgreSQL database for relational data storage.
-
-## Database Setup
-
-zSaverX uses PostgreSQL for data storage.
-
-The `database` folder contains the SQL files required to initialise the demo database:
-
-- `schema.sql` – Creates the database tables, relationships, indexes and database functions.
-- `seed.sql` – Populates the database with sample supermarket branches, products, listings and inventory batches.
-
-### Setup Order
-
-1. Create an empty PostgreSQL database named `zSaverX`.
-2. Execute `database/schema.sql` against the database to create its structure.
-3. Execute `database/seed.sql` against the same database to load the sample data.
-4. Configure the database connection variables in `expiry-finder/.env`.
-5. Start the FastAPI backend.
-
-**Important:** Only execute `schema.sql` followed by `seed.sql` when setting up a fresh database. Do not execute obsolete SQL backup files such as `user_features_obsolete_backup.sql`. These files are not part of the required database setup.
+- Environment variables for sensitive configuration.
 
 ## Technology Stack
 
 | Component | Technology | Purpose |
 |---|---|---|
 | Frontend | HTML | Application structure |
-| Frontend | CSS | Layout and styling |
+| Frontend | CSS | Layout and responsive styling |
 | Frontend | JavaScript | Interactive features and API integration |
 | Backend | Python | Application logic |
 | Backend Framework | FastAPI | REST API development |
 | Database | PostgreSQL | Relational data storage |
 | Database Driver | Psycopg | Python-to-PostgreSQL connectivity |
-| Environment Configuration | python-dotenv | Managing environment variables |
+| Authentication | PyJWT | JWT-based authentication |
+| Password Security | pwdlib / Argon2 | Password hashing |
+| Rate Limiting | SlowAPI | API request rate limiting |
+| Web Server | Nginx | Static frontend hosting and reverse proxy |
+| Cloud Platform | AWS EC2 | Application hosting |
+| Operating System | Ubuntu Server 24.04 LTS | Cloud server environment |
+| Process Management | systemd | Backend service management |
 | Version Control | Git | Source code version control |
-| Code Hosting | GitHub | Repository hosting and project management |
-
-### Key Technical Concepts
-
-- RESTful API design
-- Relational database design and SQL queries
-- CRUD operations
-- User authentication and authorisation
-- Role-based access control (RBAC)
-- Input validation and error handling
-- Environment variable management
-- Backend security and audit logging
+| Code Hosting | GitHub | Repository hosting |
 
 ## System Architecture
 
-zSaverX follows a client-server architecture with a separate frontend, backend API and relational database.
+zSaverX uses a client-server architecture consisting of a frontend, backend API and PostgreSQL database.
 
 ### Application Components
 
 1. **Frontend:** HTML, CSS and JavaScript provide the user interface and communicate with the backend through HTTP requests.
-2. **Backend:** Python and FastAPI handle API requests, application logic, authentication, authorisation and inventory operations.
-3. **Database:** PostgreSQL stores application data, including products, supermarket branches, inventory batches, user accounts and expiry reports.
+2. **Web Server:** Nginx serves the frontend files and forwards API requests to the FastAPI application.
+3. **Backend:** Python and FastAPI handle API requests, authentication, authorisation, validation and application logic.
+4. **Database:** PostgreSQL stores users, products, supermarket branches, listings, inventory batches, favourites, expiry reports and audit logs.
 
-### Request Flow
+### AWS Deployment Architecture
 
-1. A user interacts with the frontend.
-2. JavaScript sends an HTTP request to the FastAPI backend.
-3. FastAPI validates the request and applies the relevant business logic and access controls.
-4. The backend retrieves or updates information in PostgreSQL.
-5. The API returns a response to the frontend.
-6. The frontend displays the results to the user.
+The application is deployed on an AWS EC2 instance running Ubuntu Server 24.04 LTS.
+
+- **Amazon EC2:** Hosts the application and PostgreSQL database.
+- **Nginx:** Serves the frontend and acts as a reverse proxy for backend API requests.
+- **FastAPI / Uvicorn:** Runs as a managed systemd service and listens locally on the server.
+- **PostgreSQL:** Stores application data locally on the EC2 instance.
+
+The database is not exposed directly to the public internet. External web requests reach Nginx, which handles frontend delivery and forwards API requests to the backend.
 
 ### Architecture Diagram
 
 ```mermaid
 flowchart TD
-    A["User"] <--> B["Frontend<br/>HTML, CSS, JavaScript"]
-    B <-->|"HTTP / JSON"| C["Backend API<br/>Python + FastAPI"]
-    C <-->|"SQL via Psycopg"| D[("PostgreSQL Database")]
+    U["User Browser"]
+    subgraph AWS["AWS Cloud"]
+        EC2["Amazon EC2<br/>Ubuntu Server 24.04"]
+        N["Nginx<br/>Frontend Hosting / Reverse Proxy"]
+        F["Static Frontend<br/>HTML, CSS, JavaScript"]
+        A["FastAPI + Uvicorn<br/>systemd Service"]
+        DB[("PostgreSQL Database")]
+    end
+
+    U -->|"HTTP / HTTPS"| N
+    N --> F
+    N -->|"API Requests"| A
+    A -->|"SQL via Psycopg"| DB
 ```
 
-*Deployment architecture will be documented separately after AWS deployment.*
+**Deployment note:** The current public demo uses HTTP. HTTPS configuration and custom-domain setup are pending domain approval and DNS configuration.
 
-## Screenshots
+## Security
 
-### 1.Homepage
+Security was considered throughout the development and deployment of zSaverX.
 
-![zSaverX Homepage](screenshots/homepage.png)
-![zSaverX Homepage all products](screenshots/homepage%202.png)
-![zSaverX Hompeage with filter](screenshots/homepage%20with%20filters.png)
-![zSaverX Hompeage with filter](screenshots/homepage%20with%20filters%202.png)
+### Implemented Security Measures
 
-### 2. Employee Features
+- Passwords are hashed using Argon2 rather than stored in plaintext.
+- Authentication uses JWTs stored in HttpOnly cookies.
+- CSRF tokens are required for authenticated state-changing requests.
+- Backend dependencies enforce customer and employee permissions.
+- Employee inventory and review operations are restricted to their assigned branch.
+- Pydantic validates incoming API request data.
+- SlowAPI applies rate limits to selected authentication and submission endpoints.
+- Audit logs record important inventory operations.
+- Sensitive configuration is stored in environment variables rather than committed to GitHub.
+- PostgreSQL is not publicly exposed through the EC2 security group.
 
-![Employee Dashboard](screenshots/employee%20-%20check%20inventory%20page.png)
-![Employee Audit Logs](screenshots/employee%20-%20audit%20logs%20page.png)
-![Employee Check Reports](screenshots/employee%20-%20review%20report.png)
-![Change password](screenshots/change%20password.png)
+### Rate Limiting
 
-### 3. Customer Features
+The current application applies the following limits:
 
-![Customer Favourites](screenshots/customer%20-%20favourite%20page.png)
-![Customer Submit report](screenshots/customer%20-%20submit%20expiry%20report.png)
-![Customer Check report](screenshots/customer%20-%20check%20reports.png)
-![Change password](screenshots/change%20password.png)
+| Endpoint / Operation | Limit |
+|---|---|
+| Registration | 5 requests per hour |
+| Login | 5 requests per minute |
+| Password changes | 5 requests per hour |
+| Expiry report submissions | 5 requests per hour |
 
-## Installation and Setup
+### Known Security Limitations
+
+- The current demo uses in-memory rate-limit storage. Limits are not shared across multiple backend instances.
+- The public demo currently uses HTTP; secure cookie settings must be enabled when HTTPS is configured.
+- The application has not undergone a formal security audit.
+- The project is a portfolio demonstration and is not intended for handling real supermarket inventory or sensitive production data.
+
+## Database
+
+zSaverX uses PostgreSQL to store relational application data.
+
+The `database` directory contains the SQL files required to initialise the demo database:
+
+| File | Purpose |
+|---|---|
+| `schema.sql` | Creates database tables, relationships, indexes and database functions. |
+| `seed.sql` | Populates the database with sample branches, products, listings and inventory batches. |
+
+### Demo Data and Expiry Dates
+
+The application currently uses simulated inventory data for demonstration purposes.
+
+Expiry dates are generated dynamically using relative day offsets rather than representing verified, fixed expiry dates from actual supermarket inventory.
+
+This keeps the demonstration data relevant whenever the project is viewed.
+
+**Important:** Expiry dates and stock information are illustrative only and should not be used to make real purchasing decisions.
+
+A production implementation would require verified inventory data and fixed expiry dates supplied by participating supermarkets.
+
+## Local Installation and Setup
 
 ### Prerequisites
 
-- Python 3.14 (development environment)
+- Python 3.12 or later.
 - PostgreSQL.
 - Git.
+- A code editor such as Visual Studio Code.
 
 ### 1. Clone the Repository
 
@@ -187,41 +255,53 @@ cd zSaverX
 
 ### 2. Set Up the Backend
 
-Open a terminal in the project folder and run:
+Open a terminal in the project directory:
 
 ```powershell
 cd expiry-finder
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
 
 ### 3. Configure Environment Variables
 
-While inside the `expiry-finder` folder, create your local `.env` file using `.env.example` as a reference.
+Create a local `.env` file inside the `expiry-finder` directory, using `.env.example` as a reference if available.
 
-Update the database credentials and JWT secret with your own values. Do not commit your `.env` file to GitHub.
+Configure the required database connection settings and a sufficiently strong JWT secret.
 
-### 4. Set Up the Database
+Do not commit `.env` files, passwords, private keys or other secrets to GitHub.
+
+### 4. Initialise the Database
 
 Create a PostgreSQL database named `zSaverX`.
 
-From your preferred PostgreSQL client, execute these files in order against that database:
+From the repository root, execute the SQL files in the following order:
 
 1. `database/schema.sql`
 2. `database/seed.sql`
 
+Only perform this initialisation sequence when setting up a fresh database. Do not run the seed file against an existing database without understanding its effects.
+
 ### 5. Start the Backend
 
-From the `expiry-finder` folder, with the virtual environment activated:
+From the `expiry-finder` directory, with the virtual environment activated:
 
 ```powershell
 python -m uvicorn api:app --reload --host 127.0.0.1 --port 8000
 ```
 
+The API will be available at:
+
+`http://127.0.0.1:8000`
+
+FastAPI's interactive API documentation is available at:
+
+`http://127.0.0.1:8000/docs`
+
 ### 6. Start the Frontend
 
-Open a separate terminal in the project root and run:
+Open a second terminal in the repository root:
 
 ```powershell
 python -m http.server 5500 --directory .\frontend
@@ -229,59 +309,63 @@ python -m http.server 5500 --directory .\frontend
 
 Open the application at:
 
-http://127.0.0.1:5500
+`http://127.0.0.1:5500`
 
-**Important:** This is a local development setup. AWS deployment instructions will be added after deployment.
+**Note:** The local frontend and backend configuration is intended for local development. The deployed AWS environment uses Nginx to serve the frontend and proxy API requests.
 
-## Security
+## Development Journal
 
-zSaverX includes several security measures to protect user accounts, application data and backend operations.
+The development journal records the decisions, challenges and lessons learned while building zSaverX.
 
-- JWT authentication using HttpOnly cookies.
-- CSRF protection for authenticated state-changing requests.
-- Argon2 password hashing.
-- Backend-enforced role-based access control.
-- Employee branch-level access restrictions.
-- Input validation and error handling.
-- IP-based rate limiting using SlowAPI.
-- Audit logging for important inventory operations.
-- Environment variables for sensitive configuration.
+It includes:
 
-### Security Limitations
+- The original project motivation.
+- Database and application design decisions.
+- Frontend and backend integration challenges.
+- Authentication and authorisation improvements.
+- Security considerations.
+- Bugs encountered and how they were resolved.
 
-- The local development environment uses HTTP. Secure cookies must be enabled when deploying over HTTPS.
-- Rate limiting currently uses in-memory storage and is not shared across multiple backend instances.
-- The application is a portfolio demonstration and has not undergone a formal security audit.
-
-### Employee Access Control
-
-Employee accounts are assigned to a specific supermarket branch. Employees can only access and manage inventory and review operations within their assigned branch.
-
-This demonstrates:
-- Role-based access control (RBAC) between customers and employees.
-- Branch-level data access restrictions.
-- Backend authorization to prevent employees from accessing other branches' data.
-
-**Demo limitation:** The AWS demo employee account is assigned to one branch for demonstration purposes. Other branches remain available for customer product browsing and price comparison.
+See [DEVELOPMENT_JOURNAL.md](DEVELOPMENT_JOURNAL.md).
 
 ## Future Improvements
 
-- **UI/UX Improvements:** Further refine the interface, navigation and mobile responsiveness.
-- **Audit Log Enhancements:** Add more search and filtering options, improve readability and introduce pagination.
-- **Realistic Inventory Data:** Replace simulated inventory and expiry dates with verified data from participating supermarkets.
-- **Automated Testing:** Introduce automated backend API tests and frontend testing.
-- **Cloud Deployment:** Deploy the frontend using AWS S3 and CloudFront, host the backend on EC2 and use Amazon RDS for PostgreSQL.
-- **Infrastructure as Code:** Use Terraform to manage and reproduce cloud infrastructure.
-- **Monitoring:** Introduce AWS CloudWatch for application and infrastructure monitoring.
-- **CI/CD:** Implement GitHub Actions to automate testing and deployment.
-- **Performance and Scalability:** Explore database connection pooling, query optimisation and Redis for shared rate-limit storage.
+### Application and User Experience
 
-### Expiry Report Submission Enhancements
-- Support photo and video attachments when submitting expiry reports during the testing phase, allowing customers to provide visual evidence of product expiry information.
-- Introduce type-ahead search for product selection to help customers find products more easily when submitting expiry reports.
-- Remove automatic rejection when a submitted product is not found in the existing database. Allow employees to review these submissions instead.
+- Further refine the user interface and accessibility.
+- Introduce type-ahead product search when submitting expiry reports.
+- Support photo and video attachments for expiry reports during the testing phase.
 
 ### Product and Category Management
-- Allow employees to approve valid expiry reports involving new products that are not yet in the database.
-- Support creating a new product category when approving a new product that does not fit an existing category.
-- Introduce an additional confirmation step before creating a new category to prevent accidental or duplicate category creation.
+
+- Allow employees to review submissions for products not yet in the database instead of automatically rejecting them.
+- Allow employees to approve valid reports involving new products and create the corresponding product records.
+- Support creating new product categories when required.
+- Add an additional confirmation step before creating a new category to prevent accidental or duplicate categories.
+
+### Data and Inventory
+
+- Replace simulated inventory and expiry dates with verified supermarket data.
+- Explore integrations with participating supermarkets.
+- Improve inventory reporting and data consistency.
+
+### Cloud and DevOps
+
+- Configure HTTPS using a custom domain and SSL certificate.
+- Explore Amazon S3 and CloudFront for frontend hosting.
+- Evaluate Amazon RDS for managed PostgreSQL hosting.
+- Introduce Terraform for infrastructure as code.
+- Implement AWS CloudWatch monitoring and alerting.
+- Introduce automated backend API tests using pytest and FastAPI TestClient.
+- Implement GitHub Actions for continuous integration and deployment.
+- Improve application scalability, database connection management and shared rate-limit storage.
+
+---
+
+## Project Disclaimer
+
+zSaverX is an independently developed portfolio project created for educational and demonstration purposes.
+
+The supermarket names are used to represent sample shopping locations. The application is not affiliated with, endorsed by or connected to FairPrice, Cold Storage or Giant.
+
+All inventory, pricing and expiry information is simulated and should not be treated as actual supermarket data.
