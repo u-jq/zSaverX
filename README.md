@@ -4,7 +4,8 @@
 
 A grocery price comparison and expiry tracking web application built with Python, FastAPI, PostgreSQL and JavaScript.
 
-**Live Demo:** [http://13.212.36.40](http://13.212.36.40)  
+**Live Demo:** [https://zsaverx.com](https://zsaverx.com)  
+**WWW:** [https://www.zsaverx.com](https://www.zsaverx.com)  
 **GitHub Repository:** [https://github.com/u-jq/zSaverX](https://github.com/u-jq/zSaverX)
 
 > **Demo notice:** zSaverX is a portfolio project using simulated supermarket inventory data. Product expiry dates and availability are illustrative and are not verified information from actual supermarkets.
@@ -129,7 +130,8 @@ Customers can save favourite products, submit expiry reports and check the statu
 | Authentication | PyJWT | JWT-based authentication |
 | Password Security | pwdlib / Argon2 | Password hashing |
 | Rate Limiting | SlowAPI | API request rate limiting |
-| Web Server | Nginx | Static frontend hosting and reverse proxy |
+| Web Server | Nginx | Static frontend hosting and reverse proxy |  
+| HTTPS | Let's Encrypt / Certbot | TLS certificate and automatic renewal |
 | Cloud Platform | AWS EC2 | Application hosting |
 | Operating System | Ubuntu Server 24.04 LTS | Cloud server environment |
 | Process Management | systemd | Backend service management |
@@ -177,7 +179,7 @@ flowchart TD
     A -->|"SQL via Psycopg"| DB
 ```
 
-**Deployment note:** The current public demo uses HTTP. HTTPS configuration and custom-domain setup are pending domain approval and DNS configuration.
+**Deployment note:** The public demo is available through the custom domain `zsaverx.com` and `www.zsaverx.com`. DNS records point to the EC2 instance, and HTTPS is enabled using a Let's Encrypt certificate managed by Certbot. Certbot's scheduled renewal task is enabled.
 
 ## Security
 
@@ -210,7 +212,7 @@ The current application applies the following limits:
 ### Known Security Limitations
 
 - The current demo uses in-memory rate-limit storage. Limits are not shared across multiple backend instances.
-- The public demo currently uses HTTP; secure cookie settings must be enabled when HTTPS is configured.
+- HTTPS is enabled using a Let's Encrypt certificate. Certificate renewal is scheduled automatically through Certbot.
 - The application has not undergone a formal security audit.
 - The project is a portfolio demonstration and is not intended for handling real supermarket inventory or sensitive production data.
 
@@ -351,7 +353,6 @@ See [DEVELOPMENT_JOURNAL.md](DEVELOPMENT_JOURNAL.md).
 
 ### Cloud and DevOps
 
-- Configure HTTPS using a custom domain and SSL certificate.
 - Explore Amazon S3 and CloudFront for frontend hosting.
 - Evaluate Amazon RDS for managed PostgreSQL hosting.
 - Introduce Terraform for infrastructure as code.
