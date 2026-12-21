@@ -4,6 +4,15 @@ This journal documents the development process behind zSaverX, including enginee
 
 The goal is to record not only what was implemented, but also why certain decisions were made and how problems were solved.
 
+## Table of Contents
+
+1. [Project Origin](#1-project-origin)
+2. [Engineering Decisions](#2-engineering-decisions)
+3. [Bugs, Debugging & Solutions](#3-bugs-debugging--solutions)
+4. [Security Implementation](#4-security-implementation)
+5. [Lessons Learned](#5-lessons-learned)
+6. [Future Improvements](#6-future-improvements)
+
 ---
 
 ## 1. Project Origin
