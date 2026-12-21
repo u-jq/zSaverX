@@ -149,7 +149,26 @@ flowchart TD
 
 ## Screenshots
 
-Screenshots of the main application pages will be added after the final UI review.
+### 1.Homepage
+
+![zSaverX Homepage](screenshots/homepage.png)
+![zSaverX Homepage all products](screenshots/homepage%202.png)
+![zSaverX Hompeage with filter](screenshots/homepage%20with%20filters.png)
+![zSaverX Hompeage with filter](screenshots/homepage%20with%20filters%202.png)
+
+### 2. Employee Features
+
+![Employee Dashboard](screenshots/employee%20-%20check%20inventory%20page.png)
+![Employee Audit Logs](screenshots/employee%20-%20audit%20logs%20page.png)
+![Employee Check Reports](screenshots/employee%20-%20review%20report.png)
+![Change password](screenshots/change%20password.png)
+
+### 3. Customer Features
+
+![Customer Favourites](screenshots/customer%20-%20favourite%20page.png)
+![Customer Submit report](screenshots/customer%20-%20submit%20expiry%20report.png)
+![Customer Check report](screenshots/customer%20-%20check%20reports.png)
+![Change password](screenshots/change%20password.png)
 
 ## Installation and Setup
 
@@ -234,6 +253,17 @@ zSaverX includes several security measures to protect user accounts, application
 - Rate limiting currently uses in-memory storage and is not shared across multiple backend instances.
 - The application is a portfolio demonstration and has not undergone a formal security audit.
 
+### Employee Access Control
+
+Employee accounts are assigned to a specific supermarket branch. Employees can only access and manage inventory and review operations within their assigned branch.
+
+This demonstrates:
+- Role-based access control (RBAC) between customers and employees.
+- Branch-level data access restrictions.
+- Backend authorization to prevent employees from accessing other branches' data.
+
+**Demo limitation:** The AWS demo employee account is assigned to one branch for demonstration purposes. Other branches remain available for customer product browsing and price comparison.
+
 ## Future Improvements
 
 - **UI/UX Improvements:** Further refine the interface, navigation and mobile responsiveness.
@@ -245,3 +275,13 @@ zSaverX includes several security measures to protect user accounts, application
 - **Monitoring:** Introduce AWS CloudWatch for application and infrastructure monitoring.
 - **CI/CD:** Implement GitHub Actions to automate testing and deployment.
 - **Performance and Scalability:** Explore database connection pooling, query optimisation and Redis for shared rate-limit storage.
+
+### Expiry Report Submission Enhancements
+- Support photo and video attachments when submitting expiry reports during the testing phase, allowing customers to provide visual evidence of product expiry information.
+- Introduce type-ahead search for product selection to help customers find products more easily when submitting expiry reports.
+- Remove automatic rejection when a submitted product is not found in the existing database. Allow employees to review these submissions instead.
+
+### Product and Category Management
+- Allow employees to approve valid expiry reports involving new products that are not yet in the database.
+- Support creating a new product category when approving a new product that does not fit an existing category.
+- Introduce an additional confirmation step before creating a new category to prevent accidental or duplicate category creation.
