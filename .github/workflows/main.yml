@@ -1,3 +1,4 @@
+
 name: zSaverX CI/CD
 
 on:
@@ -48,13 +49,19 @@ jobs:
         run: |
           find frontend -name "*.js" -print0 | xargs -0 -r -n1 node --check
 
-  deploy-frontend:
-    name: Deploy Frontend to EC2
+  deploy-to-ec2:
+    name: Deploy Frontend and Backend to EC2
     needs:
       - backend-check
       - frontend-check
+
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
     runs-on: ubuntu-latest
+
+    concurrency:
+      group: zsaverx-production-deploy
+      cancel-in-progress: false
 
     permissions:
       id-token: write
@@ -70,13 +77,83 @@ jobs:
       - name: Send deployment command to EC2
         id: deploy
         run: |
+          DEPLOY_SCRIPT=$(cat <<'EOF'
+          set -eu
+
+          REPO="/home/ubuntu/zSaverX"
+          BACKEND="$REPO/expiry-finder"
+          VENV="$BACKEND/.venv"
+
+          echo "Recording current deployed commit..."
+          OLD_COMMIT=$(sudo -u ubuntu git -C "$REPO" rev-parse HEAD)
+
+          echo "Fetching latest code..."
+          sudo -u ubuntu git -C "$REPO" fetch origin
+          sudo -u ubuntu git -C "$REPO" pull --ff-only origin main
+
+          NEW_COMMIT=$(sudo -u ubuntu git -C "$REPO" rev-parse HEAD)
+
+          echo "Previous commit: $OLD_COMMIT"
+          echo "New commit: $NEW_COMMIT"
+
+          echo "Deploying frontend..."
+          rsync -a --no-perms --no-owner --no-group \
+            --exclude=style.css.backup \
+            "$REPO/frontend/" /var/www/zsaverx/
+
+          echo "Checking whether backend changed..."
+          if ! sudo -u ubuntu git -C "$REPO" diff --quiet \
+            "$OLD_COMMIT" "$NEW_COMMIT" -- expiry-finder; then
+
+            echo "Backend changes detected."
+
+            if ! sudo -u ubuntu git -C "$REPO" diff --quiet \
+              "$OLD_COMMIT" "$NEW_COMMIT" -- expiry-finder/requirements.txt; then
+
+              echo "Requirements changed. Installing dependencies..."
+              sudo -u ubuntu "$VENV/bin/pip" install -r "$BACKEND/requirements.txt"
+            else
+              echo "Requirements unchanged. Skipping dependency installation."
+            fi
+
+            echo "Restarting FastAPI..."
+            systemctl restart zsaverx
+
+          else
+            echo "No backend changes. Skipping FastAPI restart."
+          fi
+
+          echo "Checking Nginx configuration..."
+          nginx -t
+
+          echo "Checking API health..."
+          for attempt in $(seq 1 12); do
+            if curl -fsS --max-time 5 \
+              http://127.0.0.1:8000/products >/dev/null; then
+              echo "API health check passed."
+              exit 0
+            fi
+
+            echo "API not ready yet. Attempt $attempt of 12."
+            sleep 5
+          done
+
+          echo "API health check failed."
+          journalctl -u zsaverx -n 50 --no-pager || true
+          exit 1
+          EOF
+          )
+
+          PARAMETERS=$(jq -n --arg script "$DEPLOY_SCRIPT" '{commands: [$script]}')
+
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids "i-004dfbf733242a8ec" \
             --document-name "AWS-RunShellScript" \
-            --comment "Deploy zSaverX frontend from GitHub Actions" \
-            --parameters '{"commands":["set -e","sudo -u ubuntu git -C /home/ubuntu/zSaverX fetch origin","sudo -u ubuntu git -C /home/ubuntu/zSaverX pull --ff-only origin main","rsync -a --no-perms --no-owner --no-group --exclude=style.css.backup /home/ubuntu/zSaverX/frontend/ /var/www/zsaverx/","nginx -t"]}' \
+            --comment "Deploy zSaverX frontend and backend from GitHub Actions" \
+            --parameters "$PARAMETERS" \
             --query "Command.CommandId" \
             --output text)
+
           echo "command_id=$COMMAND_ID" >> "$GITHUB_OUTPUT"
 
       - name: Wait for deployment
@@ -84,3 +161,12 @@ jobs:
           aws ssm wait command-executed \
             --command-id "${{ steps.deploy.outputs.command_id }}" \
             --instance-id "i-004dfbf733242a8ec"
+
+      - name: Display deployment output
+        if: always()
+        run: |
+          aws ssm get-command-invocation \
+            --command-id "${{ steps.deploy.outputs.command_id }}" \
+            --instance-id "i-004dfbf733242a8ec" \
+            --query "StandardOutputContent" \
+            --output text || true
