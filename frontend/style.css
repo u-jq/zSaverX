@@ -1432,3 +1432,74 @@ footer {
     }
 }
 
+/* =========================
+   HOMEPAGE FILTER BAR
+   One horizontal line on all devices
+========================= */
+
+.search-container {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    margin-top: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+}
+
+.search-container input,
+.search-container select {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    height: 44px;
+    padding: 10px 9px;
+    font-size: 13px;
+    border: 1px solid #DCE5ED;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #263747;
+    box-sizing: border-box;
+}
+
+.search-container input {
+    flex: 1.35 0 0;
+}
+
+.search-container select {
+    cursor: pointer;
+}
+
+.search-container input:focus,
+.search-container select:focus {
+    outline: none;
+    border-color: #426F98;
+    box-shadow: 0 0 0 2px rgba(66, 111, 152, 0.12);
+}
+
+/* Keep all controls on one line on smaller screens. */
+
+@media (max-width: 600px) {
+
+    .search-container {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .search-container input,
+    .search-container select {
+        flex: 0 0 145px;
+        min-width: 145px;
+        font-size: 12px;
+    }
+
+    .search-container input {
+        flex-basis: 155px;
+        min-width: 155px;
+    }
+}
+

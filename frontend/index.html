@@ -36,20 +36,11 @@
             <input
                 type="text"
                 id="productSearch"
-                placeholder="Search for products..."
+                placeholder="Search products..."
+                aria-label="Search products"
             >
 
-            <select id="locationSelect">
-                <option value="">All Locations & Supermarkets</option>
-                <option value="Hougang">Hougang</option>
-                <option value="Sengkang">Sengkang</option>
-                <option value="Serangoon">Serangoon</option>
-                <option value="FairPrice">FairPrice</option>
-                <option value="Cold Storage">Cold Storage</option>
-                <option value="Giant">Giant</option>
-            </select>
-
-            <select id="categorySelect">
+            <select id="categorySelect" aria-label="Category">
                 <option value="">All Categories</option>
                 <option value="Bakery">Bakery</option>
                 <option value="Beauty Masks">Beauty Masks</option>
@@ -60,43 +51,56 @@
                 <option value="Supplements">Supplements</option>
             </select>
 
-            <select id="sortSelect">
-                <option value="">Sort by</option>
-                <option value="price-low">Lowest price</option>
-                <option value="price-high">Highest price</option>
-                <option value="expiry-early">Earliest expiry</option>
-                <option value="expiry-late">Latest expiry</option>
+            <select id="locationSelect" aria-label="Location">
+                <option value="">All Locations</option>
+                <option value="Hougang">Hougang</option>
+                <option value="Sengkang">Sengkang</option>
+                <option value="Serangoon">Serangoon</option>
             </select>
 
-            <button id="searchButton">Search</button>
+            <select id="supermarketSelect" aria-label="Supermarket">
+                <option value="">All Supermarkets</option>
+                <option value="FairPrice">FairPrice</option>
+                <option value="Cold Storage">Cold Storage</option>
+                <option value="Giant">Giant</option>
+            </select>
+
+            <select id="sortPriceSelect" aria-label="Sort by price">
+                <option value="">Price: Default</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+            </select>
+
+            <select id="sortExpirySelect" aria-label="Sort by expiry">
+                <option value="">Expiry: Default</option>
+                <option value="expiry-early">Expiry: Earliest</option>
+                <option value="expiry-late">Expiry: Latest</option>
+            </select>
 
         </div>
 
         <p id="searchMessage"></p>
     </section>
 
+    <section>
+        <h2>Near Expiry Deals</h2>
+        <p>Discover products that are approaching their expiry dates.</p>
 
+        <div class="deals-controls">
+            <select id="dealsExpiryFilter">
+                <option value="0">Expiring today</option>
+                <option value="3">Within 3 days</option>
+                <option value="5">Within 5 days</option>
+                <option value="7" selected>Within 7 days</option>
+            </select>
+        </div>
 
-<section>
-    <h2>Near Expiry Deals</h2>
-    <p>Discover products that are approaching their expiry dates.</p>
+        <div id="dealsList"></div>
 
-    <div class="deals-controls">
-        <select id="dealsExpiryFilter">
-        <option value="0">Expiring today</option>
-        <option value="3">Within 3 days</option>
-        <option value="5">Within 5 days</option>
-        <option value="7" selected>Within 7 days</option>
-    </select>
-    </div>
-
-    <div id="dealsList"></div>
-
-    <button id="toggleDealsButton" type="button">
-        View All Deals
-    </button>
-</section>
-
+        <button id="toggleDealsButton" type="button">
+            View All Deals
+        </button>
+    </section>
 
     <section>
         <h2>All Products</h2>

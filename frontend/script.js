@@ -1,33 +1,26 @@
 
+console.log("JavaScript is connected!");
+
+// =========================
+// HOMEPAGE ELEMENTS
+// =========================
+
 const searchBox = document.getElementById("productSearch");
-const searchButton = document.getElementById("searchButton");
 const searchMessage = document.getElementById("searchMessage");
 const productList = document.getElementById("productList");
 const dealsList = document.getElementById("dealsList");
 const dealsExpiryFilter = document.getElementById("dealsExpiryFilter");
 const toggleDealsButton = document.getElementById("toggleDealsButton");
 
-let showAllDeals = false;
 const locationSelect = document.getElementById("locationSelect");
-const sortSelect = document.getElementById("sortSelect");
+const supermarketSelect = document.getElementById("supermarketSelect");
+const sortPriceSelect = document.getElementById("sortPriceSelect");
+const sortExpirySelect = document.getElementById("sortExpirySelect");
 const categorySelect = document.getElementById("categorySelect");
 
-console.log("JavaScript is connected!");
-
+let showAllDeals = false;
 let allProducts = [];
 let allListings = [];
-
-const supermarkets = [
-    "FairPrice",
-    "Cold Storage",
-    "Giant"
-];
-
-const locations = [
-    "Hougang",
-    "Sengkang",
-    "Serangoon"
-];
 
 
 // =========================
@@ -53,7 +46,6 @@ function getCurrentUser() {
 // =========================
 
 async function getCustomerFavorites() {
-
     try {
         const response = await fetch(`${API_BASE_URL}/favorites`, {
             credentials: "include"
@@ -73,7 +65,6 @@ async function getCustomerFavorites() {
 
 
 function createFavoriteButton(productId, currentUser, favoritesPromise) {
-
     if (currentUser && currentUser.role !== "customer") {
         return null;
     }
@@ -84,12 +75,10 @@ function createFavoriteButton(productId, currentUser, favoritesPromise) {
     button.textContent = "Add to Favourites";
 
     if (currentUser && currentUser.role === "customer") {
-
         button.disabled = true;
         button.textContent = "Checking...";
 
         favoritesPromise.then(favorites => {
-
             const alreadySaved = favorites.some(favorite =>
                 Number(favorite.product_id) === Number(productId)
             );
@@ -101,12 +90,10 @@ function createFavoriteButton(productId, currentUser, favoritesPromise) {
                 button.textContent = "Add to Favourites";
                 button.disabled = false;
             }
-
         });
     }
 
     button.addEventListener("click", async function(event) {
-
         event.stopPropagation();
 
         if (!currentUser) {
@@ -121,26 +108,24 @@ function createFavoriteButton(productId, currentUser, favoritesPromise) {
         button.disabled = true;
         button.textContent = "Saving...";
 
-                const csrfToken = sessionStorage.getItem("csrf_token");
+        const csrfToken = sessionStorage.getItem("csrf_token");
 
         if (!csrfToken) {
             button.disabled = false;
             button.textContent = "Add to Favourites";
+
             alert("Your security token is missing. Please log in again.");
             return;
         }
 
         try {
-
             const response = await fetch(`${API_BASE_URL}/favorites`, {
                 method: "POST",
                 credentials: "include",
-
                 headers: {
                     "Content-Type": "application/json",
                     "X-CSRF-Token": csrfToken
                 },
-
                 body: JSON.stringify({
                     product_id: productId
                 })
@@ -166,7 +151,6 @@ function createFavoriteButton(productId, currentUser, favoritesPromise) {
             button.classList.add("saved");
 
         } catch (error) {
-
             button.textContent = "Add to Favourites";
             button.disabled = false;
 
@@ -219,8 +203,6 @@ function getDaysUntilExpiry(expiryDate) {
     if (!expiryDate) return null;
 
     const dateString = String(expiryDate);
-
-    // Parse date-only values using local calendar dates.
     const parts = dateString.substring(0, 10).split("-");
 
     if (parts.length !== 3) return null;
@@ -467,26 +449,26 @@ function displayListings(listings) {
 function filterListings(listings) {
     const searchTerm = searchBox.value.toLowerCase().trim();
     const selectedLocation = locationSelect.value;
+    const selectedSupermarket = supermarketSelect.value;
     const selectedCategory = categorySelect.value;
 
-    const isSupermarketSelected =
-        supermarkets.includes(selectedLocation);
-
     return listings.filter(listing => {
+        const productName = String(listing.product_name || "").toLowerCase();
+
         const matchesName =
-            listing.product_name.toLowerCase().includes(searchTerm);
+            productName.includes(searchTerm);
 
         const matchesCategory =
             selectedCategory === "" ||
             listing.category === selectedCategory;
 
         const matchesLocation =
-            !locations.includes(selectedLocation) ||
+            selectedLocation === "" ||
             listing.location === selectedLocation;
 
         const matchesSupermarket =
-            !isSupermarketSelected ||
-            listing.supermarket === selectedLocation;
+            selectedSupermarket === "" ||
+            listing.supermarket === selectedSupermarket;
 
         return (
             matchesName &&
@@ -494,6 +476,61 @@ function filterListings(listings) {
             matchesLocation &&
             matchesSupermarket
         );
+    });
+}
+
+
+// =========================
+// SORT LISTINGS
+// =========================
+
+function sortListings(listings, priceSort, expirySort) {
+    return [...listings].sort((a, b) => {
+        // Price is the primary sort when selected.
+        if (priceSort === "price-low" || priceSort === "price-high") {
+            const priceA = getEffectivePrice(a);
+            const priceB = getEffectivePrice(b);
+
+            const safePriceA = Number.isFinite(priceA)
+                ? priceA
+                : Number.POSITIVE_INFINITY;
+
+            const safePriceB = Number.isFinite(priceB)
+                ? priceB
+                : Number.POSITIVE_INFINITY;
+
+            const priceDifference = priceSort === "price-low"
+                ? safePriceA - safePriceB
+                : safePriceB - safePriceA;
+
+            if (priceDifference !== 0) {
+                return priceDifference;
+            }
+        }
+
+        // Expiry is the secondary sort when price is also selected.
+        if (expirySort === "expiry-early") {
+            return (
+                getExpiryTimestamp(a.expiry_date) -
+                getExpiryTimestamp(b.expiry_date)
+            );
+        }
+
+        if (expirySort === "expiry-late") {
+            const dateA = getExpiryTimestamp(a.expiry_date);
+            const dateB = getExpiryTimestamp(b.expiry_date);
+
+            if (!Number.isFinite(dateA) && !Number.isFinite(dateB)) {
+                return 0;
+            }
+
+            if (!Number.isFinite(dateA)) return 1;
+            if (!Number.isFinite(dateB)) return -1;
+
+            return dateB - dateA;
+        }
+
+        return 0;
     });
 }
 
@@ -507,8 +544,9 @@ function displayNearExpiryDeals(listings) {
 
     dealsList.replaceChildren();
 
-    const expiryLimit = Number(dealsExpiryFilter?.value || 7);
-    const selectedSort = sortSelect.value;
+    const expiryLimit = Number(dealsExpiryFilter.value || 7);
+    const selectedPriceSort = sortPriceSelect.value;
+    const selectedExpirySort = sortExpirySelect.value;
 
     let nearExpiryListings = listings
         .map(listing => ({
@@ -521,44 +559,20 @@ function displayNearExpiryDeals(listings) {
             listing.daysUntilExpiry <= expiryLimit
         );
 
-    // Apply the selected sorting option to Near Expiry Deals.
-
-    if (selectedSort === "price-low") {
-
-        nearExpiryListings.sort((a, b) =>
-            getEffectivePrice(a) - getEffectivePrice(b)
+    // Apply the selected sorting options.
+    if (selectedPriceSort || selectedExpirySort) {
+        nearExpiryListings = sortListings(
+            nearExpiryListings,
+            selectedPriceSort,
+            selectedExpirySort
         );
-
-    } else if (selectedSort === "price-high") {
-
-        nearExpiryListings.sort((a, b) =>
-            getEffectivePrice(b) - getEffectivePrice(a)
-        );
-
-    } else if (selectedSort === "expiry-early") {
-
-        nearExpiryListings.sort((a, b) =>
-            getExpiryTimestamp(a.expiry_date) -
-            getExpiryTimestamp(b.expiry_date)
-        );
-
-    } else if (selectedSort === "expiry-late") {
-
-        nearExpiryListings.sort((a, b) =>
-            getExpiryTimestamp(b.expiry_date) -
-            getExpiryTimestamp(a.expiry_date)
-        );
-
     } else {
-
         // Default: earliest expiry first.
         nearExpiryListings.sort((a, b) =>
             getExpiryTimestamp(a.expiry_date) -
             getExpiryTimestamp(b.expiry_date)
         );
-
     }
-
 
     if (nearExpiryListings.length === 0) {
         const message = document.createElement("p");
@@ -567,10 +581,7 @@ function displayNearExpiryDeals(listings) {
 
         dealsList.appendChild(message);
 
-        if (toggleDealsButton) {
-            toggleDealsButton.style.display = "none";
-        }
-
+        toggleDealsButton.style.display = "none";
         return;
     }
 
@@ -639,6 +650,7 @@ function displayNearExpiryDeals(listings) {
             badge.textContent = `${discountPercent}% OFF`;
 
             dealCard.appendChild(badge);
+
         } else {
             price.textContent =
                 `Price: $${originalPrice.toFixed(2)}`;
@@ -657,56 +669,14 @@ function displayNearExpiryDeals(listings) {
     });
 
     // Show or hide the View All button.
-    if (toggleDealsButton) {
-        if (nearExpiryListings.length <= 3) {
-            toggleDealsButton.style.display = "none";
-        } else {
-            toggleDealsButton.style.display = "block";
-            toggleDealsButton.textContent = showAllDeals
-                ? "Show Less"
-                : `View All ${nearExpiryListings.length} Deals`;
-        }
+    if (nearExpiryListings.length <= 3) {
+        toggleDealsButton.style.display = "none";
+    } else {
+        toggleDealsButton.style.display = "block";
+        toggleDealsButton.textContent = showAllDeals
+            ? "Show Less"
+            : `View All ${nearExpiryListings.length} Deals`;
     }
-}
-
-
-// =========================
-// SORT LISTINGS
-// =========================
-
-function sortListings(listings, sortOption) {
-    if (sortOption === "price-low") {
-        listings.sort((a, b) =>
-            getEffectivePrice(a) - getEffectivePrice(b)
-        );
-    }
-
-    if (sortOption === "price-high") {
-        listings.sort((a, b) =>
-            getEffectivePrice(b) - getEffectivePrice(a)
-        );
-    }
-
-    if (sortOption === "expiry-early") {
-        listings.sort((a, b) =>
-            getExpiryTimestamp(a.expiry_date) -
-            getExpiryTimestamp(b.expiry_date)
-        );
-    }
-
-    if (sortOption === "expiry-late") {
-        listings.sort((a, b) => {
-            const dateA = getExpiryTimestamp(a.expiry_date);
-            const dateB = getExpiryTimestamp(b.expiry_date);
-
-            if (!Number.isFinite(dateA)) return 1;
-            if (!Number.isFinite(dateB)) return -1;
-
-            return dateB - dateA;
-        });
-    }
-
-    return listings;
 }
 
 
@@ -728,38 +698,31 @@ async function getProducts() {
             throw new Error("Invalid product data received.");
         }
 
-        displayProducts(allProducts);
+        // Load inventory listings.
+        const listingsResponse = await fetch(`${API_BASE_URL}/listings`);
 
-        // Load all inventory listings for the deals section.
-        try {
-            const listingsResponse = await fetch(`${API_BASE_URL}/listings`);
-
-            if (!listingsResponse.ok) {
-                throw new Error("Unable to retrieve inventory listings.");
-            }
-
-            allListings = await listingsResponse.json();
-
-            if (!Array.isArray(allListings)) {
-                throw new Error("Invalid inventory data received.");
-            }
-
-            displayNearExpiryDeals(allListings);
-
-        } catch (error) {
-            console.error("Unable to load near expiry deals:", error);
-
-            if (dealsList) {
-                dealsList.textContent =
-                    "Unable to load near expiry deals.";
-            }
+        if (!listingsResponse.ok) {
+            throw new Error("Unable to retrieve inventory listings.");
         }
 
+        allListings = await listingsResponse.json();
+
+        if (!Array.isArray(allListings)) {
+            throw new Error("Invalid inventory data received.");
+        }
+
+        // Display the homepage using the current filter settings.
+        performSearch();
+
     } catch (error) {
-        console.error("Unable to load products:", error);
+        console.error("Unable to load homepage data:", error);
 
         searchMessage.textContent = error.message;
         searchMessage.className = "search-error";
+
+        if (dealsList) {
+            dealsList.textContent = "Unable to load near expiry deals.";
+        }
     }
 }
 
@@ -768,44 +731,65 @@ async function getProducts() {
 // SEARCH AND FILTER
 // =========================
 
-async function performSearch() {
+function performSearch() {
     try {
         const selectedLocation = locationSelect.value;
-        const selectedSort = sortSelect.value;
+        const selectedSupermarket = supermarketSelect.value;
+        const selectedPriceSort = sortPriceSelect.value;
+        const selectedExpirySort = sortExpirySelect.value;
 
-        const isSortSelected = selectedSort !== "";
-
-        // Use the same filtered listings for both sections.
+        // Apply all filters together to inventory listings.
         let matchingListings = filterListings(allListings);
 
-        // Update Near Expiry Deals using the active filters.
-        // Its own sorting always remains earliest expiry first.
+        // Update Near Expiry Deals using the same active filters.
         displayNearExpiryDeals(matchingListings);
 
-        // If no listing filters are active,
-        // show the normal product catalogue.
-        if (
-            selectedLocation === "" &&
-            !isSortSelected &&
-            searchBox.value.trim() === ""
-        ) {
-            const matchingProducts = allProducts.filter(product =>
-                categorySelect.value === "" ||
-                product[2] === categorySelect.value
-            );
+        // Location, supermarket or sorting requires inventory listings.
+        const inventoryFilterActive =
+            selectedLocation !== "" ||
+            selectedSupermarket !== "" ||
+            selectedPriceSort !== "" ||
+            selectedExpirySort !== "";
+
+        if (!inventoryFilterActive) {
+            // Show the normal product catalogue when no inventory-specific
+            // filters are selected. Search and category still work.
+            const searchTerm = searchBox.value.toLowerCase().trim();
+            const selectedCategory = categorySelect.value;
+
+            const matchingProducts = allProducts.filter(product => {
+                const matchesName =
+                    String(product[1] || "")
+                        .toLowerCase()
+                        .includes(searchTerm);
+
+                const matchesCategory =
+                    selectedCategory === "" ||
+                    product[2] === selectedCategory;
+
+                return matchesName && matchesCategory;
+            });
 
             displayProducts(matchingProducts);
 
-            searchMessage.textContent = "";
-            searchMessage.className = "";
+            if (matchingProducts.length === 0) {
+                searchMessage.textContent =
+                    "No matching products found.";
+
+                searchMessage.className = "search-error";
+            } else {
+                searchMessage.textContent = "";
+                searchMessage.className = "";
+            }
 
             return;
         }
 
-        // Apply the selected sort to the main product results.
+        // Sort the filtered inventory listings.
         matchingListings = sortListings(
             matchingListings,
-            selectedSort
+            selectedPriceSort,
+            selectedExpirySort
         );
 
         if (matchingListings.length === 0) {
@@ -842,30 +826,45 @@ async function performSearch() {
 // EVENT LISTENERS
 // =========================
 
-locationSelect.addEventListener("change", function() {
-    searchMessage.textContent = "";
+// Search automatically as the user types.
+searchBox.addEventListener("input", function() {
+    showAllDeals = false;
     performSearch();
 });
 
-categorySelect.addEventListener("change", performSearch);
-
-sortSelect.addEventListener("change", performSearch);
-
-searchButton.addEventListener("click", performSearch);
-
-searchBox.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        performSearch();
-    }
+// All filters automatically update the results.
+categorySelect.addEventListener("change", function() {
+    showAllDeals = false;
+    performSearch();
 });
 
-searchBox.addEventListener("input", performSearch);
+locationSelect.addEventListener("change", function() {
+    showAllDeals = false;
+    performSearch();
+});
 
+supermarketSelect.addEventListener("change", function() {
+    showAllDeals = false;
+    performSearch();
+});
+
+sortPriceSelect.addEventListener("change", function() {
+    showAllDeals = false;
+    performSearch();
+});
+
+sortExpirySelect.addEventListener("change", function() {
+    showAllDeals = false;
+    performSearch();
+});
+
+// Near Expiry Deals time filter.
 dealsExpiryFilter.addEventListener("change", function() {
     showAllDeals = false;
     performSearch();
 });
 
+// View All / Show Less button.
 toggleDealsButton.addEventListener("click", function() {
     showAllDeals = !showAllDeals;
     performSearch();
