@@ -33,8 +33,9 @@ jobs:
           python -m compileall -q expiry-finder
 
       - name: Run automated tests
+        working-directory: expiry-finder
         run: |
-          python -m pytest expiry-finder/tests/ -v
+          python -m pytest tests/ -v
 
   frontend-check:
     name: Frontend JavaScript Check
