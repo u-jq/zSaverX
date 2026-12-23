@@ -19,6 +19,7 @@ const sortExpirySelect = document.getElementById("sortExpirySelect");
 const categorySelect = document.getElementById("categorySelect");
 
 let showAllDeals = false;
+let activeSort = "";
 let allProducts = [];
 let allListings = [];
 
@@ -486,54 +487,44 @@ function filterListings(listings) {
 
 function sortListings(listings, priceSort, expirySort) {
     return [...listings].sort((a, b) => {
-        // Price is the primary sort when selected.
-        if (priceSort === "price-low" || priceSort === "price-high") {
+
+        if (activeSort === "price") {
             const priceA = getEffectivePrice(a);
             const priceB = getEffectivePrice(b);
 
-            const safePriceA = Number.isFinite(priceA)
-                ? priceA
-                : Number.POSITIVE_INFINITY;
+            if (!Number.isFinite(priceA) && !Number.isFinite(priceB)) return 0;
+            if (!Number.isFinite(priceA)) return 1;
+            if (!Number.isFinite(priceB)) return -1;
 
-            const safePriceB = Number.isFinite(priceB)
-                ? priceB
-                : Number.POSITIVE_INFINITY;
+            if (priceSort === "price-low") {
+                return priceA - priceB;
+            }
 
-            const priceDifference = priceSort === "price-low"
-                ? safePriceA - safePriceB
-                : safePriceB - safePriceA;
-
-            if (priceDifference !== 0) {
-                return priceDifference;
+            if (priceSort === "price-high") {
+                return priceB - priceA;
             }
         }
 
-        // Expiry is the secondary sort when price is also selected.
-        if (expirySort === "expiry-early") {
-            return (
-                getExpiryTimestamp(a.expiry_date) -
-                getExpiryTimestamp(b.expiry_date)
-            );
-        }
-
-        if (expirySort === "expiry-late") {
+        if (activeSort === "expiry") {
             const dateA = getExpiryTimestamp(a.expiry_date);
             const dateB = getExpiryTimestamp(b.expiry_date);
 
-            if (!Number.isFinite(dateA) && !Number.isFinite(dateB)) {
-                return 0;
-            }
-
+            if (!Number.isFinite(dateA) && !Number.isFinite(dateB)) return 0;
             if (!Number.isFinite(dateA)) return 1;
             if (!Number.isFinite(dateB)) return -1;
 
-            return dateB - dateA;
+            if (expirySort === "expiry-early") {
+                return dateA - dateB;
+            }
+
+            if (expirySort === "expiry-late") {
+                return dateB - dateA;
+            }
         }
 
         return 0;
     });
 }
-
 
 // =========================
 // NEAR EXPIRY DEALS
@@ -849,11 +840,13 @@ supermarketSelect.addEventListener("change", function() {
 });
 
 sortPriceSelect.addEventListener("change", function() {
+    activeSort = "price";
     showAllDeals = false;
     performSearch();
 });
 
 sortExpirySelect.addEventListener("change", function() {
+    activeSort = "expiry";
     showAllDeals = false;
     performSearch();
 });
