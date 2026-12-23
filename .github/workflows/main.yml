@@ -58,6 +58,7 @@ jobs:
 
   deploy-to-ec2:
     name: Deploy Frontend and Backend to EC2
+
     needs:
       - backend-check
       - frontend-check
@@ -91,17 +92,110 @@ jobs:
           BACKEND="$REPO/expiry-finder"
           VENV="$BACKEND/.venv"
 
-          echo "Recording current deployed commit..."
+          OLD_COMMIT=""
+          NEW_COMMIT=""
+          ROLLBACK_ENABLED=0
+          BACKEND_CHANGED=0
+
+          rollback_on_failure() {
+            EXIT_CODE=$?
+
+            if [ "$EXIT_CODE" -eq 0 ] || [ "$ROLLBACK_ENABLED" -ne 1 ]; then
+              return
+            fi
+
+            echo "========================================"
+            echo "DEPLOYMENT FAILED - STARTING ROLLBACK"
+            echo "========================================"
+
+            trap - EXIT
+            set +e
+
+            echo "Restoring previous Git commit..."
+            sudo -u ubuntu git -C "$REPO" reset --hard "$OLD_COMMIT"
+
+            RESET_STATUS=$?
+
+            if [ "$RESET_STATUS" -eq 0 ]; then
+
+              echo "Restoring previous frontend..."
+              rsync -a --no-perms --no-owner --no-group \
+                --exclude=style.css.backup \
+                "$REPO/frontend/" /var/www/zsaverx/
+
+              if [ "$BACKEND_CHANGED" -eq 1 ]; then
+                echo "Restoring previous backend dependencies..."
+                sudo -u ubuntu "$VENV/bin/pip" install \
+                  -r "$BACKEND/requirements.txt"
+
+                echo "Restarting FastAPI with previous code..."
+                systemctl restart zsaverx
+              fi
+
+              echo "Checking Nginx configuration..."
+              nginx -t
+
+              echo "Checking API recovery..."
+
+              RECOVERED=0
+
+              for attempt in $(seq 1 12); do
+                if curl -fsS --max-time 5 \
+                  http://127.0.0.1:8000/products >/dev/null; then
+                  echo "Rollback health check passed."
+                  RECOVERED=1
+                  break
+                fi
+
+                echo "Waiting for API recovery. Attempt $attempt of 12."
+                sleep 5
+              done
+
+              if [ "$RECOVERED" -eq 1 ]; then
+                echo "Previous application version restored successfully."
+              else
+                echo "WARNING: Rollback completed but API health check failed."
+                journalctl -u zsaverx -n 50 --no-pager
+              fi
+
+            else
+              echo "ERROR: Could not restore previous Git commit."
+            fi
+
+            echo "Rollback attempt finished."
+            exit "$EXIT_CODE"
+          }
+
+          trap 'rollback_on_failure' EXIT
+
+          echo "Checking for tracked local changes..."
+
+          if ! sudo -u ubuntu git -C "$REPO" diff --quiet; then
+            echo "ERROR: Tracked uncommitted changes found."
+            exit 1
+          fi
+
+          if ! sudo -u ubuntu git -C "$REPO" diff --cached --quiet; then
+            echo "ERROR: Staged changes found."
+            exit 1
+          fi
+
+          echo "Recording currently deployed commit..."
           OLD_COMMIT=$(sudo -u ubuntu git -C "$REPO" rev-parse HEAD)
+
+          echo "Previous commit: $OLD_COMMIT"
 
           echo "Fetching latest code..."
           sudo -u ubuntu git -C "$REPO" fetch origin
+
+          echo "Updating production repository..."
           sudo -u ubuntu git -C "$REPO" pull --ff-only origin main
 
           NEW_COMMIT=$(sudo -u ubuntu git -C "$REPO" rev-parse HEAD)
 
-          echo "Previous commit: $OLD_COMMIT"
           echo "New commit: $NEW_COMMIT"
+
+          ROLLBACK_ENABLED=1
 
           echo "Deploying frontend..."
           rsync -a --no-perms --no-owner --no-group \
@@ -109,8 +203,11 @@ jobs:
             "$REPO/frontend/" /var/www/zsaverx/
 
           echo "Checking whether backend changed..."
+
           if ! sudo -u ubuntu git -C "$REPO" diff --quiet \
             "$OLD_COMMIT" "$NEW_COMMIT" -- expiry-finder; then
+
+            BACKEND_CHANGED=1
 
             echo "Backend changes detected."
 
@@ -118,7 +215,10 @@ jobs:
               "$OLD_COMMIT" "$NEW_COMMIT" -- expiry-finder/requirements.txt; then
 
               echo "Requirements changed. Installing dependencies..."
-              sudo -u ubuntu "$VENV/bin/pip" install -r "$BACKEND/requirements.txt"
+
+              sudo -u ubuntu "$VENV/bin/pip" install \
+                -r "$BACKEND/requirements.txt"
+
             else
               echo "Requirements unchanged. Skipping dependency installation."
             fi
@@ -134,9 +234,11 @@ jobs:
           nginx -t
 
           echo "Checking API health..."
+
           for attempt in $(seq 1 12); do
             if curl -fsS --max-time 5 \
               http://127.0.0.1:8000/products >/dev/null; then
+
               echo "API health check passed."
               exit 0
             fi
@@ -156,7 +258,7 @@ jobs:
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids "i-004dfbf733242a8ec" \
             --document-name "AWS-RunShellScript" \
-            --comment "Deploy zSaverX frontend and backend from GitHub Actions" \
+            --comment "Deploy zSaverX with automatic rollback" \
             --parameters "$PARAMETERS" \
             --query "Command.CommandId" \
             --output text)
