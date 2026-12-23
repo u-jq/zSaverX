@@ -1503,20 +1503,52 @@ footer {
     }
 }
 
+
 /* =========================
-   MOBILE NAVIGATION - SLIMMER BUTTONS
-   Desktop styling remains unchanged
+   MOBILE HOMEPAGE FILTERS
+   Desktop remains unchanged
 ========================= */
 
 @media (max-width: 600px) {
-    .auth-buttons {
+
+    .search-container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
         gap: 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 5px;
     }
 
-    .auth-btn {
-        padding: 5px 10px;
+    .search-container input,
+    .search-container select {
+        flex: 0 0 132px;
+        width: 132px;
+        min-width: 132px;
+        height: 38px;
+        padding: 6px 8px;
         font-size: 11px;
-        line-height: 1.3;
-        border-radius: 30px;
+        box-sizing: border-box;
+    }
+
+    .search-container input {
+        flex-basis: 145px;
+        width: 145px;
+        min-width: 145px;
+    }
+
+    .sorting-container select {
+        height: 38px;
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .deals-controls select {
+        height: 38px;
+        padding: 6px 8px;
+        font-size: 12px;
     }
 }
