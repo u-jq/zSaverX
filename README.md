@@ -130,11 +130,15 @@ Customers can save favourite products, submit expiry reports and check the statu
 | Authentication | PyJWT | JWT-based authentication |
 | Password Security | pwdlib / Argon2 | Password hashing |
 | Rate Limiting | SlowAPI | API request rate limiting |
-| Web Server | Nginx | Static frontend hosting and reverse proxy |  
+| Web Server | Nginx | Static frontend hosting and reverse proxy |
 | HTTPS | Let's Encrypt / Certbot | TLS certificate and automatic renewal |
 | Cloud Platform | AWS EC2 | Application hosting |
 | Operating System | Ubuntu Server 24.04 LTS | Cloud server environment |
 | Process Management | systemd | Backend service management |
+| CI/CD | GitHub Actions | Automated code checks and deployment workflow |
+| AWS Authentication | IAM OIDC federation | Short-lived AWS credentials for GitHub Actions |
+| Deployment Management | AWS Systems Manager (SSM) | Remotely runs deployment commands on EC2 |
+| Monitoring | Amazon CloudWatch | EC2 metrics, dashboards and alarms |
 | Version Control | Git | Source code version control |
 | Code Hosting | GitHub | Repository hosting |
 
@@ -155,7 +159,7 @@ The application is deployed on an AWS EC2 instance running Ubuntu Server 24.04 L
 
 - **Amazon EC2:** Hosts the application and PostgreSQL database.
 - **Nginx:** Serves the frontend and acts as a reverse proxy for backend API requests.
-- **FastAPI / Uvicorn:** Runs as a managed systemd service and listens locally on the server.
+- **FastAPI / Uvicorn:** Runs as the `zsaverx.service` systemd service and listens locally on the server.
 - **PostgreSQL:** Stores application data locally on the EC2 instance.
 
 The database is not exposed directly to the public internet. External web requests reach Nginx, which handles frontend delivery and forwards API requests to the backend.
@@ -180,6 +184,35 @@ flowchart TD
 ```
 
 **Deployment note:** The public demo is available through the custom domain `zsaverx.com` and `www.zsaverx.com`. DNS records point to the EC2 instance, and HTTPS is enabled using a Let's Encrypt certificate managed by Certbot. Certbot's scheduled renewal task is enabled.
+
+### CI/CD Deployment Workflow
+
+GitHub Actions automates code validation and deployment to the EC2 instance when changes are pushed to the `main` branch.
+
+The workflow contains three jobs:
+
+1. **Backend check:** Sets up Python, installs the backend requirements and compiles the Python source files to check for syntax errors.
+2. **Frontend check:** Sets up Node.js and runs syntax checks against the frontend JavaScript files.
+3. **Deployment:** Runs only after both checks pass and the workflow is triggered by a push to `main`.
+
+The deployment job uses **GitHub Actions OIDC federation** to obtain temporary AWS credentials. It then uses **AWS Systems Manager (SSM)** to run the deployment script on EC2. This avoids storing long-lived AWS access keys as GitHub repository secrets.
+
+The deployment script:
+
+- Fetches and fast-forwards the EC2 working copy from the `main` branch.
+- Synchronises frontend files to the Nginx web directory.
+- Checks whether backend files have changed before restarting the FastAPI service.
+- Installs backend dependencies only when `requirements.txt` has changed.
+- Tests the Nginx configuration before completing deployment.
+- Checks the backend API health using the products endpoint.
+
+Frontend changes are published without unnecessarily restarting the backend. Backend changes trigger a service restart, while documentation-only changes do not require a backend restart.
+
+**Scope:** The workflow performs Python compilation and JavaScript syntax checks; it does not yet run a comprehensive automated test suite or database migrations. Database schema changes therefore require a separate, carefully managed process.
+
+### Monitoring
+
+The Amazon CloudWatch Agent runs on the EC2 instance and publishes infrastructure metrics to CloudWatch. CloudWatch dashboards and alarms are configured to support visibility into the server's operating condition.
 
 ## Security
 
@@ -212,8 +245,8 @@ The current application applies the following limits:
 ### Known Security Limitations
 
 - The current demo uses in-memory rate-limit storage. Limits are not shared across multiple backend instances.
-- HTTPS is enabled using a Let's Encrypt certificate. Certificate renewal is scheduled automatically through Certbot.
 - The application has not undergone a formal security audit.
+- The current deployment is a single-EC2 portfolio environment, not a highly available production architecture.
 - The project is a portfolio demonstration and is not intended for handling real supermarket inventory or sensitive production data.
 
 ## Database
@@ -353,13 +386,12 @@ See [DEVELOPMENT_JOURNAL.md](DEVELOPMENT_JOURNAL.md).
 
 ### Cloud and DevOps
 
-- Explore Amazon S3 and CloudFront for frontend hosting.
+- Introduce Terraform for infrastructure as code and repeatable environment provisioning.
+- Add automated backend API tests using pytest and FastAPI TestClient, plus broader frontend testing.
+- Evaluate Amazon S3 and CloudFront for frontend hosting.
 - Evaluate Amazon RDS for managed PostgreSQL hosting.
-- Introduce Terraform for infrastructure as code.
-- Implement AWS CloudWatch monitoring and alerting.
-- Introduce automated backend API tests using pytest and FastAPI TestClient.
-- Implement GitHub Actions for continuous integration and deployment.
 - Improve application scalability, database connection management and shared rate-limit storage.
+- Develop a controlled database migration process for future schema changes.
 
 ---
 
