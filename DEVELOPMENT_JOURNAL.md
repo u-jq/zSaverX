@@ -12,6 +12,8 @@ The goal is to record not only what was implemented, but also why certain decisi
 4. [Security Implementation](#4-security-implementation)
 5. [Lessons Learned](#5-lessons-learned)
 6. [Future Improvements](#6-future-improvements)
+7. [Cloud Infrastructure & DevOps Progress](#7-cloud-infrastructure--devops-progress)
+8. [Terraform Learning Journal](#8-terraform-learning-journal)
 
 ---
 
@@ -990,27 +992,31 @@ This would help identify regressions earlier and improve confidence when introdu
 
 zSaverX has now been deployed to AWS and is publicly accessible through its custom domain. The current portfolio deployment uses a single Amazon EC2 instance running Ubuntu Server 24.04 LTS.
 
-The deployed architecture currently includes:
+The deployed portfolio architecture currently includes:
 
-- Amazon EC2 hosting the application and PostgreSQL database.
+- An Amazon EC2 instance running Ubuntu Server 24.04 LTS and hosting the application and PostgreSQL database.
 - Nginx serving the frontend and acting as a reverse proxy for the FastAPI backend.
-- FastAPI running under systemd with Uvicorn bound to the local server interface.
+- FastAPI running as a `systemd` service, with Uvicorn bound to the local server interface.
+- PostgreSQL 16 running on the instance and not exposed directly to the public internet.
 - DNS records for `zsaverx.com` and `www.zsaverx.com` pointing to the EC2 public IPv4 address.
-- HTTPS enabled for both domain names using a Let's Encrypt certificate issued and deployed through Certbot.
-- Certbot's scheduled renewal task enabled for certificate renewal.
-- PostgreSQL kept off the public internet, with external web traffic handled through Nginx.
+- HTTPS for both domain names using a Let's Encrypt certificate managed by Certbot.
+- Certbot's scheduled certificate-renewal task.
+- AWS Systems Manager (SSM) Agent for instance management.
+- The Amazon CloudWatch Agent publishing host-level memory and disk metrics to the `zSaverX` namespace.
 
-The deployment process provided practical experience with Linux server administration, AWS security groups, DNS configuration, Nginx, systemd services, TLS certificates and troubleshooting a live application.
+The deployment process provided practical experience with Linux server administration, AWS security groups, DNS configuration, Nginx, `systemd`, TLS certificates, SSM, CloudWatch monitoring and troubleshooting a live application.
 
-Further cloud improvements could include:
+The current deployment is a single-instance portfolio environment. It demonstrates practical cloud operations but is not a highly available, multi-AZ architecture.
 
-- Hosting static frontend assets using Amazon S3 and CloudFront.
+Further improvements could include:
+
+- Evaluating Amazon S3 and CloudFront for static frontend hosting.
 - Evaluating Amazon RDS for managed PostgreSQL hosting.
-- Introducing Docker for consistent application packaging.
-- Implementing Terraform for infrastructure as code.
-- Expanding CloudWatch metrics, dashboards, logs and alerts.
-- Implementing database backup and recovery procedures.
-- Exploring automated deployments through GitHub Actions.
+- Introducing Docker for consistent application packaging after a tested migration and rollback plan.
+- Extending Terraform from learning exercises into a carefully reviewed infrastructure-as-code workflow.
+- Expanding CloudWatch dashboards, logs, alarms and operational alerts.
+- Testing database backup restoration and documenting disaster-recovery procedures.
+- Improving deployment rollback testing and operational documentation.
 
 ### 6. Performance and Scalability
 
@@ -1025,3 +1031,136 @@ Potential improvements include:
 - Monitoring API performance and database resource usage.
 
 These improvements would help prepare the application for a larger deployment while maintaining reliability and responsiveness.
+
+---
+
+## 7. Cloud Infrastructure & DevOps Progress
+
+This section records the cloud and delivery capabilities added after the initial application development. It distinguishes implemented work from future plans.
+
+### 1. AWS Deployment and Linux Operations
+
+I deployed zSaverX to an Amazon EC2 instance running Ubuntu Server 24.04 LTS in the AWS Singapore Region (`ap-southeast-1`).
+
+The deployment required configuring and troubleshooting several connected services:
+
+- Nginx to serve the frontend and reverse-proxy API requests.
+- A FastAPI application process managed by `systemd`.
+- PostgreSQL for application data.
+- DNS records for the custom domain.
+- HTTPS using Let's Encrypt and Certbot.
+- AWS security group rules to control network access.
+- AWS Systems Manager Agent for instance management.
+
+This work helped me understand that deploying an application involves more than copying source code to a server. The operating system, network access, reverse proxy, application process, database, DNS and TLS configuration must work together.
+
+### 2. Monitoring with Amazon CloudWatch
+
+I configured the CloudWatch Agent on the EC2 instance and verified that host-level metrics were being published under the `zSaverX` namespace.
+
+The monitored metrics include:
+
+- `mem_used_percent`
+- `mem_available_percent`
+- `disk_used_percent`
+
+This gave me practical experience monitoring operating-system resources rather than relying only on whether the website appeared to be working.
+
+**Lesson learned:** Application availability and server health are related but different. Monitoring CPU, memory and disk utilisation can help identify resource pressure before it causes a visible service failure.
+
+### 3. GitHub Actions CI/CD
+
+I implemented a GitHub Actions workflow named `zSaverX CI/CD`.
+
+The workflow contains separate checks for the backend and frontend, followed by a deployment job. The backend job installs Python dependencies, runs the automated test suite and performs Python compilation checks. The frontend job uses Node.js to perform JavaScript syntax checks.
+
+The deployment job uses GitHub Actions OpenID Connect (OIDC) to obtain AWS access through an IAM role, then uses AWS Systems Manager to run the deployment process on EC2. The frontend is synchronised to the Nginx web root, the backend service is restarted, and the Nginx configuration is tested.
+
+The workflow was configured so that a push to the main branch triggers the pipeline. The pipeline reached a successful state with all three jobs passing.
+
+At the time of this journal update, the backend test suite contains eight passing tests. The current automated checks are a useful baseline, but they do not yet represent exhaustive integration, browser or end-to-end coverage.
+
+**Security lesson:** Using OIDC avoids storing long-lived AWS access keys as GitHub repository secrets. IAM trust and permissions still need to be narrowly scoped and reviewed.
+
+### 4. Deployment Safety and Rollback
+
+The deployment workflow includes rollback-oriented handling so that a failed deployment can attempt to restore the previous application version. This is an important safeguard, but the rollback procedure should be deliberately tested in a controlled environment before being treated as fully validated.
+
+A deployment that reports success is not, by itself, proof that every user workflow is healthy. Post-deployment checks and a documented recovery procedure remain important operational improvements.
+
+### 5. Infrastructure as Code Learning
+
+I started a separate Terraform learning repository to practise infrastructure as code without changing the live zSaverX environment.
+
+The learning project is maintained separately from the application repository. It includes reusable Terraform modules for EC2 and networking, environment-specific variable files and workspaces for development and production planning.
+
+The Terraform configuration describes resources such as:
+
+- A VPC with a `10.0.0.0/16` CIDR block.
+- Public and private subnets.
+- An Internet Gateway and route tables.
+- Security group rules for web traffic.
+- An EC2 instance module.
+- Environment-specific instance sizing and tags.
+
+I used `terraform fmt`, `terraform validate` and `terraform plan` to format, validate and preview infrastructure changes. The plan for the modular network and EC2 configuration showed 14 resources to add. This was a plan only; I did not apply those AWS resources.
+
+The AWS profile used for the main learning project has read-only permissions. This provides a safe boundary for practising configuration and plan review without provisioning AWS infrastructure.
+
+### 6. Terraform State Management Practice
+
+To understand Terraform state without requiring AWS permissions, I created a separate local practice directory named `terraform-state-lab`.
+
+In this isolated lab, I used Terraform's built-in `terraform_data` resource to practise the lifecycle of configuration and state:
+
+- Initialising a Terraform working directory.
+- Reviewing a plan before applying.
+- Applying a local Terraform-managed change.
+- Inspecting resources with `terraform state list` and `terraform state show`.
+- Updating a resource and observing an in-place change.
+- Removing a resource from configuration and observing Terraform plan its destruction.
+- Restoring the configuration and recreating the resource.
+- Running a final plan to confirm that the configuration and state matched.
+
+The lab ended with a clean plan: `No changes. Your infrastructure matches the configuration.`
+
+This exercise did not create or modify AWS infrastructure. It demonstrated how Terraform compares configuration with its state and why state files must be protected, backed up and excluded from source control.
+
+**Lesson learned:** Terraform configuration describes the desired infrastructure, while state records Terraform's mapping of managed objects. A plan should be reviewed before any apply, especially when the plan includes replacement or destruction.
+
+---
+
+## 8. Terraform Learning Journal
+
+The Terraform lessons have developed my understanding of infrastructure as code from basic configuration to reusable and environment-aware infrastructure design.
+
+Topics covered include:
+
+- Terraform initialisation, providers and the dependency lock file.
+- Variables, variable files and outputs.
+- Formatting and configuration validation.
+- Data sources for reading information from AWS.
+- Terraform modules and reusable resource definitions.
+- Development and production variable files.
+- Terraform workspaces and their relationship to state.
+- VPC networking, public and private subnets, Internet Gateways, route tables and security groups.
+- Terraform plans and how to interpret create, update and destroy actions.
+- Terraform state inspection and resource lifecycle management.
+- The difference between local practice resources and real AWS resources.
+
+### Practical understanding gained
+
+I learned that `terraform plan` is a preview, not a deployment. `terraform apply` performs the approved changes and updates Terraform state. Removing a resource from configuration can cause Terraform to plan its destruction, which is why reviewing the plan is essential.
+
+I also learned that workspaces provide separate state instances but should not be treated as a complete security boundary between production and development environments. Stronger isolation may require separate accounts, credentials, backends and permissions.
+
+### Current status and next steps
+
+The main `terraform-learning` project has working EC2 and network modules and can generate plans using development and production variable files. No AWS resources have been applied from this project.
+
+The separate `terraform-state-lab` has been used to practise a complete local resource lifecycle with the built-in `terraform_data` resource.
+
+The next learning stages are to deepen practical knowledge of variables, locals, outputs, validation, safe plan review and reusable module design, followed by Linux, Docker, security and broader cloud operations topics.
+
+**Key takeaway:** Infrastructure as code makes infrastructure changes reviewable and repeatable, but it also makes careful change control more important. A successful validation does not guarantee that a plan is safe; the planned actions must still be inspected.
+
