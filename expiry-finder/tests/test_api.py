@@ -168,3 +168,184 @@ def test_customer_can_add_favorite_with_valid_csrf(
     )
 
     assert response.status_code == 200
+
+# -----------------------------------------
+# Product catalogue authorization tests
+# -----------------------------------------
+
+def test_employee_cannot_add_product(
+    client,
+    monkeypatch
+):
+    csrf_token = add_auth_cookie(
+        client,
+        monkeypatch,
+        role="employee"
+    )
+
+    response = client.post(
+        "/products",
+        json={
+            "name": "Test Yogurt",
+            "category": "Dairy",
+            "price": 5.00
+        },
+        headers={"X-CSRF-Token": csrf_token}
+    )
+
+    assert response.status_code == 403
+    assert response.json()["detail"] == (
+        "Product catalogue management is currently disabled."
+    )
+
+
+def test_employee_cannot_update_product(
+    client,
+    monkeypatch
+):
+    csrf_token = add_auth_cookie(
+        client,
+        monkeypatch,
+        role="employee"
+    )
+
+    response = client.put(
+        "/products/1",
+        json={
+            "name": "Renamed Yogurt",
+            "category": "Dairy",
+            "price": 1.00
+        },
+        headers={"X-CSRF-Token": csrf_token}
+    )
+
+    assert response.status_code == 403
+    assert response.json()["detail"] == (
+        "Product catalogue management is currently disabled."
+    )
+
+
+def test_customer_cannot_add_product(
+    client,
+    monkeypatch
+):
+    csrf_token = add_auth_cookie(
+        client,
+        monkeypatch,
+        role="customer"
+    )
+
+    response = client.post(
+        "/products",
+        json={
+            "name": "Test Yogurt",
+            "category": "Dairy",
+            "price": 5.00
+        },
+        headers={"X-CSRF-Token": csrf_token}
+    )
+
+    assert response.status_code == 403
+
+
+def test_customer_cannot_update_product(
+    client,
+    monkeypatch
+):
+    csrf_token = add_auth_cookie(
+        client,
+        monkeypatch,
+        role="customer"
+    )
+
+    response = client.put(
+        "/products/1",
+        json={
+            "name": "Renamed Yogurt",
+            "category": "Dairy",
+            "price": 1.00
+        },
+        headers={"X-CSRF-Token": csrf_token}
+    )
+
+    assert response.status_code == 403
+
+# -----------------------------------------
+# Employee inventory branch authorization tests
+# -----------------------------------------
+
+def test_employee_inventory_update_uses_assigned_branch(
+    client,
+    monkeypatch
+):
+    csrf_token = add_auth_cookie(
+        client,
+        monkeypatch,
+        role="employee"
+    )
+
+    captured = {}
+
+    def mock_update_employee_inventory(**kwargs):
+        captured.update(kwargs)
+        return {"id": kwargs["batch_id"]}
+
+    monkeypatch.setattr(
+        api,
+        "update_employee_inventory",
+        mock_update_employee_inventory
+    )
+
+    response = client.put(
+        "/employee/inventory/10",
+        json={
+            "quantity": 20,
+            "expiry_date": "2027-01-15",
+            "discount_percent": 10
+        },
+        headers={"X-CSRF-Token": csrf_token}
+    )
+
+    assert response.status_code == 200
+    assert captured["batch_id"] == 10
+    assert captured["branch_id"] == 1
+    assert captured["user_id"] == 123
+
+
+def test_employee_cannot_update_inventory_outside_assigned_branch(
+    client,
+    monkeypatch
+):
+    csrf_token = add_auth_cookie(
+        client,
+        monkeypatch,
+        role="employee"
+    )
+
+    captured = {}
+
+    def mock_update_employee_inventory(**kwargs):
+        captured.update(kwargs)
+        return None
+
+    monkeypatch.setattr(
+        api,
+        "update_employee_inventory",
+        mock_update_employee_inventory
+    )
+
+    response = client.put(
+        "/employee/inventory/999",
+        json={
+            "quantity": 20,
+            "expiry_date": "2027-01-15",
+            "discount_percent": 10
+        },
+        headers={"X-CSRF-Token": csrf_token}
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == (
+        "Inventory batch not found in your assigned branch."
+    )
+    assert captured["branch_id"] == 1

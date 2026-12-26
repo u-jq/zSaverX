@@ -365,31 +365,11 @@ def add_product(
     new_product: Product,
     current_user: dict = Depends(require_employee)
 ):
+    raise HTTPException(
+        status_code=403,
+        detail="Product catalogue management is currently disabled."
+    )
 
-    with get_connection() as connection:
-        with connection.cursor() as cursor:
-
-            cursor.execute(
-                """
-                INSERT INTO products (name, category, price)
-                VALUES (%s, %s, %s)
-                RETURNING id;
-                """,
-                (
-                    new_product.name,
-                    new_product.category,
-                    new_product.price
-                )
-            )
-
-            new_id = cursor.fetchone()[0]
-
-    return {
-        "message": "Product added successfully!",
-        "id": new_id,
-        "product": new_product,
-        "added_by": current_user["username"]
-    }
 
 # =========================
 # UPDATE PRODUCT
@@ -401,40 +381,10 @@ def update_product(
     updated_product: Product,
     current_user: dict = Depends(require_employee)
 ):
-
-    with get_connection() as connection:
-        with connection.cursor() as cursor:
-
-            cursor.execute(
-                """
-                UPDATE products
-                SET name = %s, category = %s, price = %s
-                WHERE id = %s
-                RETURNING id;
-                """,
-                (
-                    updated_product.name,
-                    updated_product.category,
-                    updated_product.price,
-                    product_id
-                )
-            )
-
-            result = cursor.fetchone()
-
-    if result is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Product not found."
-        )
-
-    return {
-        "message": "Product updated successfully!",
-        "id": product_id,
-        "product": updated_product,
-        "updated_by": current_user["username"]
-    }
-
+    raise HTTPException(
+        status_code=403,
+        detail="Product catalogue management is currently disabled."
+    )
 # =========================
 # DEALS API
 # =========================
