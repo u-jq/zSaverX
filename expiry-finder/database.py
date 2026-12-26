@@ -746,7 +746,6 @@ def get_employee_inventory(branch_id):
         for row in rows
     ]
 
-
 # =========================
 # UPDATE EMPLOYEE INVENTORY
 # =========================
@@ -767,7 +766,8 @@ def update_employee_inventory(
             cursor.execute("""
                 SELECT
                     ib.quantity,
-                    CURRENT_DATE + ib.days_until_expiry AS expiry_date
+                    CURRENT_DATE + ib.days_until_expiry AS expiry_date,
+                    ib.discount_percent
                 FROM inventory_batches ib
                 JOIN store_listings sl
                     ON sl.id = ib.listing_id
@@ -785,6 +785,7 @@ def update_employee_inventory(
 
             old_quantity = old_record[0]
             old_expiry_date = old_record[1]
+            old_discount_percent = old_record[2]
 
             # 2. Update quantity, expiry date and discount
             cursor.execute("""
@@ -803,7 +804,7 @@ def update_employee_inventory(
                 batch_id
             ))
 
-            # 3. Record quantity and expiry changes in audit log
+            # 3. Record all inventory changes in audit log
             cursor.execute("""
                 INSERT INTO audit_logs (
                     user_id,
@@ -812,9 +813,11 @@ def update_employee_inventory(
                     old_quantity,
                     new_quantity,
                     old_expiry_date,
-                    new_expiry_date
+                    new_expiry_date,
+                    old_discount_percent,
+                    new_discount_percent
                 )
-                VALUES (%s, %s, %s, %s, %s, %s, %s);
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s);
             """, (
                 user_id,
                 batch_id,
@@ -822,7 +825,9 @@ def update_employee_inventory(
                 old_quantity,
                 quantity,
                 old_expiry_date,
-                expiry_date
+                expiry_date,
+                old_discount_percent,
+                discount_percent
             ))
 
     return {
@@ -831,7 +836,6 @@ def update_employee_inventory(
         "expiry_date": expiry_date,
         "discount_percent": discount_percent
     }
-
 
 # =========================
 # EMPLOYEE AUDIT LOGS
@@ -856,6 +860,8 @@ def get_employee_audit_logs(branch_id):
                     al.new_quantity,
                     al.old_expiry_date,
                     al.new_expiry_date,
+                    al.old_discount_percent,
+                    al.new_discount_percent,
                     al.created_at
                 FROM audit_logs al
                 JOIN inventory_batches ib
@@ -888,7 +894,9 @@ def get_employee_audit_logs(branch_id):
             "new_quantity": row[9],
             "old_expiry_date": row[10],
             "new_expiry_date": row[11],
-            "created_at": row[12]
+            "old_discount_percent": row[12],
+            "new_discount_percent": row[13],
+            "created_at": row[14]
         }
         for row in rows
     ]

@@ -80,12 +80,26 @@ function displayAuditLogs(logs) {
                 ? "Expiry Report Approved"
                 : log.action || "Unknown Action";
 
+        // Quantity change
         const quantityChange =
             log.old_quantity !== null && log.old_quantity !== undefined &&
             log.new_quantity !== null && log.new_quantity !== undefined
-                ? `${log.old_quantity} → ${log.new_quantity}`
+                ? `${log.old_quantity} \u2192 ${log.new_quantity}`
                 : "Not applicable";
 
+        // Discount change
+        const discountChange =
+            log.old_discount_percent !== null &&
+            log.old_discount_percent !== undefined &&
+            log.new_discount_percent !== null &&
+            log.new_discount_percent !== undefined
+                ? Number(log.old_discount_percent) ===
+                  Number(log.new_discount_percent)
+                    ? `No change (${log.old_discount_percent}%)`
+                    : `${log.old_discount_percent}% \u2192 ${log.new_discount_percent}%`
+                : "Not recorded";
+
+        // Format expiry dates
         const formatDate = (dateString) => {
             if (!dateString) return "N/A";
 
@@ -97,8 +111,9 @@ function displayAuditLogs(logs) {
         };
 
         const expiryChange =
-            `${formatDate(log.old_expiry_date)} → ${formatDate(log.new_expiry_date)}`;
+            `${formatDate(log.old_expiry_date)} \u2192 ${formatDate(log.new_expiry_date)}`;
 
+        // Format audit log timestamp using Singapore time
         const createdDate = new Date(log.created_at);
 
         const formattedDate = Number.isNaN(createdDate.getTime())
@@ -114,6 +129,7 @@ function displayAuditLogs(logs) {
                 hour12: false
             });
 
+        // Header
         const header = document.createElement("div");
         header.className = "audit-log-header";
 
@@ -126,6 +142,7 @@ function displayAuditLogs(logs) {
         header.appendChild(heading);
         header.appendChild(batch);
 
+        // Product information
         const product = document.createElement("p");
         product.textContent = `Product: ${log.product_name ?? "N/A"}`;
 
@@ -138,6 +155,7 @@ function displayAuditLogs(logs) {
         const employee = document.createElement("p");
         employee.textContent = `Employee: ${log.username ?? "N/A"}`;
 
+        // Inventory changes
         const changes = document.createElement("div");
         changes.className = "audit-log-changes";
 
@@ -147,13 +165,19 @@ function displayAuditLogs(logs) {
         const expiry = document.createElement("p");
         expiry.textContent = `Expiry Date: ${expiryChange}`;
 
+        const discount = document.createElement("p");
+        discount.textContent = `Discount: ${discountChange}`;
+
         changes.appendChild(quantity);
         changes.appendChild(expiry);
+        changes.appendChild(discount);
 
+        // Timestamp
         const date = document.createElement("p");
         date.className = "audit-log-date";
         date.textContent = formattedDate;
 
+        // Assemble audit log card
         card.appendChild(header);
         card.appendChild(product);
         card.appendChild(supermarket);
@@ -166,5 +190,6 @@ function displayAuditLogs(logs) {
 
     });
 }
+
 
 loadAuditLogs();
