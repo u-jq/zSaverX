@@ -943,17 +943,27 @@ For local development, I configured CORS to allow `http://127.0.0.1:5500` and `h
 
 Although zSaverX currently demonstrates its main features and backend functionality, there are several areas that could be improved in future versions.
 
-### 1. Website UI/UX Redesign
+### 1. Website UI/UX Redesign ? Completed (28 December 2026)
 
-The current website was primarily developed as a functional portfolio demo. Future improvements could focus on creating a more polished and consistent user experience.
+I completed a frontend redesign of zSaverX and successfully deployed the updated interface to the live website.
 
-Potential improvements include:
+The redesign covered both customer-facing and employee-facing pages. I updated the shared styling and page-specific CSS to create a more consistent visual experience across the application.
 
-- Redesigning the homepage and product listing layout.
-- Improving visual consistency across customer and employee pages.
-- Making navigation more intuitive.
-- Improving mobile responsiveness for different screen sizes.
-- Adding clearer feedback messages and loading indicators.
+The work included:
+
+- Refreshing the homepage and product comparison interface.
+- Improving the presentation of customer pages, including favourites and submitted reports.
+- Updating employee pages, including inventory management, report review and audit logs.
+- Improving the visual consistency of account management pages, including password changes.
+- Refining layouts and responsive styling across the frontend.
+
+The redesign focused on the presentation layer. Existing application functionality, JavaScript interactions and backend API integrations were retained.
+
+After local checks, I committed the changes, merged the work into the main branch and pushed the updates to GitHub. The GitHub Actions CI/CD workflow completed successfully and the redesigned website became live.
+
+**Lesson learned:**
+
+A frontend redesign is not only about changing colours and layouts. It is important to preserve existing functionality while updating shared styles and page-specific components. Testing the application after styling changes helps catch regressions before deployment.
 
 ### 2. Audit Log Improvements
 
@@ -1087,6 +1097,18 @@ At the time of this journal update, the backend test suite contains eight passin
 The deployment workflow includes rollback-oriented handling so that a failed deployment can attempt to restore the previous application version. This is an important safeguard, but the rollback procedure should be deliberately tested in a controlled environment before being treated as fully validated.
 
 A deployment that reports success is not, by itself, proof that every user workflow is healthy. Post-deployment checks and a documented recovery procedure remain important operational improvements.
+
+### 5. Frontend Redesign and Deployment
+
+On 28 December 2026, I completed a frontend redesign of zSaverX and deployed it to the live website.
+
+The work involved updating shared and page-specific CSS across customer and employee interfaces while retaining the existing JavaScript interactions and backend API integrations.
+
+I used Git to manage the changes, merged the completed work into the main branch and pushed it to GitHub. The GitHub Actions workflow then ran the configured checks and deployment process successfully.
+
+This provided further practical experience with Git commits, merging changes, CI/CD execution and verifying a frontend update on a live cloud-hosted application.
+
+**Lesson learned:** A successful deployment pipeline is an important part of the development workflow, but application changes should still be checked after deployment to confirm that the user-facing experience works as intended.
 
 ### 5. Infrastructure as Code Learning
 

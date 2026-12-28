@@ -40,37 +40,47 @@ The project demonstrates the development and deployment of a web application inv
 
 ### 1. Homepage and Product Discovery
 
-The homepage allows users to browse products, search for items and apply filters to compare available grocery products.
+The homepage allows users to browse grocery products, search for items and apply filters to compare available products.
 
 ![zSaverX Homepage](screenshots/homepage.png)
 
-![zSaverX Homepage - All Products](screenshots/homepage%202.png)
+### 2. Product Comparison
 
-![zSaverX Homepage - Filters](screenshots/homepage%20with%20filters.png)
-
-![zSaverX Homepage - Filter Results](screenshots/homepage%20with%20filters%202.png)
-
-### 2. Employee Features
-
-Employees can manage inventory, monitor stock and expiry information, review customer-submitted reports and inspect audit logs.
-
-![Employee Inventory Dashboard](screenshots/employee%20-%20check%20inventory%20page.png)
-
-![Employee Audit Logs](screenshots/employee%20-%20audit%20logs%20page.png)
-
-![Employee Report Review](screenshots/employee%20-%20review%20report.png)
+![Product Comparison](screenshots/product%20comparison.png)
 
 ### 3. Customer Features
 
-Customers can save favourite products, submit expiry reports and check the status of their submissions.
+Customers can save favourite products, submit expiry reports and track the status of their submissions.
 
-![Customer Favourites](screenshots/customer%20-%20favourite%20page.png)
+**My Favourites**
 
-![Customer Expiry Report Submission](screenshots/customer%20-%20submit%20expiry%20report.png)
+![My Favourites](screenshots/my%20fav.png)
 
-![Customer Submitted Reports](screenshots/customer%20-%20check%20reports.png)
+**My Reports**
 
-### 4. Account Management
+![My Reports](screenshots/my%20report.png)
+
+**Submit an Expiry Report**
+
+![Submit Expiry Report](screenshots/submit%20expiry%20report.png)
+
+### 4. Employee Features
+
+Employees can manage branch inventory, review customer-submitted reports and inspect audit logs.
+
+**Inventory Management**
+
+![Inventory Management](screenshots/inventory%20management.png)
+
+**Review Product Reports**
+
+![Review Product Reports](screenshots/review%20product%20report.png)
+
+**Audit Logs**
+
+![Audit Logs](screenshots/audit%20logs.png)
+
+### 5. Account Management
 
 ![Change Password](screenshots/change%20password.png)
 
@@ -191,7 +201,7 @@ GitHub Actions automates code validation and deployment to the EC2 instance when
 
 The workflow contains three jobs:
 
-1. **Backend check:** Sets up Python, installs the backend requirements and compiles the Python source files to check for syntax errors.
+1. **Backend check:** Sets up Python, installs the backend requirements, runs the automated pytest suite and compiles the Python source files to check for syntax errors.
 2. **Frontend check:** Sets up Node.js and runs syntax checks against the frontend JavaScript files.
 3. **Deployment:** Runs only after both checks pass and the workflow is triggered by a push to `main`.
 
@@ -208,7 +218,7 @@ The deployment script:
 
 Frontend changes are published without unnecessarily restarting the backend. Backend changes trigger a service restart, while documentation-only changes do not require a backend restart.
 
-**Scope:** The workflow performs Python compilation and JavaScript syntax checks; it does not yet run a comprehensive automated test suite or database migrations. Database schema changes therefore require a separate, carefully managed process.
+**Scope:** The workflow runs the existing backend pytest suite, Python compilation checks and frontend JavaScript syntax checks. These checks provide a useful baseline but do not replace comprehensive integration, browser or end-to-end testing. Database schema changes still require a separate, carefully managed migration process.
 
 ### Monitoring
 
@@ -367,7 +377,7 @@ See [DEVELOPMENT_JOURNAL.md](DEVELOPMENT_JOURNAL.md).
 
 ### Application and User Experience
 
-- Further refine the user interface and accessibility.
+- Continue improving accessibility and responsive behaviour as the application evolves.
 - Introduce type-ahead product search when submitting expiry reports.
 - Support photo and video attachments for expiry reports during the testing phase.
 
