@@ -1,0 +1,354 @@
+﻿/* =================================
+   zSaverX REVIEW REPORTS
+================================= */
+
+html,
+body.review-reports-page {
+    min-height: 100%;
+    background: #06101f !important;
+    background-color: #06101f !important;
+    color: #f3f7ff !important;
+}
+
+body.review-reports-page {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+
+.review-reports-page .review-header {
+    min-height: 76px;
+    padding: 16px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-sizing: border-box;
+    background: #09172a !important;
+    border-bottom: 1px solid #203650;
+}
+
+.review-header .logo {
+    color: #f3f7ff !important;
+    font-size: 26px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.review-header .logo span {
+    color: #269cff;
+}
+
+.review-header p {
+    margin: 0;
+    color: #aebfd5 !important;
+    font-size: 14px;
+}
+
+.review-back-link {
+    padding: 10px 17px;
+    border: 1px solid #294b6d;
+    border-radius: 9px;
+    background: #10233d;
+    color: #dceaff !important;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.review-back-link:hover {
+    background: #183653;
+    border-color: #269cff;
+}
+
+/* Main layout */
+
+.review-reports-page .employee-reports-container {
+    width: min(1100px, 88%);
+    margin: 0 auto;
+    padding: 55px 0 80px;
+    box-sizing: border-box;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* Heading */
+
+.review-heading {
+    margin-bottom: 36px;
+    background: transparent !important;
+}
+
+.review-eyebrow {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #42e2ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.review-heading h1 {
+    margin: 0 0 12px;
+    color: #f3f7ff !important;
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.2;
+}
+
+.review-heading > p {
+    max-width: 680px;
+    margin: 0;
+    color: #aebfd5 !important;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Workspace */
+
+.review-workspace {
+    padding: 28px;
+    background: #0c1b30 !important;
+    border: 1px solid #203d5b;
+    border-radius: 16px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+}
+
+.review-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #203d5b;
+}
+
+.review-section-heading h2 {
+    margin: 0 0 7px;
+    color: #f3f7ff !important;
+    font-size: 20px;
+}
+
+.review-section-heading p {
+    margin: 0;
+    color: #91a9c5 !important;
+    font-size: 13px;
+}
+
+.review-record-label {
+    padding: 7px 11px;
+    border: 1px solid #254d70;
+    border-radius: 7px;
+    background: #102b47;
+    color: #42c9ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Messages */
+
+#reportsMessage {
+    margin-bottom: 16px;
+    color: #aebfd5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#reportsMessage:empty {
+    display: none;
+}
+
+/* Individual report cards */
+
+.employee-report-card {
+    margin-bottom: 17px;
+    padding: 23px;
+    background: linear-gradient(145deg, #10233d, #0d1d32) !important;
+    border: 1px solid #294562;
+    border-radius: 12px;
+    color: #f3f7ff !important;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.employee-report-card:last-child {
+    margin-bottom: 0;
+}
+
+.employee-report-card:hover {
+    border-color: #348bc9;
+    transform: translateY(-2px);
+}
+
+.employee-report-card h3 {
+    margin: 0 0 17px;
+    color: #65c5ff !important;
+    font-size: 19px;
+}
+
+.employee-report-card > p {
+    margin: 10px 0;
+    color: #c0cee0 !important;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Batch selection */
+
+.employee-report-card .batch-select {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin: 10px 0 20px;
+    padding: 11px 13px;
+    box-sizing: border-box;
+    border: 1px solid #34516f !important;
+    border-radius: 8px;
+    background: #09182a !important;
+    color: #f3f7ff !important;
+    font-size: 14px;
+}
+
+.employee-report-card .batch-select:focus {
+    outline: none;
+    border-color: #269cff !important;
+    box-shadow: 0 0 0 3px rgba(38, 156, 255, 0.15);
+}
+
+.employee-report-card .batch-select option {
+    background: #0c1b30;
+    color: #f3f7ff;
+}
+
+/* Rejection reason */
+
+.employee-report-card .rejection-input {
+    display: block;
+    width: 100%;
+    min-height: 90px;
+    margin: 17px 0;
+    padding: 13px;
+    box-sizing: border-box;
+    resize: vertical;
+    border: 1px solid #34516f !important;
+    border-radius: 9px;
+    background: #09182a !important;
+    color: #f3f7ff !important;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.employee-report-card .rejection-input::placeholder {
+    color: #829bb8;
+}
+
+.employee-report-card .rejection-input:focus {
+    outline: none;
+    border-color: #269cff !important;
+    box-shadow: 0 0 0 3px rgba(38, 156, 255, 0.15);
+}
+
+/* Action buttons */
+
+.employee-report-card .review-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.employee-report-card .review-buttons button {
+    min-width: 125px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.employee-report-card .approve-btn {
+    background: #1687df !important;
+    color: #ffffff !important;
+}
+
+.employee-report-card .approve-btn:hover:not(:disabled) {
+    background: #0872c4 !important;
+    transform: translateY(-1px);
+}
+
+.employee-report-card .reject-btn {
+    background: #263c55 !important;
+    border: 1px solid #536b85 !important;
+    color: #f3f7ff !important;
+}
+
+.employee-report-card .reject-btn:hover {
+    background: #354e6a !important;
+}
+
+.employee-report-card .review-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Loading and empty states */
+
+#employeeReportsList {
+    min-width: 0;
+    color: #aebfd5;
+}
+
+#employeeReportsList > p {
+    color: #aebfd5 !important;
+    line-height: 1.7;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .review-reports-page .review-header {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+    }
+
+    .review-header p {
+        display: none;
+    }
+
+    .review-back-link {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .review-reports-page .employee-reports-container {
+        width: 92%;
+        padding: 36px 0 55px;
+    }
+
+    .review-workspace {
+        padding: 19px 14px;
+    }
+
+    .review-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .employee-report-card {
+        padding: 17px;
+    }
+
+    .employee-report-card .review-buttons {
+        flex-direction: column;
+    }
+
+    .employee-report-card .review-buttons button {
+        width: 100%;
+    }
+}

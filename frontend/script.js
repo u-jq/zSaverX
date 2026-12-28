@@ -11,6 +11,8 @@ const productList = document.getElementById("productList");
 const dealsList = document.getElementById("dealsList");
 const dealsExpiryFilter = document.getElementById("dealsExpiryFilter");
 const toggleDealsButton = document.getElementById("toggleDealsButton");
+const dealsContent = document.getElementById("dealsContent");
+const showAllDealsButton = document.getElementById("showAllDealsButton");
 
 const locationSelect = document.getElementById("locationSelect");
 const supermarketSelect = document.getElementById("supermarketSelect");
@@ -19,6 +21,7 @@ const sortExpirySelect = document.getElementById("sortExpirySelect");
 const categorySelect = document.getElementById("categorySelect");
 
 let showAllDeals = false;
+let dealsExpanded = false;
 let activeSort = "";
 let allProducts = [];
 let allListings = [];
@@ -380,7 +383,7 @@ function displayListings(listings) {
 
             const quantityParagraph = document.createElement("p");
             quantityParagraph.textContent =
-                `Quantity: ${batch.quantity} packs`;
+                `Available quantity: ${batch.quantity} packs`;
 
             const price = Number(batch.price);
             const discountPercent = Number(batch.discount_percent || 0);
@@ -535,6 +538,19 @@ function displayNearExpiryDeals(listings) {
 
     dealsList.replaceChildren();
 
+    // Keep the deals area compact until the visitor chooses to open it.
+    if (!dealsExpanded) {
+        if (dealsContent) dealsContent.hidden = true;
+        toggleDealsButton.setAttribute("aria-expanded", "false");
+        toggleDealsButton.textContent = "Explore deals";
+        showAllDealsButton.style.display = "none";
+        return;
+    }
+
+    if (dealsContent) dealsContent.hidden = false;
+    toggleDealsButton.setAttribute("aria-expanded", "true");
+    toggleDealsButton.textContent = "Hide deals";
+
     const expiryLimit = Number(dealsExpiryFilter.value || 7);
     const selectedPriceSort = sortPriceSelect.value;
     const selectedExpirySort = sortExpirySelect.value;
@@ -550,7 +566,6 @@ function displayNearExpiryDeals(listings) {
             listing.daysUntilExpiry <= expiryLimit
         );
 
-    // Apply the selected sorting options.
     if (selectedPriceSort || selectedExpirySort) {
         nearExpiryListings = sortListings(
             nearExpiryListings,
@@ -558,7 +573,6 @@ function displayNearExpiryDeals(listings) {
             selectedExpirySort
         );
     } else {
-        // Default: earliest expiry first.
         nearExpiryListings.sort((a, b) =>
             getExpiryTimestamp(a.expiry_date) -
             getExpiryTimestamp(b.expiry_date)
@@ -567,12 +581,9 @@ function displayNearExpiryDeals(listings) {
 
     if (nearExpiryListings.length === 0) {
         const message = document.createElement("p");
-        message.textContent =
-            "No products match your near-expiry filters.";
-
+        message.textContent = "No products match your near-expiry filters.";
         dealsList.appendChild(message);
-
-        toggleDealsButton.style.display = "none";
+        showAllDealsButton.style.display = "none";
         return;
     }
 
@@ -584,14 +595,10 @@ function displayNearExpiryDeals(listings) {
         const dealCard = document.createElement("div");
         dealCard.classList.add("product-card", "deal-card");
 
-        const product = allProducts.find(item =>
-            item[1] === batch.product_name
-        );
-
+        const product = allProducts.find(item => item[1] === batch.product_name);
         if (product) {
             dealCard.addEventListener("click", function() {
-                window.location.href =
-                    `product.html?id=${encodeURIComponent(product[0])}`;
+                window.location.href = `product.html?id=${encodeURIComponent(product[0])}`;
             });
         }
 
@@ -599,22 +606,17 @@ function displayNearExpiryDeals(listings) {
         heading.textContent = batch.product_name;
 
         const supermarket = document.createElement("p");
-        supermarket.textContent =
-            `Supermarket: ${batch.supermarket}`;
+        supermarket.textContent = `Supermarket: ${batch.supermarket}`;
 
         const location = document.createElement("p");
-        location.textContent =
-            `Location: ${batch.location}`;
+        location.textContent = `Location: ${batch.location}`;
 
         const expiry = document.createElement("p");
-        expiry.textContent =
-            `${getExpiryMessage(batch.daysUntilExpiry)} (${formatExpiryDate(batch.expiry_date)})`;
-
+        expiry.textContent = `${getExpiryMessage(batch.daysUntilExpiry)} (${formatExpiryDate(batch.expiry_date)})`;
         expiry.classList.add("expiry-warning");
 
         const quantity = document.createElement("p");
-        quantity.textContent =
-            `Quantity: ${batch.quantity} packs`;
+        quantity.textContent = `Available quantity: ${batch.quantity} packs`;
 
         const price = document.createElement("p");
         const originalPrice = Number(batch.price);
@@ -622,54 +624,33 @@ function displayNearExpiryDeals(listings) {
 
         if (discountPercent > 0) {
             const discountedPrice = getEffectivePrice(batch);
-
             const oldPrice = document.createElement("s");
             oldPrice.textContent = `$${originalPrice.toFixed(2)}`;
-
             const newPrice = document.createElement("strong");
-            newPrice.textContent =
-                `$${discountedPrice.toFixed(2)}`;
-
-            price.append(
-                oldPrice,
-                document.createTextNode(" "),
-                newPrice
-            );
+            newPrice.textContent = `$${discountedPrice.toFixed(2)}`;
+            price.append(oldPrice, document.createTextNode(" "), newPrice);
 
             const badge = document.createElement("span");
             badge.classList.add("discount-badge");
             badge.textContent = `${discountPercent}% OFF`;
-
             dealCard.appendChild(badge);
-
         } else {
-            price.textContent =
-                `Price: $${originalPrice.toFixed(2)}`;
+            price.textContent = `Price: $${originalPrice.toFixed(2)}`;
         }
 
-        dealCard.append(
-            heading,
-            supermarket,
-            location,
-            expiry,
-            quantity,
-            price
-        );
-
+        dealCard.append(heading, supermarket, location, expiry, quantity, price);
         dealsList.appendChild(dealCard);
     });
 
-    // Show or hide the View All button.
     if (nearExpiryListings.length <= 3) {
-        toggleDealsButton.style.display = "none";
+        showAllDealsButton.style.display = "none";
     } else {
-        toggleDealsButton.style.display = "block";
-        toggleDealsButton.textContent = showAllDeals
-            ? "Show Less"
-            : `View All ${nearExpiryListings.length} Deals`;
+        showAllDealsButton.style.display = "inline-flex";
+        showAllDealsButton.textContent = showAllDeals
+            ? "Show fewer deals"
+            : `View all ${nearExpiryListings.length} deals`;
     }
 }
-
 
 // =========================
 // GET PRODUCTS AND LISTINGS
@@ -857,8 +838,15 @@ dealsExpiryFilter.addEventListener("change", function() {
     performSearch();
 });
 
-// View All / Show Less button.
+// Expand / collapse the Near Expiry Deals section.
 toggleDealsButton.addEventListener("click", function() {
+    dealsExpanded = !dealsExpanded;
+    if (!dealsExpanded) showAllDeals = false;
+    performSearch();
+});
+
+// View all deals / show only the first three deals.
+showAllDealsButton.addEventListener("click", function() {
     showAllDeals = !showAllDeals;
     performSearch();
 });

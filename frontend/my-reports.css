@@ -1,0 +1,216 @@
+/* =========================================
+   zSaverX — MY REPORTS DASHBOARD
+========================================= */
+
+.my-reports-page {
+    min-height: 100vh;
+    background: #06101f;
+    color: #f3f7ff;
+}
+
+.my-reports-page .report-header {
+    background: #06101f;
+    border-bottom: 1px solid rgba(66, 226, 255, .22);
+    padding: 20px max(20px, calc((100vw - 1160px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.my-reports-page .report-brand p {
+    color: #aebfd5;
+}
+
+.my-reports-page .report-header .auth-btn {
+    background: #10233d;
+    color: #42e2ff;
+    border: 1px solid rgba(66, 226, 255, .35);
+    border-radius: 10px;
+    padding: 11px 18px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background .2s, transform .2s;
+}
+
+.my-reports-page .report-header .auth-btn:hover {
+    background: #193653;
+    transform: translateY(-2px);
+}
+
+.my-reports-page .my-reports-container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 50px 24px 70px;
+}
+
+.my-reports-page .my-reports-heading {
+    margin-bottom: 30px;
+}
+
+.my-reports-page .my-reports-heading h1 {
+    color: #f3f7ff;
+    font-size: clamp(28px, 4vw, 38px);
+    margin-bottom: 10px;
+}
+
+.my-reports-page .my-reports-description {
+    color: #aebfd5;
+    line-height: 1.7;
+}
+
+.my-reports-page .reports-section-heading {
+    color: #f3f7ff;
+    font-size: 19px;
+    margin: 30px 0 18px;
+}
+
+.my-reports-page #reportsList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.my-reports-page .report-card {
+    background: linear-gradient(145deg, #0c1b30, #10233d);
+    border: 1px solid rgba(66, 226, 255, .2);
+    border-radius: 16px;
+    padding: 23px;
+    margin: 0;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.my-reports-page .report-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(66, 226, 255, .55);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
+}
+
+.my-reports-page .report-card h3 {
+    color: #42e2ff;
+    font-size: 20px;
+    margin: 14px 0;
+    overflow-wrap: anywhere;
+}
+
+.my-reports-page .report-card p {
+    color: #aebfd5;
+    font-size: 14px;
+    line-height: 1.65;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.my-reports-page .report-status {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #26374d;
+    color: #dceaff;
+    border: 1px solid #405875;
+}
+
+/* Pending status */
+.my-reports-page .report-status.pending {
+    background: rgba(245, 158, 11, .12);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, .35);
+}
+
+/* Approved status */
+.my-reports-page .report-status.approved,
+.my-reports-page .report-status.verified {
+    background: rgba(56, 189, 248, .12);
+    color: #7dd3fc;
+    border-color: rgba(56, 189, 248, .35);
+}
+
+/* Rejected status */
+.my-reports-page .report-status.rejected {
+    background: rgba(239, 68, 68, .12);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, .35);
+}
+
+.my-reports-page .rejection-reason {
+    background: rgba(239, 68, 68, .08);
+    border: 1px solid rgba(239, 68, 68, .3);
+    border-radius: 10px;
+    padding: 12px;
+    color: #fca5a5 !important;
+    margin-top: 16px !important;
+}
+
+.my-reports-page #reportsMessage {
+    color: #42e2ff;
+    margin-bottom: 18px;
+}
+
+.my-reports-page .back-link {
+    display: inline-block;
+    color: #42e2ff;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 30px;
+}
+
+.my-reports-page .back-link:hover {
+    color: #ffffff;
+}
+
+@media (max-width: 700px) {
+    .my-reports-page .report-header {
+        padding: 16px;
+    }
+
+    .my-reports-page .report-header .auth-btn {
+        padding: 10px 12px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .my-reports-page .my-reports-container {
+        padding: 32px 15px 45px;
+    }
+
+    .my-reports-page #reportsList {
+        grid-template-columns: 1fr;
+    }
+
+    .my-reports-page .report-card {
+        padding: 20px;
+    }
+}
+
+/* =========================================
+   MY REPORTS — FORCE DARK DASHBOARD
+========================================= */
+
+body.my-reports-page {
+    background: #06101f !important;
+    color: #f3f7ff !important;
+}
+
+.my-reports-page .my-reports-container {
+    background: transparent !important;
+    color: #f3f7ff !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.my-reports-page .report-card {
+    background: linear-gradient(145deg, #0c1b30, #10233d) !important;
+    color: #f3f7ff !important;
+}
+
+.my-reports-page #reportsList {
+    background: transparent !important;
+}
+
+.my-reports-page .reports-section-heading,
+.my-reports-page .my-reports-heading h1 {
+    color: #f3f7ff !important;
+}
