@@ -1,210 +1,18 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Update Inventory | zSaverX</title>
-
+    <title>Employee Inventory | zSaverX</title>
     <link rel="stylesheet" href="style.css">
-
-    <style>
-        .inventory-container {
-            max-width: 1100px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .inventory-heading {
-            margin-bottom: 25px;
-        }
-
-        .inventory-heading h2 {
-            color: #263747;
-            margin-bottom: 8px;
-        }
-
-        .inventory-heading p {
-            color: #718096;
-        }
-
-        .inventory-branch {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 8px 14px;
-            background: #E8F0F7;
-            color: #426F98;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        /* Dashboard summary */
-        .inventory-summary {
-            margin-top: 25px;
-        }
-
-        /* Inventory cards */
-        .inventory-card {
-            background: white;
-            border: 1px solid #DCE5ED;
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 16px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-        }
-
-        .inventory-card h3 {
-            color: #263747;
-            margin: 0 0 6px;
-        }
-
-        .inventory-meta {
-            color: #718096;
-            font-size: 13px;
-            margin-bottom: 18px;
-        }
-
-        .inventory-fields {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-
-        .inventory-field label {
-            display: block;
-            margin-bottom: 7px;
-            color: #426F98;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .inventory-field input {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #DCE5ED;
-            border-radius: 9px;
-            font-size: 15px;
-            box-sizing: border-box;
-        }
-
-        .inventory-field input:focus {
-            outline: none;
-            border-color: #668FB5;
-        }
-
-        /* Save button */
-        .inventory-save-btn {
-            margin-top: 18px;
-            padding: 10px 20px;
-            background: #426F98;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .inventory-save-btn:hover {
-            background: #315B82;
-        }
-
-        .inventory-save-btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        /* Search and filter controls */
-        .inventory-controls {
-            display: grid;
-            grid-template-columns: 2fr 1.3fr 1fr;
-            gap: 12px;
-            margin-bottom: 22px;
-            align-items: center;
-        }
-
-        .inventory-controls input,
-        .inventory-controls select {
-            width: 100%;
-            min-width: 0;
-            height: 45px;
-            padding: 10px 12px;
-            border: 1px solid #DCE5ED;
-            border-radius: 9px;
-            font-size: 14px;
-            box-sizing: border-box;
-            background: white;
-            color: #263747;
-        }
-
-        .inventory-controls input:focus,
-        .inventory-controls select:focus {
-            outline: none;
-            border-color: #668FB5;
-        }
-
-        /* Messages */
-        .inventory-message {
-            margin-bottom: 18px;
-            padding: 12px;
-            border-radius: 9px;
-            display: none;
-        }
-
-        .inventory-message.success {
-            display: block;
-            background: #E8F5E9;
-            color: #2E7D32;
-        }
-
-        .inventory-message.error {
-            display: block;
-            background: #FDECEC;
-            color: #B42318;
-        }
-
-        .inventory-empty {
-            text-align: center;
-            padding: 35px 15px;
-            color: #718096;
-            background: white;
-            border-radius: 12px;
-        }
-
-        /* Mobile layout */
-        @media (max-width: 650px) {
-            .inventory-container {
-                margin-top: 20px;
-                padding: 0 14px;
-            }
-
-            .inventory-card {
-                padding: 16px;
-            }
-
-            .inventory-fields {
-                grid-template-columns: 1fr;
-            }
-
-            .inventory-save-btn {
-                width: 100%;
-            }
-
-            .inventory-controls {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="inventory.css">
 </head>
 
-<body>
+<body class="inventory-page">
 
     <header class="inventory-header">
-        <div>
-            <a href="index.html" class="logo">zSaverX</a>
+        <div class="inventory-brand">
+            <a href="index.html" class="logo">zSaver<span>X</span></a>
             <p>Find smarter. Shop fresher.</p>
         </div>
 
@@ -215,74 +23,97 @@
 
     <main class="inventory-container">
 
-        <div class="inventory-heading">
-            <h2>Update Inventory</h2>
-            <p>View and update product quantities and expiry dates for your assigned outlet.</p>
+        <section class="inventory-heading">
+            <div class="inventory-heading-copy">
+                <span class="inventory-eyebrow">EMPLOYEE WORKSPACE</span>
+                <h1>Inventory Management</h1>
+                <p>Monitor stock levels, manage expiry dates and update your outlet's inventory.</p>
+                <div id="inventoryBranch" class="inventory-branch">
+                    Loading branch...
+                </div>
+            </div>
+        </section>
 
-            <div id="inventoryBranch" class="inventory-branch">
-                Loading branch...
+        <section class="inventory-summary">
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span class="summary-icon">BOX</span>
+                    <span class="summary-label">INVENTORY</span>
+                </div>
+                <h3>Total Batches</h3>
+                <p id="totalBatches">0</p>
+                <span class="summary-description">Recorded inventory batches</span>
             </div>
 
-            <div class="inventory-summary">
-
-                <div class="summary-card">
-                    <div class="summary-icon">📦</div>
-                    <h3>Total Batches</h3>
-                    <p id="totalBatches">0</p>
-                    <span>Inventory batches</span>
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span class="summary-icon warning-icon">LOW</span>
+                    <span class="summary-label">STOCK ALERT</span>
                 </div>
+                <h3>Low Stock</h3>
+                <p id="lowStock">0</p>
+                <span class="summary-description">Quantity of 5 or less</span>
+            </div>
 
-                <div class="summary-card">
-                    <div class="summary-icon">⚠️</div>
-                    <h3>Low Stock</h3>
-                    <p id="lowStock">0</p>
-                    <span>Quantity 5 or less</span>
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span class="summary-icon expiry-icon">DATE</span>
+                    <span class="summary-label">EXPIRY ALERT</span>
                 </div>
+                <h3>Expiring Soon</h3>
+                <p id="expiringSoon">0</p>
+                <span class="summary-description">Within the next 7 days</span>
+            </div>
 
-                <div class="summary-card">
-                    <div class="summary-icon">📅</div>
-                    <h3>Expiring Soon</h3>
-                    <p id="expiringSoon">0</p>
-                    <span>Within 7 days</span>
+        </section>
+
+        <section class="inventory-workspace">
+
+            <div class="inventory-section-heading">
+                <div>
+                    <span class="inventory-eyebrow">STOCK OVERVIEW</span>
+                    <h2>Your Inventory</h2>
+                    <p>Search and filter batches, then update their details.</p>
                 </div>
+            </div>
+
+            <div class="inventory-controls">
+
+                <input
+                    type="text"
+                    id="inventorySearch"
+                    placeholder="Search product or batch ID..."
+                    aria-label="Search inventory"
+                >
+
+                <select id="expiryFilter" aria-label="Filter by expiry date">
+                    <option value="all">All Expiry Dates</option>
+                    <option value="7">Expiring Within 7 Days</option>
+                    <option value="14">Expiring Within 14 Days</option>
+                    <option value="21">Expiring Within 21 Days</option>
+                    <option value="30">Expiring Within 1 Month</option>
+                    <option value="expired">Expired Products</option>
+                    <option value="earliest">Earliest Expiry First</option>
+                    <option value="latest">Latest Expiry First</option>
+                </select>
+
+                <select id="stockFilter" aria-label="Filter by stock level">
+                    <option value="all">All Stock Levels</option>
+                    <option value="10">10 or Less</option>
+                    <option value="20">20 or Less</option>
+                    <option value="30">30 or Less</option>
+                </select>
 
             </div>
-        </div>
 
-        <!-- Search and filters -->
-        <div class="inventory-controls">
+            <div id="inventoryMessage" class="inventory-message"></div>
 
-            <input
-                type="text"
-                id="inventorySearch"
-                placeholder="Search product name or batch ID..."
-            >
+            <div id="inventoryList">
+                <p>Loading inventory...</p>
+            </div>
 
-            <select id="expiryFilter">
-                <option value="all">All Expiry Dates</option>
-                <option value="7">Expiring Within 7 Days</option>
-                <option value="14">Expiring Within 14 Days</option>
-                <option value="21">Expiring Within 21 Days</option>
-                <option value="30">Expiring Within 1 Month</option>
-                <option value="expired">Expired Products</option>
-                <option value="earliest">Earliest Expiry First</option>
-                <option value="latest">Latest Expiry First</option>
-            </select>
-
-            <select id="stockFilter">
-                <option value="all">All Stock Levels</option>
-                <option value="10">10 or Less</option>
-                <option value="20">20 or Less</option>
-                <option value="30">30 or Less</option>
-            </select>
-
-        </div>
-
-        <div id="inventoryMessage" class="inventory-message"></div>
-
-        <div id="inventoryList">
-            <p>Loading inventory...</p>
-        </div>
+        </section>
 
     </main>
 

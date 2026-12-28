@@ -8,16 +8,16 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="product-page">
 
 <header>
-    <a href="index.html" class="logo">zSaverX</a>
+    <a href="index.html" class="logo">zSaver<span>X</span></a>
     <p>Find smarter. Shop fresher.</p>
 </header>
 
 <main>
 
-    <a href="index.html">← Back to products</a>
+    <a href="index.html">Back to products</a>
 
     <div class="product-container">
 
@@ -90,6 +90,23 @@ function createTextElement(tag, text, className = "") {
 }
 
 
+function createSupermarketHeading(tag, supermarket) {
+    const heading = createTextElement(tag, supermarket);
+
+    const supermarketClasses = {
+        "FairPrice": "fairprice",
+        "Cold Storage": "cold-storage",
+        "Giant": "giant"
+    };
+
+    heading.classList.add("supermarket-name");
+
+    if (supermarketClasses[supermarket]) {
+        heading.classList.add(supermarketClasses[supermarket]);
+    }
+
+    return heading;
+}
 // Display product information
 function displayProductDetails(product) {
 
@@ -370,7 +387,7 @@ function createBatchInfo(batch, showLocation) {
     container.appendChild(
         createTextElement(
             "p",
-            `Quantity: ${batch.quantity} packs`
+            `Available quantity: ${batch.quantity} packs`
         )
     );
 
@@ -558,13 +575,13 @@ async function loadListings(location) {
                 card.className = "listing-card";
 
                 card.appendChild(
-                    createTextElement("h3", supermarket)
+                    createSupermarketHeading("h3", supermarket)
                 );
 
                 card.appendChild(
                     createTextElement(
                         "p",
-                        `Available stock: ${supermarketTotals[supermarket]} packs`,
+                        `Available quantity: ${supermarketTotals[supermarket]} packs`,
                         "total-quantity"
                     )
                 );
@@ -666,7 +683,7 @@ async function loadListings(location) {
             sortedBatches.forEach(batch => {
 
                 card.appendChild(
-                    createTextElement("h4", batch.supermarket)
+                    createSupermarketHeading("h4", batch.supermarket)
                 );
 
                 const batchInfo = createBatchInfo(

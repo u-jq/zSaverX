@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -9,22 +8,24 @@
     <title>My Favourites | zSaverX</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="favorites.css">
 </head>
 
-<body>
+<body class="favorites-page">
 
     <header>
-        <a href="index.html" class="logo">zSaverX</a>
+        <a href="index.html" class="logo">zSaver<span>X</span></a>
         <p>Find smarter. Shop fresher.</p>
     </header>
 
-    <main class="account-container">
+    <main class="favorites-container">
 
-        <section class="account-card">
-
-            <h2>My Favourites ♡</h2>
-
+        <div class="favorites-heading">
+            <h1>My Favourites</h1>
             <p>Your saved products, all in one place.</p>
+        </div>
+
+        <section class="favorites-panel">
 
             <div id="favoritesList">
                 Loading your favourites...
@@ -32,7 +33,7 @@
 
             <p id="favoritesMessage"></p>
 
-            <a href="index.html">Back to Home</a>
+            <a href="index.html" class="favorites-back">Back to Home</a>
 
         </section>
 

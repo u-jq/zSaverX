@@ -1,38 +1,50 @@
-
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <title>zSaverX</title>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071426">
+    <title>zSaverX | Find smarter. Shop fresher.</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="homepage.css">
 </head>
+<body class="home-page">
 
-<body>
-
-<header>
+<header class="home-header">
     <div class="header-top">
-        <a href="index.html" class="logo">
-            zSaverX
-        </a>
+        <a href="index.html" class="logo" aria-label="zSaverX home">zSaver<span>X</span></a>
 
         <div class="auth-buttons" id="authButtons">
             <a href="register.html" class="auth-btn">Register</a>
             <a href="login-role.html" class="auth-btn">Login</a>
         </div>
     </div>
-
-    <p>Find smarter. Shop fresher.</p>
+    <p class="header-tagline">Find smarter. <span>Shop fresher.</span></p>
 </header>
 
-<main>
+<main class="home-main">
+    <section class="home-hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+            <span class="eyebrow">SMARTER GROCERY SHOPPING</span>
+            <h1 id="heroTitle">Good deals.<br><span>Fresher choices.</span></h1>
+            <p>Compare supermarket prices, track expiry dates and discover savings around your neighbourhood.</p>
+            <a class="hero-cta" href="#productSearch">Explore products </a>
+            <div class="hero-proof"><span class="proof-dot"></span> Compare prices across Singapore supermarkets</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <img src="hero-cart.png" alt="">
+        </div>
+        <div class="hero-glow" aria-hidden="true"></div>
+    </section>
 
-    <section>
-        <h2>Find the best deals near you</h2>
-        <p>Compare prices, expiry dates and discounts before heading out.</p>
+    <section class="search-panel" aria-labelledby="searchTitle">
+        <div class="section-intro compact-intro">
+            <span class="eyebrow">FIND YOUR NEXT SAVE</span>
+            <h2 id="searchTitle">What are you looking for?</h2>
+            <p>Search once. Compare before you shop.</p>
+        </div>
 
         <div class="search-container">
-
             <input
                 type="text"
                 id="productSearch"
@@ -76,48 +88,57 @@
                 <option value="expiry-early">Expiry: Earliest</option>
                 <option value="expiry-late">Expiry: Latest</option>
             </select>
-
         </div>
-
-        <p id="searchMessage"></p>
+        <p id="searchMessage" aria-live="polite"></p>
     </section>
 
-    <section>
-        <h2>Near Expiry Deals</h2>
-        <p>Discover products that are approaching their expiry dates.</p>
-
-        <div class="deals-controls">
-            <select id="dealsExpiryFilter">
-                <option value="0">Expiring today</option>
-                <option value="3">Within 3 days</option>
-                <option value="5">Within 5 days</option>
-                <option value="7" selected>Within 7 days</option>
-            </select>
+    <section class="deals-section" aria-labelledby="dealsTitle">
+        <div class="section-heading-row">
+            <div class="section-intro">
+                <span class="eyebrow">DON'T MISS OUT</span>
+                <h2 id="dealsTitle">Near Expiry Deals</h2>
+                <p>Great prices on products approaching their expiry dates.</p>
+            </div>
+            <button id="toggleDealsButton" class="deals-toggle" type="button" aria-expanded="false" aria-controls="dealsContent">
+                Explore deals
+            </button>
         </div>
 
-        <div id="dealsList"></div>
-
-        <button id="toggleDealsButton" type="button">
-            View All Deals
-        </button>
+        <div id="dealsContent" class="deals-content" hidden>
+            <div class="deals-controls">
+                <label for="dealsExpiryFilter">Show products expiring</label>
+                <select id="dealsExpiryFilter">
+                    <option value="0">Today</option>
+                    <option value="3">Within 3 days</option>
+                    <option value="5">Within 5 days</option>
+                    <option value="7" selected>Within 7 days</option>
+                </select>
+            </div>
+            <div id="dealsList"></div>
+            <button id="showAllDealsButton" class="show-all-deals" type="button" style="display:none">View all deals</button>
+        </div>
     </section>
 
-    <section>
-        <h2>All Products</h2>
-        <p>Browse products available in our database.</p>
-
+    <section class="products-section" aria-labelledby="productsTitle">
+        <div class="section-heading-row products-heading">
+            <div class="section-intro">
+                <span class="eyebrow">SHOP WITH CONFIDENCE</span>
+                <h2 id="productsTitle">Explore all products</h2>
+                <p>Browse products and compare available supermarket listings.</p>
+            </div>
+            <span class="section-side-note">Updated product listings</span>
+        </div>
         <div id="productList"></div>
     </section>
-
 </main>
 
-<footer>
-    <p>zSaverX - Shop smarter, waste less.</p>
+<footer class="home-footer">
+    <a href="index.html" class="footer-brand">zSaverX</a>
+    <p>Find smarter. Shop fresher. Â· Shop smarter, waste less.</p>
 </footer>
 
 <script src="config.js"></script>
 <script src="script.js"></script>
 <script src="auth.js"></script>
-
 </body>
 </html>

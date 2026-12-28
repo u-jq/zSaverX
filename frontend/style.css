@@ -1552,3 +1552,299 @@ footer {
         font-size: 12px;
     }
 }
+
+/* Consistent zSaverX brand accent */
+header .logo span, header h1 a span { color: #42e2ff; }
+
+/* Consistent zSaverX brand accent */
+.logo span,
+header h1 a span {
+    color: #42e2ff;
+}
+
+ /* =========================================
+    zSaverX PRODUCT PAGE — NEON REFRESH
+ ========================================= */
+
+.product-page {
+    background: #06101f;
+    color: #f3f7ff;
+}
+
+.product-page header {
+    background: #06101f;
+    border-bottom: 1px solid rgba(66, 226, 255, .25);
+    padding: 22px max(20px, calc((100vw - 1160px) / 2));
+}
+
+.product-page header p {
+    color: #aebfd5;
+}
+
+.product-page main {
+    max-width: 1160px;
+    padding: 30px 24px 60px;
+}
+
+.product-page main > a {
+    display: inline-block;
+    color: #42e2ff;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.product-page main > a:hover {
+    color: #ffffff;
+}
+
+.product-page .product-container {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin-top: 16px;
+}
+
+.product-page #productDetails {
+    background: linear-gradient(135deg, #10233d, #0c1b30);
+    border: 1px solid rgba(66, 226, 255, .22);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .2);
+}
+
+.product-page .product-info-content {
+    align-items: center;
+}
+
+.product-page #productDetails h2 {
+    color: #f3f7ff;
+    font-size: clamp(25px, 4vw, 36px);
+    letter-spacing: -.8px;
+    margin-bottom: 12px;
+}
+
+.product-page #productDetails p {
+    color: #aebfd5;
+    font-size: 15px;
+}
+
+.product-page .product-info-content button {
+    background: linear-gradient(135deg, #269cff, #1675dc) !important;
+    border: 1px solid rgba(66, 226, 255, .45);
+    border-radius: 12px;
+    padding: 13px 22px;
+    box-shadow: 0 5px 18px rgba(38, 156, 255, .2);
+}
+
+.product-page .product-info-content button:hover {
+    background: linear-gradient(135deg, #42e2ff, #269cff) !important;
+    transform: translateY(-2px);
+}
+
+.product-page .product-info-content button.saved {
+    background: #10233d !important;
+    color: #42e2ff !important;
+    border-color: #42e2ff;
+}
+
+.product-page #storeComparison {
+    background: transparent;
+    border: 0;
+    padding: 10px 0;
+}
+
+.product-page .comparison-header {
+    align-items: flex-end;
+    margin-bottom: 24px;
+}
+
+.product-page .comparison-header h2 {
+    color: #f3f7ff;
+    font-size: 25px;
+    margin: 0;
+}
+
+.product-page .sorting-container label {
+    color: #aebfd5;
+}
+
+.product-page .sorting-container select {
+    background: #10233d;
+    color: #f3f7ff;
+    border: 1px solid rgba(117, 165, 219, .3);
+    border-radius: 10px;
+}
+
+.product-page .sorting-container select:focus {
+    border-color: #42e2ff;
+    box-shadow: 0 0 0 3px rgba(66, 226, 255, .12);
+}
+
+.product-page .listing-card {
+    background: #0c1b30;
+    border: 1px solid rgba(117, 165, 219, .2);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 16px 0;
+    color: #f3f7ff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .15);
+    transition: border-color .2s, transform .2s;
+}
+
+.product-page .listing-card:hover {
+    border-color: rgba(66, 226, 255, .55);
+    transform: translateY(-2px);
+}
+
+.product-page .listing-card h3 {
+    color: #42e2ff;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.product-page .listing-card h4 {
+    color: #dceaff;
+}
+
+.product-page .listing-card p {
+    color: #aebfd5;
+}
+
+.product-page .total-quantity {
+    color: #91a6c2;
+}
+
+.product-page .listing-card hr {
+    border: 0;
+    border-top: 1px solid rgba(117, 165, 219, .2);
+    margin: 18px 0;
+}
+
+.product-page .cheapest-label {
+    background: rgba(66, 226, 255, .12);
+    border: 1px solid rgba(66, 226, 255, .4);
+    color: #42e2ff;
+    border-radius: 7px;
+    padding: 6px 11px;
+    letter-spacing: .5px;
+}
+
+.product-page .batch-info {
+    border-bottom: 1px solid rgba(117, 165, 219, .2);
+    padding: 18px 0;
+}
+
+.product-page .batch-info p {
+    color: #aebfd5;
+    line-height: 1.5;
+}
+
+.product-page .batch-info strong {
+    color: #42e2ff;
+}
+
+.product-page .batch-info s {
+    color: #91a6c2;
+}
+
+.product-page .batch-info p strong {
+    font-size: 21px;
+}
+
+.product-page .expiry-red {
+    color: #ff777f;
+}
+
+.product-page .expiry-yellow {
+    color: #ffc66d;
+}
+
+.product-page .expiry-green {
+    color: #42e2ff;
+}
+
+.product-page .empty-state {
+    background: #0c1b30;
+    border: 1px solid rgba(117, 165, 219, .2);
+    border-radius: 14px;
+    color: #aebfd5;
+    padding: 24px;
+}
+
+@media (max-width: 650px) {
+    .product-page main {
+        padding: 20px 15px 40px;
+    }
+
+    .product-page #productDetails {
+        padding: 22px;
+    }
+
+    .product-page .product-info-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .product-page .product-info-content button {
+        width: 100%;
+    }
+
+    .product-page .listing-card {
+        padding: 18px;
+    }
+
+    .product-page .comparison-header {
+        align-items: stretch;
+    }
+
+    .product-page .sorting-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .product-page .sorting-container select {
+        width: 100%;
+    }
+}
+
+/* Supermarket brand colour update */
+.cold-storage {
+    color: #269cff !important;
+}
+
+/* Keep supermarket names recognisable on the dark product page */
+.product-page .listing-card .supermarket-name.fairprice {
+    color: #174A8B;
+}
+
+.product-page .listing-card .supermarket-name.cold-storage {
+    color: #269cff;
+}
+
+.product-page .listing-card .supermarket-name.giant {
+    color: #38A800;
+}
+
+/* FairPrice brand red */
+.fairprice {
+    color: #E31837 !important;
+}
+/* Keep zSaverX logo colours consistent */
+a.logo,
+a.logo:link,
+a.logo:visited,
+a.logo:hover,
+a.logo:active {
+    color: #f3f7ff !important;
+    text-decoration: none !important;
+}
+a.logo span,
+a.logo:link span,
+a.logo:visited span,
+a.logo:hover span,
+a.logo:active span {
+    color: #42e2ff !important;
+}

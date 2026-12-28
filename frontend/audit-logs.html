@@ -1,7 +1,5 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,27 +7,41 @@
     <title>Audit Logs | zSaverX</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="audit-logs.css">
 </head>
 
-<body>
+<body class="audit-logs-page">
 
-    <header>
-        <a href="index.html" class="logo">zSaverX</a>
+    <header class="audit-header">
+        <a href="index.html" class="logo">zSaver<span>X</span></a>
         <p>Find smarter. Shop fresher.</p>
+        <a href="inventory.html" class="audit-back-link">Back to Inventory</a>
     </header>
 
-    <main class="inventory-container">
+    <main class="audit-container">
 
-        <h2>Inventory Audit Logs</h2>
+        <section class="audit-heading">
+            <span class="audit-eyebrow">EMPLOYEE DASHBOARD</span>
+            <h1>Inventory Audit Logs</h1>
+            <p class="audit-description">
+                A record of inventory updates and approved expiry reports
+                made by employees at your branch.
+            </p>
+        </section>
 
-        <p class="page-description">
-            Track inventory changes and approved expiry reports
-            made by employees at your branch.
-        </p>
+        <section class="audit-content">
+            <div class="audit-section-heading">
+                <div>
+                    <h2>Activity History</h2>
+                    <p>Review changes recorded in your branch.</p>
+                </div>
+                <span class="audit-record-label">AUDIT RECORDS</span>
+            </div>
 
-        <div id="auditLogsContainer">
-            <p>Loading audit logs...</p>
-        </div>
+            <div id="auditLogsContainer">
+                <p class="audit-loading">Loading audit logs...</p>
+            </div>
+        </section>
 
     </main>
 
@@ -38,5 +50,4 @@
     <script src="audit-logs.js"></script>
 
 </body>
-
 </html>

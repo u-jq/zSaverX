@@ -1,0 +1,432 @@
+﻿/* =========================================
+   zSaverX EMPLOYEE INVENTORY DASHBOARD
+========================================= */
+
+body.inventory-page {
+    background: #06101f !important;
+    color: #f3f7ff;
+    min-height: 100vh;
+}
+
+.inventory-page .inventory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 6%;
+    background: #09172a;
+    border-bottom: 1px solid #1c3856;
+}
+
+.inventory-page .inventory-brand .logo {
+    color: #f3f7ff;
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.inventory-page .inventory-brand .logo span {
+    color: #42e2ff;
+}
+
+.inventory-page .inventory-brand p {
+    color: #aebfd5;
+    margin: 4px 0 0;
+    font-size: 13px;
+}
+
+.inventory-page .inventory-header .auth-btn {
+    background: #102d4c;
+    color: #eaf6ff;
+    border: 1px solid #269cff;
+    border-radius: 9px;
+    padding: 11px 17px;
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.inventory-page .inventory-header .auth-btn:hover {
+    background: #19436b;
+    color: white;
+}
+
+.inventory-page .inventory-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 42px 24px 65px;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.inventory-page .inventory-heading {
+    margin-bottom: 28px;
+}
+
+.inventory-page .inventory-eyebrow {
+    display: inline-block;
+    color: #42e2ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin-bottom: 10px;
+}
+
+.inventory-page .inventory-heading h1 {
+    color: #f3f7ff;
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 0 0 10px;
+}
+
+.inventory-page .inventory-heading-copy > p,
+.inventory-page .inventory-section-heading p {
+    color: #aebfd5;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.inventory-page .inventory-branch {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 17px;
+    padding: 9px 14px;
+    background: #102b46;
+    color: #65dfff;
+    border: 1px solid #245477;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Summary cards */
+
+.inventory-page .inventory-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin: 0 0 42px;
+}
+
+.inventory-page .summary-card {
+    background: linear-gradient(145deg, #0c1b30, #10233d) !important;
+    border: 1px solid #203d5b !important;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.inventory-page .summary-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.inventory-page .summary-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 34px;
+    padding: 0 8px;
+    background: #12395c;
+    color: #42e2ff;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.inventory-page .warning-icon {
+    background: #49351c;
+    color: #ffc66b;
+}
+
+.inventory-page .expiry-icon {
+    background: #25365b;
+    color: #9cbaff;
+}
+
+.inventory-page .summary-label {
+    color: #829ab5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.inventory-page .summary-card h3 {
+    color: #b6c8dc !important;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 7px;
+}
+
+.inventory-page .summary-card p {
+    color: #f3f7ff !important;
+    font-size: 34px;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.inventory-page .summary-description {
+    color: #829ab5;
+    font-size: 12px;
+}
+
+/* Inventory workspace */
+
+.inventory-page .inventory-section-heading {
+    margin-bottom: 20px;
+}
+
+.inventory-page .inventory-section-heading h2 {
+    color: #f3f7ff;
+    font-size: 23px;
+    margin: 0 0 7px;
+}
+
+.inventory-page .inventory-controls {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) minmax(190px, 1.3fr) minmax(150px, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+    align-items: center;
+}
+
+.inventory-page .inventory-controls input,
+.inventory-page .inventory-controls select {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 13px;
+    box-sizing: border-box;
+    background: #0c1b30 !important;
+    color: #f3f7ff !important;
+    border: 1px solid #294562 !important;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.inventory-page .inventory-controls input::placeholder {
+    color: #829ab5;
+}
+
+.inventory-page .inventory-controls input:focus,
+.inventory-page .inventory-controls select:focus {
+    outline: none;
+    border-color: #42e2ff !important;
+    box-shadow: 0 0 0 3px rgba(66, 226, 255, 0.1);
+}
+
+/* Inventory cards */
+
+.inventory-page .inventory-card {
+    background: linear-gradient(145deg, #0c1b30, #10233d) !important;
+    color: #f3f7ff !important;
+    border: 1px solid #203d5b !important;
+    border-radius: 15px;
+    padding: 23px;
+    margin-bottom: 16px;
+    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.16);
+}
+
+.inventory-page .inventory-card h3 {
+    color: #f3f7ff !important;
+    font-size: 19px;
+    margin: 0 0 7px;
+}
+
+.inventory-page .inventory-meta {
+    color: #829ab5 !important;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.inventory-page .inventory-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.inventory-page .inventory-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #aebfd5 !important;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.inventory-page .inventory-field input {
+    width: 100%;
+    height: 44px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #294562 !important;
+    border-radius: 8px;
+    background: #08172a !important;
+    color: #f3f7ff !important;
+    font-size: 14px;
+}
+
+.inventory-page .inventory-field input:focus {
+    outline: none;
+    border-color: #42e2ff !important;
+    box-shadow: 0 0 0 3px rgba(66, 226, 255, 0.1);
+}
+
+.inventory-page .inventory-field input[type="date"] {
+    color-scheme: dark;
+}
+
+.inventory-page .inventory-save-btn {
+    margin-top: 20px;
+    padding: 11px 20px;
+    background: #167bd1 !important;
+    color: white !important;
+    border: 1px solid #269cff !important;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.inventory-page .inventory-save-btn:hover {
+    background: #269cff !important;
+    transform: translateY(-1px);
+}
+
+.inventory-page .inventory-save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Messages and empty states */
+
+.inventory-page .inventory-message {
+    display: none;
+    margin-bottom: 18px;
+    padding: 13px 15px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.inventory-page .inventory-message.success {
+    display: block;
+    background: #102b46 !important;
+    color: #75dcff !important;
+    border: 1px solid #245477;
+}
+
+.inventory-page .inventory-message.error {
+    display: block;
+    background: #3b1d2a !important;
+    color: #ffb3bd !important;
+    border: 1px solid #79384a;
+}
+
+.inventory-page .inventory-empty {
+    text-align: center;
+    padding: 38px 18px;
+    color: #aebfd5 !important;
+    background: #0c1b30 !important;
+    border: 1px solid #203d5b;
+    border-radius: 13px;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+    .inventory-page .inventory-container {
+        padding: 28px 16px 45px;
+    }
+
+    .inventory-page .inventory-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 32px;
+    }
+
+    .inventory-page .summary-card {
+        padding: 18px;
+    }
+
+    .inventory-page .summary-top {
+        margin-bottom: 12px;
+    }
+
+    .inventory-page .inventory-controls {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .inventory-page .inventory-fields {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .inventory-page .inventory-card {
+        padding: 18px;
+    }
+
+    .inventory-page .inventory-save-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .inventory-page .inventory-header {
+        padding: 15px 16px;
+        align-items: flex-start;
+    }
+
+    .inventory-page .inventory-header .auth-btn {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .inventory-page .inventory-brand .logo {
+        font-size: 22px;
+    }
+
+    .inventory-page .inventory-brand p {
+        font-size: 11px;
+    }
+}
+/* FIX: Remove white backgrounds from outer dashboard containers */
+
+body.inventory-page,
+body.inventory-page main,
+.inventory-page .inventory-container,
+.inventory-page .inventory-heading,
+.inventory-page .inventory-workspace,
+.inventory-page .inventory-summary {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* Keep the individual summary cards dark */
+.inventory-page .summary-card {
+    background: linear-gradient(145deg, #0c1b30, #10233d) !important;
+    border: 1px solid #203d5b !important;
+}
+
+/* Keep the inventory cards dark */
+.inventory-page .inventory-card {
+    background: linear-gradient(145deg, #0c1b30, #10233d) !important;
+    border: 1px solid #203d5b !important;
+}
+/* EMERGENCY FIX: Restore the full inventory page background */
+html,
+body.inventory-page {
+    background: #06101f !important;
+    background-color: #06101f !important;
+    color: #f3f7ff !important;
+    min-height: 100vh;
+}
+
+body.inventory-page main {
+    background: transparent !important;
+}

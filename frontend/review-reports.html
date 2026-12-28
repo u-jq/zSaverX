@@ -1,7 +1,5 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,30 +7,45 @@
     <title>Review Product Reports | zSaverX</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="review-reports.css">
 </head>
 
-<body>
+<body class="review-reports-page">
 
-    <header>
-        <h1><a href="index.html">zSaverX</a></h1>
+    <header class="review-header">
+        <a href="index.html" class="logo">zSaver<span>X</span></a>
         <p>Find smarter. Shop fresher.</p>
+        <a href="inventory.html" class="review-back-link">Back to Inventory</a>
     </header>
 
     <main class="employee-reports-container">
 
-        <h2>Review Product Reports</h2>
+        <section class="review-heading">
+            <span class="review-eyebrow">EMPLOYEE DASHBOARD</span>
+            <h1>Review Product Reports</h1>
+            <p>
+                Review customer-submitted expiry reports and verify
+                the information against your branch inventory.
+            </p>
+        </section>
 
-        <p>
-            Review customer-submitted expiry reports for your branch.
-        </p>
+        <section class="review-workspace">
 
-        <div id="reportsMessage"></div>
+            <div class="review-section-heading">
+                <div>
+                    <h2>Pending Reports</h2>
+                    <p>Investigate, approve or reject customer submissions.</p>
+                </div>
+                <span class="review-record-label">REPORT REVIEW</span>
+            </div>
 
-        <div id="employeeReportsList">
-            <p>Loading reports...</p>
-        </div>
+            <div id="reportsMessage" role="status"></div>
 
-        <a href="index.html" class="back-link">Back to Home</a>
+            <div id="employeeReportsList">
+                <p class="review-loading">Loading reports...</p>
+            </div>
+
+        </section>
 
     </main>
 
@@ -41,5 +54,4 @@
     <script src="review-reports.js"></script>
 
 </body>
-
 </html>

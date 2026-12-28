@@ -1,0 +1,229 @@
+/* =========================================
+   zSaverX — REPORT PAGE
+========================================= */
+
+.report-page {
+    min-height: 100vh;
+    background: #06101f;
+    color: #f3f7ff;
+}
+
+.report-page .report-header {
+    background: #06101f;
+    border-bottom: 1px solid rgba(66, 226, 255, .22);
+    padding: 20px max(20px, calc((100vw - 1160px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.report-page .report-brand p {
+    color: #aebfd5;
+}
+
+.report-page .report-header .auth-btn {
+    background: #10233d;
+    color: #42e2ff;
+    border: 1px solid rgba(66, 226, 255, .35);
+    border-radius: 10px;
+    padding: 11px 18px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.report-page .report-header .auth-btn:hover {
+    background: #193653;
+}
+
+.report-page .report-container {
+    max-width: 760px;
+    margin: 55px auto;
+    padding: 38px;
+    background: linear-gradient(145deg, #0c1b30, #10233d);
+    border: 1px solid rgba(66, 226, 255, .2);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .25);
+}
+
+.report-page .report-container h1 {
+    color: #f3f7ff;
+    font-size: clamp(27px, 4vw, 36px);
+    margin-bottom: 12px;
+}
+
+.report-page .report-intro {
+    color: #aebfd5;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.report-page #reportForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.report-page #reportForm label {
+    color: #dceaff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.report-page #reportForm input,
+.report-page #reportForm select {
+    width: 100%;
+    box-sizing: border-box;
+    background: #071529;
+    color: #f3f7ff;
+    border: 1px solid #294562;
+    border-radius: 10px;
+    padding: 14px 15px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.report-page #reportForm input:focus,
+.report-page #reportForm select:focus {
+    border-color: #42e2ff;
+    box-shadow: 0 0 0 3px rgba(66, 226, 255, .12);
+}
+
+.report-page #reportForm select:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.report-page #reportForm input::placeholder {
+    color: #7188a5;
+}
+
+.report-page #submitReportBtn {
+    background: linear-gradient(135deg, #269cff, #1675dc);
+    color: #ffffff;
+    border: 1px solid rgba(66, 226, 255, .35);
+    border-radius: 11px;
+    padding: 15px;
+    margin-top: 22px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.report-page #submitReportBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(38, 156, 255, .25);
+}
+
+.report-page #submitReportBtn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.report-page #reportMessage {
+    color: #42e2ff;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+}
+
+.report-page .back-link {
+    display: inline-block;
+    color: #42e2ff;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 25px;
+}
+
+.report-page .back-link:hover {
+    color: #ffffff;
+}
+
+@media (max-width: 650px) {
+    .report-page .report-header {
+        padding: 16px;
+    }
+
+    .report-page .report-container {
+        margin: 25px 14px;
+        padding: 23px 19px;
+    }
+
+    .report-page .report-header .auth-btn {
+        padding: 10px 12px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+}
+
+/* =========================================
+   REPORT PAGE — FORM CONTROL FIXES
+========================================= */
+
+/* Keep dropdowns consistently dark */
+.report-page #reportForm select {
+    background-color: #071529 !important;
+    color: #f3f7ff !important;
+    color-scheme: dark;
+    border: 1px solid #294562;
+    appearance: auto;
+    -webkit-appearance: menulist;
+}
+
+/* Dropdown options */
+.report-page #reportForm select option {
+    background-color: #0c1b30;
+    color: #f3f7ff;
+}
+
+/* Make disabled branch dropdown visibly disabled */
+.report-page #reportForm select:disabled {
+    background-color: #0a1728 !important;
+    color: #7188a5 !important;
+    opacity: 0.7;
+}
+
+/* Restore visible native date picker */
+.report-page #reportForm input[type="date"] {
+    background-color: #071529 !important;
+    color: #f3f7ff !important;
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+/* Keep calendar icon visible */
+.report-page #reportForm input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 1;
+    cursor: pointer;
+    filter: invert(1);
+}
+
+/* Consistent focus appearance */
+.report-page #reportForm select:focus,
+.report-page #reportForm input:focus {
+    border-color: #42e2ff;
+    box-shadow: 0 0 0 3px rgba(66, 226, 255, .12);
+}
+
+
+/* =========================================
+   DATE PICKER — RESTORE NATIVE BROWSER UI
+========================================= */
+
+.report-page #reportForm input[type="date"] {
+    color-scheme: light !important;
+    background-color: #ffffff !important;
+    color: #172b45 !important;
+    border: 1px solid #294562;
+    cursor: pointer;
+}
+
+.report-page #reportForm input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 1;
+    cursor: pointer;
+    filter: none;
+}
