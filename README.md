@@ -394,16 +394,24 @@ See [DEVELOPMENT_JOURNAL.md](DEVELOPMENT_JOURNAL.md).
 - Explore integrations with participating supermarkets.
 - Improve inventory reporting and data consistency.
 
-### Cloud and DevOps
+## Implemented Engineering Practices
 
-- Introduce Terraform for infrastructure as code and repeatable environment provisioning.
-- Add automated backend API tests using pytest and FastAPI TestClient, plus broader frontend testing.
+- Deployed the FastAPI backend and PostgreSQL database on AWS EC2.
+- Configured Nginx as a reverse proxy and systemd for backend service management.
+- Implemented HTTPS using Let's Encrypt SSL certificates.
+- Configured CloudWatch monitoring for EC2 memory and disk metrics.
+- Implemented GitHub Actions CI/CD with automated backend API tests using pytest and FastAPI TestClient, frontend JavaScript syntax checks and deployment to EC2.
+- Added backend API tests using pytest and FastAPI TestClient.
+- Configured GitHub Actions authentication to AWS using OIDC and deployment through AWS Systems Manager.
+
+## Future Improvements
+
+- Integrate Terraform into zSaverX for infrastructure as code and repeatable environment provisioning.
+- Expand automated backend testing and introduce comprehensive frontend tests.
 - Evaluate Amazon S3 and CloudFront for frontend hosting.
-- Evaluate Amazon RDS for managed PostgreSQL hosting.
+- Evaluate Amazon RDS as a managed PostgreSQL database solution.
 - Improve application scalability, database connection management and shared rate-limit storage.
-- Develop a controlled database migration process for future schema changes.
-
----
+- Introduce a controlled database migration process for future schema changes.
 
 ## Project Disclaimer
 
